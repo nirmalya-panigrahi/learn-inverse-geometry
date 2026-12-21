@@ -1,0 +1,248 @@
+{
+  "appSpec": {
+    "title": "Olympiad Inversive & Möbius Geometry Studio",
+    "targetLevel": "IMO / INMO / Shortlist",
+    "unifiedCanvas": {
+      "model": "Extended complex plane C_hat (Riemann sphere S^2)",
+      "primitiveRepresentation": "Hermitian 2x2 matrices for clines; homogeneous coordinates [z:1] for points",
+      "groupAction": "Mob(C_hat) semidirect Z_2 (holomorphic Möbius maps and anti-holomorphic inversions)",
+      "globalControls": [
+        "toggle_stereographic_sphere",
+        "scrub_infinity_pole",
+        "toggle_orientation_arrows",
+        "inspect_hermitian_signature",
+        "reset_to_degenerate_limit"
+      ]
+    },
+    "sections": [
+      {
+        "id": "cline-cross-ratio",
+        "title": "Extended Cline Algebra & Cross-Ratio Geometry",
+        "olympiadScope": "Concyclicity tests, angle-chasing via real cross-ratios, and projective normalization.",
+        "theorems": [
+          {
+            "id": "cr-reality-cline",
+            "name": "Cross-Ratio Reality & Cline Classification",
+            "statement": "For four distinct points z1, z2, z3, z4 in C_hat, the cross-ratio (z1, z2; z3, z4) is real if and only if they lie on a common generalized circle (circle or line through infinity). Its sign distinguishes separation orders along the cline.",
+            "keyInvariants": [
+              "Invariance of (z1, z2; z3, z4) under all Möbius maps",
+              "Conjugation behavior under inversions: cr(f(z)) = conj(cr(z)) for anti-holomorphic f",
+              "Cross-ratio = -1 iff the quadruple is harmonic"
+            ],
+            "degenerateLimits": [
+              "One point at infinity: reduces to a simple ratio (z1 - z3)/(z2 - z3) up to sign convention",
+              "Two points coincide: cross-ratio degenerates to 0, 1, or infinity; concyclicity test loses rank",
+              "Line limit: center of a reference inversion lies on the circle, mapping it to a Euclidean line"
+            ],
+            "draggableControls": [
+              "drag_points_z1_to_z4",
+              "snap_z4_to_infinity",
+              "scrub_harmonic_conjugate_slider"
+            ],
+            "olympiadUseCases": [
+              "Proving four concurrency/intersection points are concyclic without synthetic angle chasing",
+              "Detecting collinearity after inversion by checking whether the image passes through the inversion center"
+            ],
+            "commonPitfalls": [
+              "Swapping indices in (z1, z2; z3, z4), which changes the value to 1 - lambda or 1/lambda and breaks reality checks if mixed with conjugates",
+              "Assuming a real cross-ratio implies strict convexity/separation order without checking the interval sign"
+            ]
+          },
+          {
+            "id": "oriented-angle-conformal",
+            "name": "Conformal Angle Preservation & Orientation Flip",
+            "statement": "Holomorphic Möbius maps preserve both magnitude and orientation of intersections between clines; inversions preserve magnitude while reversing orientation.",
+            "keyInvariants": [
+              "Absolute intersection angle |theta| under both Mob(C_hat) and inversions",
+              "Signed orientation under orientation-preserving maps",
+              "Pencil of circles through two points maps to a pencil of lines (if one point hits infinity) or circles"
+            ],
+            "degenerateLimits": [
+              "Tangent clines (angle = 0 or pi): preserved as tangency, including line-to-circle tangency",
+              "Orthogonal clines (angle = pi/2): preserved, enabling simultaneous orthogonalization of two pencils"
+            ],
+            "draggableControls": [
+              "drag_two_intersecting_clines",
+              "toggle_inversion_vs_mobius_compose",
+              "drag_inversion_center_onto_intersection"
+            ],
+            "olympiadUseCases": [
+              "Converting tricky circle-circle tangency chains into parallel-line strips",
+              "Tracking directed tangents in configuration problems with mixed internal/external contacts"
+            ],
+            "commonPitfalls": [
+              "Applying a Möbius map (det != 0, holomorphic) when the problem actually uses an inversion, causing sign errors in directed angles",
+              "Forgetting that tangency at the inversion center turns two tangent circles into two parallel lines, not intersecting lines"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "orthogonality-coaxal-pencils",
+        "title": "Orthogonality, Conjugacy & Coaxal Pencils",
+        "olympiadScope": "Radical axes, limiting points, Steiner porisms, and simultaneous pencil reduction.",
+        "theorems": [
+          {
+            "id": "coaxal-pencil-trichotomy",
+            "name": "Coaxal Pencil Classification & Limiting Points",
+            "statement": "Two distinct clines generate a coaxal pencil of three mutually exclusive types: intersecting (two base points, no real limiting points), tangent (one base point, one limiting point at infinity in the radical-axis gauge), or non-intersecting (two symmetric limiting points p, p*).",
+            "keyInvariants": [
+              "Orthogonal pencil duality: every coaxal pencil has a unique orthogonal coaxal pencil of the opposite non-degenerate type",
+              "Symmetry of limiting points under every member of the pencil (point-circles of radius 0)",
+              "Radical axis is the unique member passing through infinity"
+            ],
+            "degenerateLimits": [
+              "Tangent pencil: base points coalesce; orthogonal pencil becomes a pencil of concentric circles around the tangency point after inversion",
+              "Hyperbolic to elliptic transition: limiting points coalesce into a single point-circle as discriminant hits 0",
+              "Line pencil (concurrent lines): limit of intersecting circles when one base point is infinity"
+            ],
+            "draggableControls": [
+              "drag_generator_clines_C1_C2",
+              "scrub_pencil_parameter_lambda",
+              "toggle_orthogonal_pencil_overlay",
+              "snap_limiting_point_to_origin"
+            ],
+            "olympiadUseCases": [
+              "Reducing two non-intersecting circles to concentric circles by inverting at a limiting point",
+              "Proving radical axes of three coaxal-derived pairs concur without computing power coordinates"
+            ],
+            "commonPitfalls": [
+              "Treating a limiting point as an arbitrary inversion center that makes the two circles concentric (only limiting points work)",
+              "Confusing the radical axis with the line of centers"
+            ]
+          },
+          {
+            "id": "steiner-porism-inversion",
+            "name": "Steiner Chain Closure via Concentric Reduction",
+            "statement": "Given two nested non-intersecting circles (or a coaxal pair), the existence of a closed tangent chain of n circles depends only on the inversive invariant (radii ratio in the concentric gauge), not on the starting contact point.",
+            "keyInvariants": [
+              "Concentric annulus ratio r_out / r_in under Möbius equivalence",
+              "Chain length n and winding number k around the inner circle",
+              "Tangency graph of adjacent chain members"
+            ],
+            "degenerateLimits": [
+              "Tangent enclosing circles: reduces to a strip between two parallel lines with a periodic chain of congruent circles",
+              "Zero-radius inner limit: degenerates to a rosette of circles tangent at one point"
+            ],
+            "draggableControls": [
+              "drag_outer_inner_circles",
+              "scrub_chain_count_n",
+              "toggle_concentric_conjugacy_view"
+            ],
+            "olympiadUseCases": [
+              "Proving locus/closure properties of tangent circle sequences in Olympiad geometry",
+              "Checking whether a candidate configuration is poristic or overconstrained"
+            ],
+            "commonPitfalls": [
+              "Forgetting that non-nested disjoint circles may not admit a real concentric conjugacy without complexifying the parameters",
+              "Ignoring winding number k when counting distinct chain closures"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "inversion-reductions-symmetry",
+        "title": "Inversion Reductions & Symmetry Lifting",
+        "olympiadScope": "Schwarz reflection, commuting inversions, and symmetry-based concurrency.",
+        "theorems": [
+          {
+            "id": "schwarz-reflection-principle",
+            "name": "Reflection Across Clines & Symmetric Pairs",
+            "statement": "If a Möbius transformation preserves a cline Gamma, it commutes with inversion across Gamma on the set of symmetric point pairs (z, z*_Gamma); more generally, inversions conjugate to reflections across circles.",
+            "keyInvariants": [
+              "Cross-ratio of a point and its reflection with a diameter pair on Gamma",
+              "Preservation of harmonic conjugates with respect to a reference circle",
+              "Invariance of coaxal pencils under simultaneous reflection"
+            ],
+            "degenerateLimits": [
+              "Gamma is a line: reduces to Euclidean reflection",
+              "Point lies on Gamma: fixed point of the reflection",
+              "Point is the center of Gamma: maps to infinity"
+            ],
+            "draggableControls": [
+              "drag_reference_cline_gamma",
+              "drag_point_z_and_watch_reflection",
+              "toggle_harmonic_diameter_construction"
+            ],
+            "olympiadUseCases": [
+              "Proving Apollonius/Steiner tangency points align with a fixed center",
+              "Reconstructing lost incidence relations after inverting a diagram"
+            ],
+            "commonPitfalls": [
+              "Reflecting a point across a circle using Euclidean midpoint instead of inversion",
+              "Assuming an inversion maps the interior of a circle to the exterior when the inversion circle intersects it (only true for disjoint or orthogonal cases in that sense)"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mobius-conjugacy-fixed-points",
+        "title": "Möbius Conjugacy, Fixed Points & Canonical Forms",
+        "olympiadScope": "Spiral similarities, elliptic/hyperbolic/parabolic decomposition, and invariant nets.",
+        "theorems": [
+          {
+            "id": "mobius-normal-forms",
+            "name": "Fixed-Point Classification & Canonical Conjugacy",
+            "statement": "Every non-identity Möbius map is conjugate in PGL_2(C) to exactly one canonical form: parabolic (one fixed point, translation w -> w + 1), elliptic (two fixed points, rotation w -> e^{i theta} w), or hyperbolic/loxodromic (two fixed points, dilation/spiral similarity w -> lambda w).",
+            "keyInvariants": [
+              "Trace squared invariant tr^2(A) / det(A) in SL_2(C)",
+              "Multiplier lambda at fixed points",
+              "Invariant families of clines (invariant pencils)"
+            ],
+            "degenerateLimits": [
+              "Parabolic limit (tr^2 = 4): two fixed points coalesce; invariant clines become a single tangent pencil",
+              "Pure real multiplier (hyperbolic): loxodromic spiral collapses to radial scaling along invariant lines/circles"
+            ],
+            "draggableControls": [
+              "drag_fixed_points_alpha_beta",
+              "scrub_multiplier_modulus_and_argument",
+              "toggle_invariant_flow_field"
+            ],
+            "olympiadUseCases": [
+              "Identifying hidden spiral similarities in Olympiad configuration chains",
+              "Proving iteration orbits converge to a fixed point or cycle along invariant clines"
+            ],
+            "commonPitfalls": [
+              "Computing multipliers from an unnormalized matrix without dividing by det(A)",
+              "Assuming a map with two fixed points is automatically diagonalizable into a pure rotation (it can be loxodromic)"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "olympiad-configuration-engines",
+        "title": "Olympiad Configuration Engines",
+        "olympiadScope": "Miquel lifts, bundle-of-circles arguments, and tangency locks.",
+        "theorems": [
+          {
+            "id": "miquel-bundle-lift",
+            "name": "Miquel Configuration & Stereographic Bundle Lift",
+            "statement": "In a Miquel-type incidence net of circles, stereographic projection lifts planar circles to plane sections of S^2, turning concurrency/concyclicity locks into linear incidence of planes and lines in R^3.",
+            "keyInvariants": [
+              "Incidence graph of the 4-chain / 6-circle Miquel net",
+              "Planar intersection lines in R^3 corresponding to radical axes",
+              "Preservation of tangency contacts under lift"
+            ],
+            "degenerateLimits": [
+              "Lift pole placed on one of the circles: that circle flattens to a line in the projection plane",
+              "Degenerate quadrangle (collinear vertices): reduces to Clifford-style chain limits"
+            ],
+            "draggableControls": [
+              "drag_miquel_seed_points",
+              "scrub_stereographic_pole_on_sphere",
+              "toggle_R3_plane_intersection_view"
+            ],
+            "olympiadUseCases": [
+              "Shortening multi-circle concurrence proofs via 3D radical-plane arguments",
+              "Verifying which final circle in a Miquel chain is forced rather than free"
+            ],
+            "commonPitfalls": [
+              "Forgetting to check whether the chosen lift pole lies on an auxiliary circle that is supposed to stay non-degenerate",
+              "Conflating radical planes of spheres with coaxal pencils of the projected circles without checking sphere radii"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Inversive & Möbius Geometry Studio",
+  "description": "Interactive Olympiad geometry studio anchored to the extended complex plane and Riemann sphere with Hermitian cline algebra, live invariants, and degenerate limit scrubbers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
