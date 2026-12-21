@@ -6,7 +6,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
-    base: process.env.GITHUB_PAGES === 'true' ? '/inversive-mobius-studio/' : '/',
+    base: '/learn-inverse-geometry',
     plugins: [
       react(),
       tailwindcss(),
