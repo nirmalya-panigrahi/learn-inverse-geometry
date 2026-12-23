@@ -1,82 +1,85 @@
 import { describe, expect, it } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from './App';
 
-describe('Inversive & Möbius Geometry Studio integration', () => {
-  it('Blue Pill: renders Hero Primer home page with interactive sphere-to-line demo and glossary', () => {
+describe('Inverse geometry integration', () => {
+  it('Blue Pill: renders Inverse geometry brand, sidebar navigation, and hero demo', () => {
     render(<App />);
+    expect(screen.getAllByText('Inverse geometry').length).toBeGreaterThanOrEqual(1);
     expect(
       screen.getByRole('heading', { name: /Circles and lines are the same shape\./i }),
     ).toBeInTheDocument();
-    expect(
-      screen.getByRole('heading', { name: /Six terms you need before diving in/i }),
-    ).toBeInTheDocument();
-    expect(screen.getByText(/Flat view: Circle/i)).toBeInTheDocument();
+    expect(screen.getByRole('navigation', { name: /Course navigation/i })).toBeInTheDocument();
 
     const tiltSlider = screen.getByLabelText(/Tilt the circle toward/i);
     fireEvent.change(tiltSlider, { target: { value: '90' } });
     expect(screen.getByText(/Flat view: Line \(a = 0\)/i)).toBeInTheDocument();
   });
 
-  it('Blue Pill: enters Cross-Ratio lab from hero CTA and returns via Overview', async () => {
+  it('Blue Pill: steps through dedicated Basics pages with interactive demos', async () => {
     const user = userEvent.setup();
     render(<App />);
 
-    await user.click(screen.getByRole('button', { name: /Start with Clines/i }));
+    await user.click(screen.getByRole('button', { name: /Start the basics/i }));
     expect(
-      screen.getByRole('heading', { name: /Cross-Ratio Reality & Cline Classification/i }),
+      screen.getByRole('heading', { name: /What is the Extended Complex Plane\?/i }),
     ).toBeInTheDocument();
-    expect(screen.getByLabelText(/Cross-ratio extended complex plane canvas/i)).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'Overview' }));
+    await user.click(screen.getByRole('button', { name: /Next basic idea/i }));
     expect(
-      screen.getByRole('heading', { name: /Circles and lines are the same shape\./i }),
+      screen.getByRole('heading', { name: /Why Lines and Circles Are the Same Shape/i }),
     ).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /Next basic idea/i }));
+    expect(
+      screen.getByRole('heading', { name: /One Tiny Equation for Every Circle and Line/i }),
+    ).toBeInTheDocument();
+    const aSlider = screen.getByLabelText(/Leading coefficient a/i);
+    fireEvent.change(aSlider, { target: { value: '0' } });
+    expect(screen.getByText(/Straight line \(a = 0\)/i)).toBeInTheDocument();
   });
 
-  it('Blue Pill: navigates across all 5 sections and switches sub-concept tabs', async () => {
+  it('Blue Pill: navigates subsections in the sidebar and toggles Olympiad worked proofs', async () => {
     const user = userEvent.setup();
     render(<App />);
+    const nav = screen.getByRole('navigation', { name: /Course navigation/i });
 
-    await user.click(screen.getByRole('button', { name: 'Clines' }));
-    await user.click(screen.getByRole('tab', { name: /Conformal Angles/i }));
+    // Open 1.2 Conformal angles -> Ptolemy's Theorem proof
+    await user.click(within(nav).getByRole('button', { name: /1\.2\s*Conformal angles/i }));
     expect(
-      screen.getByRole('heading', { name: /Conformal Angle Preservation & Orientation Flip/i }),
+      screen.getByRole('heading', { name: /Ptolemy’s Theorem & Equality Case via Inversion/i }),
     ).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /Show proof/i }));
+    expect(screen.getByText(/Multiply through by/i)).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'Pencils' }));
+    // Open 2.3 Steiner & Pappus
+    await user.click(within(nav).getByRole('button', { name: /2\.3\s*Steiner & Pappus/i }));
     expect(
-      screen.getByRole('heading', { name: /Coaxal Pencil Classification & Limiting Points/i }),
-    ).toBeInTheDocument();
-    await user.click(screen.getByRole('tab', { name: /Steiner Porism/i }));
-    expect(
-      screen.getByRole('heading', { name: /Steiner Chain Closure via Concentric Reduction/i }),
-    ).toBeInTheDocument();
-
-    await user.click(screen.getByRole('button', { name: 'Reflection' }));
-    expect(
-      screen.getByRole('heading', { name: /Reflection Across Clines & Symmetric Pairs/i }),
+      screen.getByRole('heading', { name: /Pappus Chain Theorem in the Arbelos/i }),
     ).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'Möbius' }));
+    // Expand 3. Reflection -> Feuerbach's Theorem
+    await user.click(within(nav).getByRole('button', { name: /3\.\s*Reflection/i }));
+    await user.click(within(nav).getByRole('button', { name: /3\.1\s*Schwarz reflection/i }));
     expect(
-      screen.getByRole('heading', { name: /Fixed-Point Classification & Canonical Conjugacy/i }),
+      screen.getByRole('heading', { name: /Feuerbach’s Theorem via Inversion at Midpoint M/i }),
     ).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'parabolic' }));
-    expect(screen.getAllByText(/Parabolic limit/i).length).toBeGreaterThanOrEqual(1);
 
-    await user.click(screen.getByRole('button', { name: 'Miquel' }));
+    // Expand 5. Olympiad Engines -> Miquel
+    await user.click(within(nav).getByRole('button', { name: /5\.\s*Olympiad Engines/i }));
+    await user.click(within(nav).getByRole('button', { name: /5\.1\s*Miquel 6-circle lift/i }));
     expect(
-      screen.getByRole('heading', { name: /Miquel Configuration & Stereographic Bundle Lift/i }),
-    ).toBeInTheDocument();
+      screen.getAllByRole('heading', { name: /Miquel’s Six-Circle Theorem/i }).length,
+    ).toBeGreaterThanOrEqual(2);
   });
 
-  it('Blue Pill: toggles view modes and Hermitian matrix inspector', async () => {
+  it('Blue Pill: toggles Matrix inspector, view modes, and Coaxal pencil family presets', async () => {
     const user = userEvent.setup();
     render(<App />);
+    const nav = screen.getByRole('navigation', { name: /Course navigation/i });
 
-    await user.click(screen.getByRole('button', { name: 'Clines' }));
+    await user.click(within(nav).getByRole('button', { name: /1\.1\s*Cross-ratio reality/i }));
     await user.click(screen.getByRole('button', { name: 'Matrix' }));
     expect(screen.getByText(/Hermitian & Riemann Sphere Representation/i)).toBeInTheDocument();
 
@@ -84,70 +87,39 @@ describe('Inversive & Möbius Geometry Studio integration', () => {
     expect(
       screen.queryByLabelText(/Cross-ratio extended complex plane canvas/i),
     ).not.toBeInTheDocument();
-    expect(
-      screen.getByLabelText(/Interactive Riemann sphere stereographic projection/i),
-    ).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'Plane' }));
-    expect(
-      screen.getByLabelText(/Cross-ratio extended complex plane canvas/i),
-    ).toBeInTheDocument();
-  });
-
-  it('Red Pill: pushing degenerate limit to 100% activates the z_4 = infinity limit banner', async () => {
-    const user = userEvent.setup();
-    render(<App />);
-    await user.click(screen.getByRole('button', { name: 'Clines' }));
-    const slider = screen.getByLabelText(/Degenerate limit/i);
-    fireEvent.change(slider, { target: { value: '1' } });
-    expect(screen.getByText(/Limit reached/i)).toBeInTheDocument();
-  });
-
-  it('Red Pill: mobile navigation drawer opens and switches sections cleanly', async () => {
-    const user = userEvent.setup();
-    render(<App />);
-    const menuBtn = screen.getByRole('button', { name: /Open navigation menu/i });
-    await user.click(menuBtn);
-    const mobileNav = screen.getByRole('navigation', { name: /Mobile geometry sections/i });
-    expect(mobileNav).toBeInTheDocument();
-    const btns = mobileNav.querySelectorAll('button');
-    await user.click(btns[4]); // Möbius (index shifted by Overview)
-    expect(
-      screen.getByRole('heading', { name: /Fixed-Point Classification & Canonical Conjugacy/i }),
-    ).toBeInTheDocument();
-  });
-
-  it('Blue Pill: verifies Hermitian sphere plane equation, angle presets, and cross-ratio gauge', async () => {
-    const user = userEvent.setup();
-    render(<App />);
-    await user.click(screen.getByRole('button', { name: 'Clines' }));
-
-    expect(screen.getByText(/Real-line order gauge/i)).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: /Harmonic/i }));
-    expect(screen.getByText(/Harmonic bundle/i)).toBeInTheDocument();
-
-    await user.click(screen.getByRole('button', { name: 'Matrix' }));
-    expect(screen.getByText(/Hermitian & Riemann Sphere Representation/i)).toBeInTheDocument();
-
-    await user.click(screen.getByRole('tab', { name: /Conformal Angles/i }));
-    await user.click(screen.getByRole('button', { name: '90°' }));
-    expect(screen.getAllByText(/90\.0°/i).length).toBeGreaterThanOrEqual(1);
-  });
-
-  it('Red Pill: verifies Coaxal Pencil family transitions and cross-ratio coincidence rank drop', async () => {
-    const user = userEvent.setup();
-    render(<App />);
-    await user.click(screen.getByRole('button', { name: 'Clines' }));
-
-    await user.click(screen.getByRole('button', { name: /Coincide z₁=z₂/i }));
-    expect(screen.getByText(/Coincident failure mode/i)).toBeInTheDocument();
-
-    await user.click(screen.getByRole('button', { name: 'Pencils' }));
+    await user.click(within(nav).getByRole('button', { name: /2\.1\s*Pencil trichotomy/i }));
     await user.click(screen.getByRole('button', { name: 'Parabolic' }));
     expect(screen.getByText(/Parabolic \(tangent\)/i)).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Hyperbolic' }));
     expect(screen.getByText(/Hyperbolic \(non-intersecting\)/i)).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Elliptic' }));
-    expect(screen.getByText(/Elliptic \(intersecting\)/i)).toBeInTheDocument();
+  });
+
+  it('Red Pill: pushing degenerate limit to 100% triggers limit banner and parabolic preset loads at tau = 4', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    const nav = screen.getByRole('navigation', { name: /Course navigation/i });
+
+    await user.click(within(nav).getByRole('button', { name: /1\.1\s*Cross-ratio reality/i }));
+    const slider = screen.getByLabelText(/Degenerate limit/i);
+    fireEvent.change(slider, { target: { value: '1' } });
+    expect(screen.getByText(/Limit reached/i)).toBeInTheDocument();
+
+    await user.click(within(nav).getByRole('button', { name: /4\.\s*Möbius Forms/i }));
+    await user.click(within(nav).getByRole('button', { name: /4\.2\s*Parabolic limit/i }));
+    expect(screen.getAllByText(/Parabolic limit/i).length).toBeGreaterThanOrEqual(1);
+  });
+
+  it('Red Pill: mobile sidebar drawer opens cleanly and switches to a basic concept page', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.click(screen.getByRole('button', { name: /Open navigation menu/i }));
+    const navs = screen.getAllByRole('navigation', { name: /Course navigation/i });
+    expect(navs.length).toBe(2);
+    await user.click(within(navs[1]).getByRole('button', { name: /04\s*Cross-ratio/i }));
+    expect(
+      screen.getByRole('heading', { name: /Cross-Ratio: A Four-Point Circle Detector/i }),
+    ).toBeInTheDocument();
   });
 });

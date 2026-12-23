@@ -4,11 +4,19 @@
  */
 
 import React, { useState } from 'react';
-import { Menu, X } from 'lucide-react';
-import { SECTIONS, THEOREMS, type TheoremId } from './content/theorems';
+import { Menu } from 'lucide-react';
+import { BASIC_PAGES } from './content/basics';
+import {
+  findSubsectionById,
+  MAJOR_SECTIONS,
+} from './content/subsections';
+import { THEOREMS, type TheoremId } from './content/theorems';
 import { useStudioState } from './hooks/useStudioState';
 import { MathText } from './components/MathText';
+import { OlympiadExampleCard } from './components/OlympiadExampleCard';
+import { Sidebar, type ActiveRoute } from './components/Sidebar';
 import { TheoremNotes } from './components/TheoremNotes';
+import { BasicConceptPage } from './pages/BasicConceptPage';
 import { HomeHero } from './pages/HomeHero';
 import { CrossRatioLab } from './pages/CrossRatioLab';
 import { ConformalAngleLab } from './pages/ConformalAngleLab';
@@ -31,11 +39,39 @@ export default function App() {
     setDegenerate,
     resetView,
   } = useStudioState();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [route, setRoute] = useState<ActiveRoute>({ kind: 'home' });
+  const [mobileOpen, setMobileOpen] = useState(false);
 
-  const currentSection =
-    SECTIONS.find((s) => s.id === state.activeSection) ?? SECTIONS[0];
-  const currentTheorem = THEOREMS[state.activeTheorem];
+  const navigate = (next: ActiveRoute) => {
+    setRoute(next);
+    if (next.kind === 'home') {
+      goHome();
+    } else if (next.kind === 'subsection') {
+      const sub = findSubsectionById(next.subsectionId);
+      selectTheorem(sub.sectionId, sub.labTheoremId);
+      if (sub.presetMode === 'parabolic') {
+        setDegenerate(1);
+      }
+    }
+    window.scrollTo?.({ top: 0, behavior: 'auto' });
+  };
+
+  const handleStartSection = (sectionId: (typeof MAJOR_SECTIONS)[number]['id']) => {
+    const sec = MAJOR_SECTIONS.find((s) => s.id === sectionId);
+    if (!sec || sec.subsections.length === 0) return;
+    navigate({ kind: 'subsection', subsectionId: sec.subsections[0].id });
+  };
+
+  const activeSubsection =
+    route.kind === 'subsection' ? findSubsectionById(route.subsectionId) : null;
+  const activeBasic =
+    route.kind === 'basic'
+      ? (BASIC_PAGES.find((b) => b.id === route.basicId) ?? BASIC_PAGES[0])
+      : null;
+  const currentTheorem = THEOREMS[activeSubsection?.labTheoremId ?? state.activeTheorem];
+  const currentMajor = activeSubsection
+    ? (MAJOR_SECTIONS.find((s) => s.id === activeSubsection.sectionId) ?? MAJOR_SECTIONS[0])
+    : MAJOR_SECTIONS[0];
 
   const sharedProps = {
     studio: state,
@@ -49,196 +85,116 @@ export default function App() {
     degenerateLabel: currentTheorem.degenerateLabel,
   };
 
-  const renderActiveLab = (id: TheoremId) => {
+  const renderActiveLab = (id: TheoremId, keySuffix: string) => {
     switch (id) {
       case 'cr-reality-cline':
-        return <CrossRatioLab {...sharedProps} />;
+        return <CrossRatioLab key={keySuffix} {...sharedProps} />;
       case 'oriented-angle-conformal':
-        return <ConformalAngleLab {...sharedProps} />;
+        return <ConformalAngleLab key={keySuffix} {...sharedProps} />;
       case 'coaxal-pencil-trichotomy':
-        return <CoaxalPencilLab {...sharedProps} />;
+        return <CoaxalPencilLab key={keySuffix} {...sharedProps} />;
       case 'steiner-porism-inversion':
-        return <SteinerPorismLab {...sharedProps} />;
+        return <SteinerPorismLab key={keySuffix} {...sharedProps} />;
       case 'schwarz-reflection-principle':
-        return <SchwarzReflectionLab {...sharedProps} />;
+        return <SchwarzReflectionLab key={keySuffix} {...sharedProps} />;
       case 'mobius-normal-forms':
-        return <MobiusFormsLab {...sharedProps} />;
+        return <MobiusFormsLab key={keySuffix} {...sharedProps} />;
       case 'miquel-bundle-lift':
-        return <MiquelBundleLab {...sharedProps} />;
+        return <MiquelBundleLab key={keySuffix} {...sharedProps} />;
     }
   };
 
-  const handleSelectSection = (sectionId: (typeof SECTIONS)[number]['id']) => {
-    const sec = SECTIONS.find((s) => s.id === sectionId);
-    if (!sec) return;
-    selectTheorem(sec.id, sec.theorems[0]);
-    setMobileMenuOpen(false);
-  };
-
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F9FC] text-[#0F172A]">
-      {/* Strict 3-zone Top Bar Contract */}
-      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-[#D8E0EA]">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
+    <div className="min-h-screen flex bg-[#F7F9FC] text-[#0F172A]">
+      {/* Persistent left side navigation bar */}
+      <Sidebar
+        route={route}
+        onNavigate={navigate}
+        mobileOpen={mobileOpen}
+        onCloseMobile={() => setMobileOpen(false)}
+      />
+
+      {/* Main content area */}
+      <div className="flex-1 min-w-0 flex flex-col">
+        {/* Mobile-only compact header for opening sidebar drawer */}
+        <header className="lg:hidden sticky top-0 z-30 h-14 px-4 bg-white/95 backdrop-blur border-b border-[#D8E0EA] flex items-center justify-between gap-3">
           <button
             type="button"
-            onClick={() => {
-              goHome();
-              setMobileMenuOpen(false);
-            }}
-            className="font-display text-lg font-semibold tracking-tight text-[#0F172A] whitespace-nowrap shrink-0 cursor-pointer"
+            onClick={() => navigate({ kind: 'home' })}
+            className="font-display text-base font-semibold tracking-tight text-[#0F172A] cursor-pointer whitespace-nowrap"
           >
-            Cline Studio
+            Inverse geometry
           </button>
-
-          <nav
-            className="hidden md:flex items-center gap-6 text-sm font-medium"
-            aria-label="Core geometry sections"
+          <button
+            type="button"
+            onClick={() => setMobileOpen(true)}
+            aria-label="Open navigation menu"
+            aria-expanded={mobileOpen}
+            className="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-[#D8E0EA] text-[#0F172A] cursor-pointer"
           >
-            {SECTIONS.map((sec) => {
-              const active = !state.showHome && sec.id === state.activeSection;
-              return (
-                <button
-                  key={sec.id}
-                  type="button"
-                  onClick={() => handleSelectSection(sec.id)}
-                  className={`py-1 whitespace-nowrap shrink-0 border-b-2 transition-colors cursor-pointer ${
-                    active
-                      ? 'border-[#1D4ED8] text-[#0F172A]'
-                      : 'border-transparent text-[#475569] hover:text-[#0F172A]'
-                  }`}
-                >
-                  {sec.navLabel}
-                </button>
-              );
-            })}
-          </nav>
+            <Menu className="w-5 h-5" />
+          </button>
+        </header>
 
-          <div className="flex items-center gap-3 shrink-0">
-            <button
-              type="button"
-              onClick={() => (state.showHome ? handleSelectSection('cline-cross-ratio') : goHome())}
-              className="hidden md:inline-flex items-center px-4 py-2 text-xs font-medium text-white bg-[#0F172A] rounded-lg hover:bg-[#1E293B] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              {state.showHome ? 'Start lab' : 'Overview'}
-            </button>
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen((v) => !v)}
-              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              aria-expanded={mobileMenuOpen}
-              className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-[#D8E0EA] text-[#0F172A] cursor-pointer"
-            >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
-          </div>
-        </div>
+        <main className="flex-1 w-full max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-10 py-6 sm:py-8">
+          {route.kind === 'home' && (
+            <HomeHero
+              onSelectBasic={(basicId) => navigate({ kind: 'basic', basicId })}
+              onSelectSubsection={(subsectionId) =>
+                navigate({ kind: 'subsection', subsectionId })
+              }
+            />
+          )}
 
-        {/* Mobile drawer */}
-        {mobileMenuOpen && (
-          <nav
-            className="md:hidden border-t border-[#E6ECF3] bg-white px-4 py-3 flex flex-col gap-1"
-            aria-label="Mobile geometry sections"
-          >
-            <button
-              type="button"
-              onClick={() => {
-                goHome();
-                setMobileMenuOpen(false);
-              }}
-              className={`text-left px-3 py-2.5 rounded-lg text-sm font-medium min-h-[44px] cursor-pointer ${
-                state.showHome ? 'bg-[#EFF6FF] text-[#1D4ED8]' : 'text-[#334155]'
-              }`}
-            >
-              Overview
-            </button>
-            {SECTIONS.map((sec) => {
-              const active = !state.showHome && sec.id === state.activeSection;
-              return (
-                <button
-                  key={sec.id}
-                  type="button"
-                  onClick={() => handleSelectSection(sec.id)}
-                  className={`text-left px-3 py-2.5 rounded-lg text-sm font-medium min-h-[44px] cursor-pointer ${
-                    active ? 'bg-[#EFF6FF] text-[#1D4ED8]' : 'text-[#334155]'
-                  }`}
-                >
-                  {sec.navLabel}
-                </button>
-              );
-            })}
-          </nav>
-        )}
-      </header>
+          {route.kind === 'basic' && activeBasic && (
+            <BasicConceptPage
+              page={activeBasic}
+              onSelectBasic={(basicId) => navigate({ kind: 'basic', basicId })}
+              onStartSection={handleStartSection}
+            />
+          )}
 
-      <main className="flex-1 max-w-[1280px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-        {state.showHome ? (
-          <HomeHero onStartSection={handleSelectSection} />
-        ) : (
-          <>
-            {/* Clean Page Header: one central concept per page */}
-            <div className="mb-6 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
-              <div className="space-y-1.5 max-w-[74ch]">
+          {route.kind === 'subsection' && activeSubsection && (
+            <>
+              <div className="mb-6 space-y-1.5 max-w-[76ch]">
                 <div className="text-xs text-[#64748B]">
-                  <span>{currentSection.navLabel}</span>
+                  <span>
+                    {currentMajor.code}. {currentMajor.navLabel}
+                  </span>
                   <span aria-hidden="true" className="mx-1.5">·</span>
-                  <MathText text="$\widehat{\mathbb{C}} = \mathbb{C} \cup \{\infty\}$" />
+                  <span className="font-mono tabular-nums">{activeSubsection.code}</span>
                 </div>
-                <h1 className="text-2xl sm:text-3xl font-semibold text-[#0F172A] tracking-tight">
-                  {currentTheorem.title}
+                <h1 className="font-display text-2xl sm:text-3xl font-semibold text-[#0F172A] tracking-tight">
+                  <MathText text={activeSubsection.title} />
                 </h1>
                 <p className="text-sm text-[#475569] leading-relaxed">
-                  <MathText text={currentSection.scope} />
+                  <MathText text={activeSubsection.subtitle} />
                 </p>
               </div>
 
-              {currentSection.theorems.length > 1 && (
-                <div
-                  className="inline-flex items-center gap-1 p-1 bg-[#E6ECF3] rounded-lg self-start md:self-auto shrink-0"
-                  role="tablist"
-                  aria-label="Concepts in this section"
-                >
-                  {currentSection.theorems.map((tId) => {
-                    const t = THEOREMS[tId];
-                    const active = tId === state.activeTheorem;
-                    return (
-                      <button
-                        key={tId}
-                        type="button"
-                        role="tab"
-                        aria-selected={active}
-                        onClick={() => selectTheorem(currentSection.id, tId)}
-                        className={`px-3.5 py-2 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap min-h-[36px] ${
-                          active
-                            ? 'bg-white text-[#0F172A] shadow-sm'
-                            : 'text-[#475569] hover:text-[#0F172A]'
-                        }`}
-                      >
-                        {t.shortLabel}
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
+              {renderActiveLab(activeSubsection.labTheoremId, `lab-${activeSubsection.id}`)}
 
-            {/* Active unified canvas stage */}
-            {renderActiveLab(state.activeTheorem)}
+              {/* Real worked Olympiad example dedicated to this subsection */}
+              <OlympiadExampleCard
+                key={`ex-${activeSubsection.id}`}
+                example={activeSubsection.olympiadExample}
+              />
 
-            {/* In-depth math-typeset theorem explanation */}
-            <TheoremNotes theorem={currentTheorem} degenerate={state.degenerate} />
-          </>
-        )}
-      </main>
+              {/* Full theorem notes */}
+              <TheoremNotes theorem={currentTheorem} degenerate={state.degenerate} />
+            </>
+          )}
+        </main>
 
-      <footer className="border-t border-[#D8E0EA] bg-white mt-12">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#64748B]">
-          <span>Inversive &amp; Möbius Geometry Studio</span>
-          <span>
-            <MathText text="Unified model: $\operatorname{Herm}_2(\mathbb{C})$ under $\operatorname{PGL}_2(\mathbb{C}) \rtimes \mathbb{Z}_2$" />
-          </span>
-        </div>
-      </footer>
+        <footer className="border-t border-[#D8E0EA] bg-white mt-12">
+          <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-10 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#64748B]">
+            <span>Inverse geometry</span>
+            <span>
+              <MathText text="Unified model: $\operatorname{Herm}_2(\mathbb{C})$ under $\operatorname{PGL}_2(\mathbb{C}) \rtimes \mathbb{Z}_2$" />
+            </span>
+          </div>
+        </footer>
+      </div>
     </div>
   );
 }
