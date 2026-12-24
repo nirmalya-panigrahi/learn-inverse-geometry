@@ -45,11 +45,11 @@ export const TheoremNotes: React.FC<TheoremNotesProps> = ({ theorem, degenerate 
         </div>
       </div>
 
-      {/* Invariants & Degenerate Limits */}
+      {/* What Stays the Same & Edge Cases */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6 border-t border-[#E6ECF3]">
         <div>
           <h3 className="text-sm font-semibold text-[#0F172A] mb-3">
-            Invariants That Survive
+            What Stays the Same
           </h3>
           <ul className="space-y-2.5 text-sm leading-relaxed text-[#334155]">
             {theorem.keyInvariants.map((item, idx) => (
@@ -65,7 +65,7 @@ export const TheoremNotes: React.FC<TheoremNotesProps> = ({ theorem, degenerate 
 
         <div>
           <h3 className="text-sm font-semibold text-[#0F172A] mb-3">
-            Degenerate Limits &amp; Failure Modes
+            Edge Cases &amp; Limits
           </h3>
           <ul className="space-y-2.5 text-sm leading-relaxed text-[#334155]">
             {theorem.degenerateLimits.map((item, idx) => (
@@ -80,11 +80,11 @@ export const TheoremNotes: React.FC<TheoremNotesProps> = ({ theorem, degenerate 
         </div>
       </div>
 
-      {/* Olympiad Use Cases & Pitfalls */}
+      {/* When to Use This & Watch Out For */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6 border-t border-[#E6ECF3]">
         <div>
           <h3 className="text-sm font-semibold text-[#0F172A] mb-3">
-            Olympiad Use Cases
+            When to Use This
           </h3>
           <ul className="space-y-2.5 text-sm leading-relaxed text-[#334155]">
             {theorem.olympiadUseCases.map((item, idx) => (
@@ -98,7 +98,7 @@ export const TheoremNotes: React.FC<TheoremNotesProps> = ({ theorem, degenerate 
 
         <div>
           <h3 className="text-sm font-semibold text-[#0F172A] mb-3">
-            Common Pitfalls
+            Watch Out For
           </h3>
           <ul className="space-y-2.5 text-sm leading-relaxed text-[#334155]">
             {theorem.commonPitfalls.map((item, idx) => (
