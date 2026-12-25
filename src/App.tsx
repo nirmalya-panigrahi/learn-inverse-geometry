@@ -3,20 +3,30 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { Menu } from 'lucide-react';
-import { BASIC_PAGES } from './content/basics';
+import { BASIC_PAGES, type BasicId } from './content/basics';
+import {
+  CURRICULUM_MODULES,
+  findModuleById,
+  GUIDED_LABS,
+  type GoDeeperLink,
+  type GuidedLabId,
+  type ModuleId,
+} from './content/curriculum';
 import {
   findSubsectionById,
   MAJOR_SECTIONS,
 } from './content/subsections';
 import { THEOREMS, type TheoremId } from './content/theorems';
+import { useProgress } from './hooks/useProgress';
 import { useStudioState } from './hooks/useStudioState';
 import { MathText } from './components/MathText';
 import { OlympiadExampleCard } from './components/OlympiadExampleCard';
 import { Sidebar, type ActiveRoute } from './components/Sidebar';
 import { TheoremNotes } from './components/TheoremNotes';
 import { BasicConceptPage } from './pages/BasicConceptPage';
+import { CurriculumModulePage } from './pages/CurriculumModulePage';
 import { HomeHero } from './pages/HomeHero';
 import { CrossRatioLab } from './pages/CrossRatioLab';
 import { ConformalAngleLab } from './pages/ConformalAngleLab';
@@ -25,6 +35,50 @@ import { SteinerPorismLab } from './pages/SteinerPorismLab';
 import { SchwarzReflectionLab } from './pages/SchwarzReflectionLab';
 import { MobiusFormsLab } from './pages/MobiusFormsLab';
 import { MiquelBundleLab } from './pages/MiquelBundleLab';
+import { InversionChoiceLab } from './pages/InversionChoiceLab';
+import { SqrtBcInversionLab } from './pages/SqrtBcInversionLab';
+import { PowerRadicalAxisLab } from './pages/PowerRadicalAxisLab';
+import { PolesPolarsLab } from './pages/PolesPolarsLab';
+import { HomothetySpiralLab } from './pages/HomothetySpiralLab';
+
+function routeToHash(r: ActiveRoute): string {
+  switch (r.kind) {
+    case 'home':
+      return '';
+    case 'module':
+      return `#/module/${r.moduleId}`;
+    case 'lab':
+      return `#/lab/${r.labId}`;
+    case 'basic':
+      return `#/basic/${r.basicId}`;
+    case 'subsection':
+      return `#/section/${r.subsectionId}`;
+  }
+}
+
+function parseHashToRoute(rawHash: string): ActiveRoute {
+  const cleaned = rawHash.replace(/^#\/?/, '').trim();
+  if (!cleaned) return { kind: 'home' };
+  const [kind, id] = cleaned.split('/');
+  if (!id) return { kind: 'home' };
+
+  if (kind === 'module' && CURRICULUM_MODULES.some((m) => m.id === id)) {
+    return { kind: 'module', moduleId: id as ModuleId };
+  }
+  if (kind === 'lab' && GUIDED_LABS.some((l) => l.id === id)) {
+    return { kind: 'lab', labId: id as GuidedLabId };
+  }
+  if (kind === 'basic' && BASIC_PAGES.some((b) => b.id === id)) {
+    return { kind: 'basic', basicId: id as BasicId };
+  }
+  if (
+    kind === 'section' &&
+    MAJOR_SECTIONS.some((s) => s.subsections.some((sub) => sub.id === id))
+  ) {
+    return { kind: 'subsection', subsectionId: id };
+  }
+  return { kind: 'home' };
+}
 
 export default function App() {
   const {
@@ -39,21 +93,60 @@ export default function App() {
     setDegenerate,
     resetView,
   } = useStudioState();
-  const [route, setRoute] = useState<ActiveRoute>({ kind: 'home' });
+  const { solvedIds, toggleSolved } = useProgress();
+  const [route, setRoute] = useState<ActiveRoute>(() =>
+    typeof window !== 'undefined' ? parseHashToRoute(window.location.hash) : { kind: 'home' },
+  );
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const navigate = (next: ActiveRoute) => {
-    setRoute(next);
-    if (next.kind === 'home') {
-      goHome();
-    } else if (next.kind === 'subsection') {
-      const sub = findSubsectionById(next.subsectionId);
+  const applyRouteState = useCallback(
+    (next: ActiveRoute) => {
+      setRoute(next);
+      if (next.kind === 'home') {
+        goHome();
+      } else if (next.kind === 'subsection') {
+        const sub = findSubsectionById(next.subsectionId);
+        selectTheorem(sub.sectionId, sub.labTheoremId);
+        if (sub.presetMode === 'parabolic') {
+          setDegenerate(1);
+        }
+      }
+      window.scrollTo?.({ top: 0, behavior: 'auto' });
+    },
+    [goHome, selectTheorem, setDegenerate],
+  );
+
+  // Sync studio theorem state if the page loads directly on a subsection hash
+  useEffect(() => {
+    if (route.kind === 'subsection') {
+      const sub = findSubsectionById(route.subsectionId);
       selectTheorem(sub.sectionId, sub.labTheoremId);
       if (sub.presetMode === 'parabolic') {
         setDegenerate(1);
       }
     }
-    window.scrollTo?.({ top: 0, behavior: 'auto' });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    const onHashChange = () => {
+      const parsed = parseHashToRoute(window.location.hash);
+      applyRouteState(parsed);
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, [applyRouteState]);
+
+  const navigate = (next: ActiveRoute) => {
+    applyRouteState(next);
+    const targetHash = routeToHash(next);
+    if (window.location.hash !== targetHash) {
+      if (targetHash) {
+        window.location.hash = targetHash;
+      } else if (window.location.hash) {
+        window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    }
   };
 
   const handleStartSection = (sectionId: (typeof MAJOR_SECTIONS)[number]['id']) => {
@@ -62,12 +155,22 @@ export default function App() {
     navigate({ kind: 'subsection', subsectionId: sec.subsections[0].id });
   };
 
+  const handleGoDeeper = (target: GoDeeperLink['target']) => {
+    if (target.kind === 'basic') {
+      navigate({ kind: 'basic', basicId: target.basicId });
+    } else {
+      navigate({ kind: 'subsection', subsectionId: target.subsectionId });
+    }
+  };
+
   const activeSubsection =
     route.kind === 'subsection' ? findSubsectionById(route.subsectionId) : null;
   const activeBasic =
     route.kind === 'basic'
       ? (BASIC_PAGES.find((b) => b.id === route.basicId) ?? BASIC_PAGES[0])
       : null;
+  const activeModule =
+    route.kind === 'module' ? findModuleById(route.moduleId) : null;
   const currentTheorem = THEOREMS[activeSubsection?.labTheoremId ?? state.activeTheorem];
   const currentMajor = activeSubsection
     ? (MAJOR_SECTIONS.find((s) => s.id === activeSubsection.sectionId) ?? MAJOR_SECTIONS[0])
@@ -104,9 +207,23 @@ export default function App() {
     }
   };
 
+  const renderGuidedLab = (id: GuidedLabId) => {
+    switch (id) {
+      case 'lab-inversion-choice':
+        return <InversionChoiceLab key={id} />;
+      case 'lab-sqrt-bc':
+        return <SqrtBcInversionLab key={id} />;
+      case 'lab-power-radical':
+        return <PowerRadicalAxisLab key={id} />;
+      case 'lab-poles-polars':
+        return <PolesPolarsLab key={id} />;
+      case 'lab-homothety-spiral':
+        return <HomothetySpiralLab key={id} />;
+    }
+  };
+
   return (
     <div className="min-h-screen flex bg-[#F7F9FC] text-[#0F172A]">
-      {/* Persistent left side navigation bar */}
       <Sidebar
         route={route}
         onNavigate={navigate}
@@ -114,9 +231,7 @@ export default function App() {
         onCloseMobile={() => setMobileOpen(false)}
       />
 
-      {/* Main content area */}
       <div className="flex-1 min-w-0 flex flex-col">
-        {/* Mobile-only compact header for opening sidebar drawer */}
         <header className="lg:hidden sticky top-0 z-30 h-14 px-4 bg-white/95 backdrop-blur border-b border-[#D8E0EA] flex items-center justify-between gap-3">
           <button
             type="button"
@@ -139,12 +254,29 @@ export default function App() {
         <main className="flex-1 w-full max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-10 py-6 sm:py-8">
           {route.kind === 'home' && (
             <HomeHero
+              onSelectModule={(moduleId) => navigate({ kind: 'module', moduleId })}
+              onSelectLab={(labId) => navigate({ kind: 'lab', labId })}
               onSelectBasic={(basicId) => navigate({ kind: 'basic', basicId })}
               onSelectSubsection={(subsectionId) =>
                 navigate({ kind: 'subsection', subsectionId })
               }
+              solvedIds={solvedIds}
             />
           )}
+
+          {route.kind === 'module' && activeModule && (
+            <CurriculumModulePage
+              key={activeModule.id}
+              module={activeModule}
+              onSelectModule={(moduleId) => navigate({ kind: 'module', moduleId })}
+              onSelectLab={(labId) => navigate({ kind: 'lab', labId })}
+              onGoDeeper={handleGoDeeper}
+              solvedIds={solvedIds}
+              onToggleSolved={toggleSolved}
+            />
+          )}
+
+          {route.kind === 'lab' && renderGuidedLab(route.labId)}
 
           {route.kind === 'basic' && activeBasic && (
             <BasicConceptPage
@@ -174,26 +306,15 @@ export default function App() {
 
               {renderActiveLab(activeSubsection.labTheoremId, `lab-${activeSubsection.id}`)}
 
-              {/* Real worked Olympiad example dedicated to this subsection */}
               <OlympiadExampleCard
                 key={`ex-${activeSubsection.id}`}
                 example={activeSubsection.olympiadExample}
               />
 
-              {/* Full theorem notes */}
               <TheoremNotes theorem={currentTheorem} degenerate={state.degenerate} />
             </>
           )}
         </main>
-
-        <footer className="border-t border-[#D8E0EA] bg-white mt-12">
-          <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-10 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#64748B]">
-            <span>Inverse geometry</span>
-            <span>
-              <MathText text="Unified model: $\operatorname{Herm}_2(\mathbb{C})$ under $\operatorname{PGL}_2(\mathbb{C}) \rtimes \mathbb{Z}_2$" />
-            </span>
-          </div>
-        </footer>
       </div>
     </div>
   );

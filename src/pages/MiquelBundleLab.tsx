@@ -34,7 +34,7 @@ const INITIAL_SEEDS: Record<PtKey, Complex> = {
   A: c(-1.45, 0.25),
   B: c(-0.35, 1.38),
   C: c(1.25, 0.72),
-  D: c(0.62, -1.2),
+  D: c(0.7285, -1.3356),
 };
 
 export const MiquelBundleLab: React.FC<Props> = (props) => {
@@ -157,7 +157,7 @@ export const MiquelBundleLab: React.FC<Props> = (props) => {
           </span>
         </div>
         <div className="flex justify-between gap-2">
-          <span className="text-[#64748B]">Coplanarity residual</span>
+          <span className="text-[#64748B]">Cline residual <Tex expr="|H_{\omega_2}(D')|" /></span>
           <span className="font-mono text-[#0F172A] tabular-nums">{formatNum(data.residual, 3)}</span>
         </div>
       </div>
@@ -196,11 +196,11 @@ export const MiquelBundleLab: React.FC<Props> = (props) => {
       planeCanvas={planeCanvas}
       controls={controls}
       showSpherePlanes={showPlanes}
-      sphereClines={data.circles.slice(0, 4).map((cc) => ({
+      sphereClines={data.circles.map((cc) => ({
         cline: cc.display,
         color: cc.colorKey as InkKey,
         showPlane: cc.label.startsWith('\\omega') || cc.label === '\\Gamma_1',
-        strokeWidth: cc.label.startsWith('\\omega') ? 2.2 : 1.5,
+        strokeWidth: cc.label.startsWith('\\omega') ? 2.2 : 1.4,
       }))}
       spherePoints={[
         { point: data.pts.A, label: 'A', color: 'primary' },

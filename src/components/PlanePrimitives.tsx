@@ -257,7 +257,14 @@ export const PointHandle: React.FC<PointHandleProps> = ({
       onPointerDown={draggable ? onPointerDown : undefined}
       style={draggable ? { cursor: 'grab', touchAction: 'none' } : undefined}
       role={draggable ? 'slider' : undefined}
+      tabIndex={draggable ? 0 : undefined}
       aria-label={draggable ? `Drag point ${label}` : `Point ${label}`}
+      aria-valuemin={draggable ? -Math.round(vp.halfSpan * 1.45 * 10) / 10 : undefined}
+      aria-valuemax={draggable ? Math.round(vp.halfSpan * 1.45 * 10) / 10 : undefined}
+      aria-valuenow={draggable ? Number(point.re.toFixed(2)) : undefined}
+      aria-valuetext={
+        draggable ? `(${point.re.toFixed(2)}, ${point.im.toFixed(2)})` : undefined
+      }
     >
       {draggable && <circle cx={p.x} cy={p.y} r={22} fill="transparent" />}
       {ring && (

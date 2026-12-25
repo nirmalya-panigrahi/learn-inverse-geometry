@@ -85,13 +85,22 @@ export const MobiusFormsLab: React.FC<Props> = (props) => {
       // Line through alpha and beta
       invariantClines.push(applyPoleTiltToCline(clineFromLine(pts.alpha, effBeta), studio.poleTilt));
     } else {
-      // Parabolic tangent pencil at alpha
+      // Parabolic tangent pencil at alpha oriented along -argRad to match 1/(w-alpha)=1/(z-alpha)+s
+      const normalAng = -argRad + Math.PI / 2;
+      const nx = Math.cos(normalAng);
+      const ny = Math.sin(normalAng);
       for (const r of [0.45, 0.85, 1.35]) {
         invariantClines.push(
-          applyPoleTiltToCline(clineFromCircle(c(pts.alpha.re, pts.alpha.im + r), r), studio.poleTilt),
+          applyPoleTiltToCline(
+            clineFromCircle(c(pts.alpha.re + nx * r, pts.alpha.im + ny * r), r),
+            studio.poleTilt,
+          ),
         );
         invariantClines.push(
-          applyPoleTiltToCline(clineFromCircle(c(pts.alpha.re, pts.alpha.im - r), r), studio.poleTilt),
+          applyPoleTiltToCline(
+            clineFromCircle(c(pts.alpha.re - nx * r, pts.alpha.im - ny * r), r),
+            studio.poleTilt,
+          ),
         );
       }
     }
@@ -114,16 +123,29 @@ export const MobiusFormsLab: React.FC<Props> = (props) => {
     onReset();
   };
 
+  const ensureSeparateFixedPoints = () => {
+    setPts((prev) => {
+      const dist = Math.hypot(prev.alpha.re - prev.beta.re, prev.alpha.im - prev.beta.im);
+      if (dist < 0.25) {
+        return { ...prev, alpha: c(-1.0, 0), beta: c(1.0, 0) };
+      }
+      return prev;
+    });
+  };
+
   const applyPreset = (preset: 'elliptic' | 'hyperbolic' | 'loxodromic' | 'parabolic') => {
     if (preset === 'elliptic') {
+      ensureSeparateFixedPoints();
       setLogMod(0);
       setArgDeg(40);
       props.onDegenerate(0);
     } else if (preset === 'hyperbolic') {
+      ensureSeparateFixedPoints();
       setLogMod(0.55);
       setArgDeg(0);
       props.onDegenerate(0);
     } else if (preset === 'loxodromic') {
+      ensureSeparateFixedPoints();
       setLogMod(0.35);
       setArgDeg(35);
       props.onDegenerate(0);
@@ -262,7 +284,7 @@ export const MobiusFormsLab: React.FC<Props> = (props) => {
       <div className="space-y-3 border-t border-[#E2E8F0] pt-4">
         <ControlSlider
           id="mobius-logmod"
-          label="\\ln|\\lambda|"
+          label="\ln|\lambda|"
           isMathLabel
           value={logMod}
           min={-0.9}
@@ -273,7 +295,7 @@ export const MobiusFormsLab: React.FC<Props> = (props) => {
         />
         <ControlSlider
           id="mobius-arg"
-          label="\\arg\\lambda"
+          label="\arg\lambda"
           isMathLabel
           value={argDeg}
           min={-180}

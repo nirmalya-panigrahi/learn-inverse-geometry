@@ -356,7 +356,7 @@ export const BasicConceptPage: React.FC<BasicConceptPageProps> = ({
             </div>
             <ControlSlider
               id="basic-pencil-mix"
-              label="Blend parameter \lambda"
+              label="\text{Blend parameter }\lambda"
               isMathLabel
               value={mixLambda}
               min={0}

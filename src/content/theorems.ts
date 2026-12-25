@@ -90,11 +90,11 @@ export const THEOREMS: Record<TheoremId, TheoremContent> = {
     keyInvariants: [
       'Any Möbius map leaves the cross-ratio $(z_1, z_2; z_3, z_4)$ completely unchanged.',
       'An inversion replaces $(z_1, z_2; z_3, z_4)$ with its complex conjugate $\\overline{(z_1, z_2; z_3, z_4)}$, so a real cross-ratio stays real.',
-      'A cross-ratio equals $-1$ exactly when $(z_1, z_2)$ and $(z_3, z_4)$ form a harmonic pair (split each other in equal opposite ratios).',
+      'A cross-ratio equals $-1$ exactly when $(z_1, z_2)$ and $(z_3, z_4)$ are harmonically separated (dividing internally and externally in the same ratio).',
     ],
     degenerateLabel: 'Push $z_4 \\to \\infty$',
     degenerateExplanation:
-      'As $z_4$ recedes toward $\\infty$ on $\\mathbb{S}^2$, the factor $(z_2 - z_4)/(z_1 - z_4) \\to 1$, reducing the cross-ratio to the simple ratio $(z_1 - z_3)/(z_2 - z_3)$. The unique cline through $(z_1, z_2, z_3, \\infty)$ becomes a Euclidean line.',
+      'As $z_4$ recedes toward $\\infty$ on $\\mathbb{S}^2$, the factor $(z_2 - z_4)/(z_1 - z_4) \\to 1$, reducing the cross-ratio to the simple ratio $(z_1 - z_3)/(z_2 - z_3)$. When $z_1, z_2, z_3$ are collinear, the cline through $(z_1, z_2, z_3, \\infty)$ is that Euclidean line.',
     degenerateLimits: [
       'If one point moves to $\\infty$ (say $z_4 = \\infty$), the formula shrinks to the ordinary ratio $\\frac{z_1 - z_3}{z_2 - z_3}$.',
       'If any two points overlap, the cross-ratio collapses to $0$, $1$, or $\\infty$ and can no longer tell whether the points share a circle.',
@@ -106,7 +106,7 @@ export const THEOREMS: Record<TheoremId, TheoremContent> = {
     ],
     commonPitfalls: [
       'Changing the order of the four points changes $\\lambda$ to $1 - \\lambda$ or $1/\\lambda$. Pick one order and stick with it.',
-      'Just knowing $\\lambda$ is real does not tell you the order of the points around the circle. Check its sign: $(-\\infty, 0)$, $(0, 1)$, or $(1, \\infty)$.',
+      'Just knowing $\\lambda$ is real does not tell you the order of the points around the circle. Check which interval it falls in: $(-\\infty, 0)$, $(0, 1)$, or $(1, \\infty)$.',
     ],
   },
 
@@ -155,7 +155,7 @@ export const THEOREMS: Record<TheoremId, TheoremContent> = {
     keyInvariants: [
       'Every circle in the matching partner pencil crosses every circle in the main pencil at $90^\\circ$.',
       'The two limiting points $p$ and $p^*$ mirror each other across every circle in the pencil.',
-      'The radical axis is just the one straight line in the family ($a = 0$). Every point on it has equal power to $H_1$ and $H_2$.',
+      'When at least one generator is a circle, the radical axis is the unique straight line in the family ($a = 0$). Every point on it has equal power to $H_1$ and $H_2$.',
     ],
     degenerateLabel: 'Slide $C_2$ through tangency',
     degenerateExplanation:
@@ -183,7 +183,7 @@ export const THEOREMS: Record<TheoremId, TheoremContent> = {
     statement:
       'For two nested disjoint circles $C_{\\text{out}}, C_{\\text{in}}$, whether a tangent chain of $n$ circles closes up after $k$ turns depends solely on the Möbius-invariant radii ratio $r_{\\text{out}}/r_{\\text{in}}$ in the concentric gauge—never on the starting contact angle.',
     intuition:
-      'Because $C_{\\text{out}}$ and $C_{\\text{in}}$ form a non-intersecting coaxal pair, there is a Möbius automorphism sending their inner limiting point $p$ to $0$ and outer limiting point $p^*$ to $\\infty$. In this concentric gauge every tangent circle in the chain has the same radius $\\frac{1}{2}(1 - r_{\\text{in}})$, making closure immediately equivalent to $\\frac{r_{\\text{in}}}{r_{\\text{out}}} = \\frac{1 - \\sin(k\\pi/n)}{1 + \\sin(k\\pi/n)}$.',
+      'Because $C_{\\text{out}}$ and $C_{\\text{in}}$ form a non-intersecting coaxal pair, there is a Möbius automorphism sending their inner limiting point $p$ to $0$ and outer limiting point $p^*$ to $\\infty$ (with $r_{\\text{out}} = 1$). In this concentric gauge every tangent circle in the chain has the same radius $\\frac{1}{2}(r_{\\text{out}} - r_{\\text{in}})$, making closure immediately equivalent to $\\frac{r_{\\text{in}}}{r_{\\text{out}}} = \\frac{1 - \\sin(k\\pi/n)}{1 + \\sin(k\\pi/n)}$ for $0 < k < n/2$.',
     keyFormulaTex: '\\frac{r_{\\text{out}}}{r_{\\text{in}}} = \\frac{1 + \\sin(k\\pi / n)}{1 - \\sin(k\\pi / n)}',
     keyInvariants: [
       'Once the two boundary circles are made concentric, the ratio $r_{\\text{out}}/r_{\\text{in}}$ never changes under any Möbius map.',
@@ -218,9 +218,9 @@ export const THEOREMS: Record<TheoremId, TheoremContent> = {
       'When $\\Gamma$ is a circle of center $O$ and radius $R$, $z^*_\\Gamma = O + R^2 / (\\bar{z} - \\bar{O})$ satisfies $(z, z^*_\\Gamma; A, B) = -1$ for every diameter $(A, B)$ on $\\Gamma$ (and in fact for every pair of points where an orthogonal circle meets $\\Gamma$). Scrubbing $\\Gamma$ to flatten its curvature into a line smoothly reduces circle inversion to ordinary Euclidean mirror reflection.',
     keyFormulaTex: 'z^*_\\Gamma = O + \\frac{R^2}{\\overline{z - O}}, \\qquad (z, z^*_\\Gamma; A, B) = -1',
     keyInvariants: [
-      'For any diameter $AB$ of $\\Gamma$ lining up with $z$ and $z^*_\\Gamma$, the cross-ratio is $(z, z^*_\\Gamma; A, B) = -1$.',
+      'For $z \\notin \\Gamma$ and any diameter $AB$ of $\\Gamma$ lining up with $z$ and $z^*_\\Gamma$, the cross-ratio is $(z, z^*_\\Gamma; A, B) = -1$ (if $z \\in \\Gamma$, then $z = z^*_\\Gamma$ and the ratio is degenerate).',
       'Doing a Möbius map first and reflecting second gives the same result as reflecting first and mapping second: $f(z^*_\\Gamma) = f(z)^*_{f(\\Gamma)}$.',
-      'Every circle passing through both $z$ and its reflection $z^*_\\Gamma$ crosses $\\Gamma$ at $90^\\circ$.',
+      'For $z \\notin \\Gamma$, every cline passing through both $z$ and its reflection $z^*_\\Gamma$ crosses $\\Gamma$ at $90^\\circ$ (when $z = O$, those clines are diameters of $\\Gamma$).',
     ],
     degenerateLabel: 'Flatten $\\Gamma$ into a line',
     degenerateExplanation:
@@ -252,7 +252,7 @@ export const THEOREMS: Record<TheoremId, TheoremContent> = {
     keyFormulaTex: '\\tau(A) = \\frac{\\operatorname{tr}^2(A)}{\\det(A)} = \\lambda + \\lambda^{-1} + 2',
     keyInvariants: [
       'The number $\\tau(A) = \\operatorname{tr}^2(A)/\\det(A)$ stays the same even after changing coordinates ($P A P^{-1}$).',
-      'The stretch-and-turn factor $\\lambda = f\'(\\alpha)$ at one fixed point is the reciprocal $1/f\'(\\beta)$ at the other.',
+      'When both fixed points $\\alpha, \\beta$ are finite, the multiplier $\\lambda = f\'(\\alpha)$ at one fixed point is the reciprocal $1/f\'(\\beta)$ at the other.',
       'Two families of circles crossing at $90^\\circ$ stay locked in place as the tracks that points slide along.',
     ],
     degenerateLabel: 'Coalesce $\\beta \\to \\alpha$ (parabolic)',
@@ -294,7 +294,7 @@ export const THEOREMS: Record<TheoremId, TheoremContent> = {
     degenerateLimits: [
       'If the North Pole lies on $\\omega_1$, the base circle unrolls into a straight line on the flat table.',
       'If $D$ moves off the starting circle $\\omega_1$, the 6th circle $\\omega_2$ breaks and misses $D\'$.',
-      'If the starting points line up straight, the picture turns into a mix of straight lines and circles.',
+      'If $A, B, C, D$ lie on a straight line, that line is still a generalized circle through $\\infty$, so Miquel’s theorem continues to hold.',
     ],
     olympiadUseCases: [
       'Turning a tangle of intersecting circles into a simpler 3D picture of flat planes.',

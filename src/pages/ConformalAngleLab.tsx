@@ -1,5 +1,5 @@
 import React, { useMemo, useRef, useState } from 'react';
-import { c, cSub, formatNum, type Complex, type MobiusMatrix } from '../math/complex';
+import { c, cAbs, cScale, cSub, formatNum, type Complex, type MobiusMatrix } from '../math/complex';
 import {
   applyMobiusToCline,
   clineFromCircle,
@@ -137,13 +137,16 @@ export const ConformalAngleLab: React.FC<Props> = (props) => {
     const H1Base = clineFromCircle(pts.c1, r1, 1);
     const H2Base = clineFromCircle(pts.c2, r2, 1);
     const rawHits = intersectClines(H1Base, H2Base);
-    const hitP = rawHits[0] ?? pts.c1;
+    const hasHit = rawHits.length > 0;
+    const hitP: Complex | null = rawHits[0] ?? null;
 
-    // Degenerate scrubber drives map center O straight onto intersection point P
-    const effO = c(
-      pts.origin.re + (hitP.re - pts.origin.re) * studio.degenerate,
-      pts.origin.im + (hitP.im - pts.origin.im) * studio.degenerate,
-    );
+    // Degenerate scrubber drives map center O straight onto intersection point P (when present)
+    const effO = hitP
+      ? c(
+          pts.origin.re + (hitP.re - pts.origin.re) * studio.degenerate,
+          pts.origin.im + (hitP.im - pts.origin.im) * studio.degenerate,
+        )
+      : pts.origin;
 
     const invCircle = clineFromCircle(effO, 0.9, 1);
     let H1ImgBase = H1Base;
@@ -153,12 +156,15 @@ export const ConformalAngleLab: React.FC<Props> = (props) => {
     if (mode === 'inversion') {
       H1ImgBase = invertClineAcrossCline(H1Base, invCircle);
       H2ImgBase = invertClineAcrossCline(H2Base, invCircle);
-      hitImg = invertPointAcrossCline(hitP, invCircle);
+      hitImg = hitP ? invertPointAcrossCline(hitP, invCircle) : null;
     } else {
+      // Bound |oSafe| <= 2 so det(M) = 1 - 0.1125 |oSafe|^2 >= 0.55 everywhere
+      const oLen = cAbs(effO);
+      const oSafe = oLen > 2 ? cScale(effO, 2 / oLen) : effO;
       const M: MobiusMatrix = {
         a: c(1, 0),
-        b: c(-effO.re * 0.45, -effO.im * 0.45),
-        c: c(-effO.re * 0.25, effO.im * 0.25),
+        b: c(-oSafe.re * 0.45, -oSafe.im * 0.45),
+        c: c(-oSafe.re * 0.25, oSafe.im * 0.25),
         d: c(1, 0),
       };
       H1ImgBase = applyMobiusToCline(M, H1Base);
@@ -182,8 +188,10 @@ export const ConformalAngleLab: React.FC<Props> = (props) => {
     const H1Img = applyPoleTiltToCline(H1ImgBase, studio.poleTilt);
     const H2Img = applyPoleTiltToCline(H2ImgBase, studio.poleTilt);
     const O = applyPoleTiltToPoint(effO, studio.poleTilt);
-    const P = rawHits.length > 0 ? applyPoleTiltToPoint(hitP, studio.poleTilt) : null;
+    const P = hitP ? applyPoleTiltToPoint(hitP, studio.poleTilt) : null;
     const PImg = hitImg ? applyPoleTiltToPoint(hitImg, studio.poleTilt) : null;
+    const C1Disp = applyPoleTiltToPoint(pts.c1, studio.poleTilt);
+    const C2Disp = applyPoleTiltToPoint(pts.c2, studio.poleTilt);
 
     return {
       H1,
@@ -194,12 +202,15 @@ export const ConformalAngleLab: React.FC<Props> = (props) => {
       O,
       P,
       PImg,
+      C1Disp,
+      C2Disp,
+      hasHit,
       baseAngleInfo,
       imgAngleInfo,
       innerBefore,
       signedBefore,
       signedAfter,
-      hitDistToO: Math.hypot(cSub(hitP, effO).re, cSub(hitP, effO).im),
+      hitDistToO: hitP ? Math.hypot(cSub(hitP, effO).re, cSub(hitP, effO).im) : Number.POSITIVE_INFINITY,
     };
   }, [pts, r1, r2, mode, studio.degenerate, studio.poleTilt]);
 
@@ -301,22 +312,26 @@ export const ConformalAngleLab: React.FC<Props> = (props) => {
         <PointHandle point={computed.PImg} label="P'" color="emerald" offset={{ dx: 8, dy: 14 }} />
       )}
 
-      <PointHandle
-        point={pts.c1}
-        label="O₁"
-        color="primary"
-        draggable
-        onPointerDown={drag.beginDrag('c1')}
-        offset={{ dx: -24, dy: -8 }}
-      />
-      <PointHandle
-        point={pts.c2}
-        label="O₂"
-        color="crimson"
-        draggable
-        onPointerDown={drag.beginDrag('c2')}
-        offset={{ dx: 10, dy: -8 }}
-      />
+      {computed.C1Disp && (
+        <PointHandle
+          point={computed.C1Disp}
+          label="O₁"
+          color="primary"
+          draggable={Math.abs(studio.poleTilt) < 0.02}
+          onPointerDown={drag.beginDrag('c1')}
+          offset={{ dx: -24, dy: -8 }}
+        />
+      )}
+      {computed.C2Disp && (
+        <PointHandle
+          point={computed.C2Disp}
+          label="O₂"
+          color="crimson"
+          draggable={Math.abs(studio.poleTilt) < 0.02}
+          onPointerDown={drag.beginDrag('c2')}
+          offset={{ dx: 10, dy: -8 }}
+        />
+      )}
       {computed.O && (
         <PointHandle
           point={computed.O}
@@ -484,7 +499,11 @@ export const ConformalAngleLab: React.FC<Props> = (props) => {
         { label: "C_1'", cline: computed.H1Img, color: 'primary' },
       ]}
       statusBanner={
-        mode === 'inversion' && computed.hitDistToO < 0.08 ? (
+        !computed.hasHit ? (
+          <span>
+            <MathText text="▲ Circles $C_1$ and $C_2$ are disjoint: no real intersection point $P$ exists to invert onto $\infty$." />
+          </span>
+        ) : mode === 'inversion' && computed.hitDistToO < 0.08 ? (
           <span>
             <MathText text="▲ Pole $O$ meets $P = C_1 \cap C_2$: both circles straighten into Euclidean lines preserving $|\theta|$ (parallel lines when tangent)." />
           </span>

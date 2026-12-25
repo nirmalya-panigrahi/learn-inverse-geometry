@@ -215,32 +215,38 @@ describe('Theorem engines: pencils, Steiner, Mobius, Miquel', () => {
   });
 
   it('Blue Pill: Miquel six-circle theorem holds when base quad is concyclic', () => {
+    const onUnit = (deg: number) => c(Math.cos((deg * Math.PI) / 180) * 1.4, Math.sin((deg * Math.PI) / 180) * 1.4);
     const bundle = buildMiquelBundle(
-      c(-1.4, 0.2),
-      c(-0.3, 1.3),
-      c(1.2, 0.7),
-      c(0.5, -1.2),
+      onUnit(170),
+      onUnit(105),
+      onUnit(25),
+      onUnit(-65),
       0.45,
       0.5,
       0.55,
       0,
     );
     const omega2 = bundle.circles.find((cc) => cc.label === '\\omega_2')!.cline;
-    expect(Math.abs(clineEvaluate(omega2, bundle.H))).toBeLessThan(0.08);
+    expect(Math.abs(clineEvaluate(omega2, bundle.H))).toBeLessThan(1e-5);
   });
 
-  it('Red Pill: breaking concyclicity in Miquel bundle returns non-empty safe structure', () => {
-    const bundle = buildMiquelBundle(
-      c(-1.4, 0.2),
-      c(-0.3, 1.3),
-      c(1.2, 0.7),
-      c(0.5, -1.2),
+  it('Red Pill: breaking concyclicity in Miquel bundle breaks omega2 incidence safely', () => {
+    const onUnit = (deg: number) => c(Math.cos((deg * Math.PI) / 180) * 1.4, Math.sin((deg * Math.PI) / 180) * 1.4);
+    const broken = buildMiquelBundle(
+      onUnit(170),
+      onUnit(105),
+      onUnit(25),
+      onUnit(-65),
       0.45,
       0.5,
       0.55,
       1,
     );
-    expect(bundle.isCollinear).toBe(true);
-    expect(intersectClines(bundle.circles[0].cline, bundle.circles[1].cline)).toBeDefined();
+    const omega2 = broken.circles.find((cc) => cc.label === '\\omega_2')!.cline;
+    expect(Math.abs(clineEvaluate(omega2, broken.H))).toBeGreaterThan(0.1);
+    expect(intersectClines(broken.circles[0].cline, broken.circles[1].cline)).toBeDefined();
+
+    const collinear = buildMiquelBundle(c(-1.5, 0), c(-0.4, 0), c(0.8, 0), c(1.6, 0), 0.45, 0.5, 0.55, 0);
+    expect(collinear.isCollinear).toBe(true);
   });
 });

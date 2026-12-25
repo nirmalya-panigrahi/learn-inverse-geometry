@@ -2,7 +2,11 @@ import React, { useMemo, useRef, useState } from 'react';
 import { c, formatNum, type Complex } from '../math/complex';
 import { clineFromCircle } from '../math/hermitian';
 import { applyPoleTiltToCline } from '../math/sphere';
-import { buildSteinerChain, steinerExactInnerRadius } from '../math/theorems';
+import {
+  buildSteinerChain,
+  solveSteinerInnerRadiusForOffset,
+  steinerExactInnerRadius,
+} from '../math/theorems';
 import { useSvgDrag } from '../hooks/useSvgDrag';
 import { ControlSlider } from '../components/ControlSlider';
 import { MathText, Tex } from '../components/MathText';
@@ -65,7 +69,7 @@ export const SteinerPorismLab: React.FC<Props> = (props) => {
     const innerCline = applyPoleTiltToCline(
       clineFromCircle(
         concentricView ? c(0, 0) : effOffset,
-        concentricView ? res.concentricInnerR * 1.8 : Math.min(innerR, OUTER_R - Math.hypot(effOffset.re, effOffset.im) - 0.02),
+        concentricView ? res.concentricInnerR * 1.8 : Math.min(innerR, OUTER_R - Math.hypot(effOffset.re, effOffset.im) - 0.04),
         1,
       ),
       studio.poleTilt,
@@ -86,9 +90,10 @@ export const SteinerPorismLab: React.FC<Props> = (props) => {
 
   const snapClosure = () => {
     const targetRIn = steinerExactInnerRadius(n, k);
-    // Approximate centered inner radius and clear degeneracy
-    setOffset(c(0.32, 0.05));
-    setInnerR(Math.min(OUTER_R - 0.45, Math.max(0.15, targetRIn * OUTER_R * 0.96)));
+    const nextOffset = c(0.32, 0.05);
+    const exactR = solveSteinerInnerRadiusForOffset(OUTER_R, nextOffset, targetRIn);
+    setOffset(nextOffset);
+    setInnerR(exactR);
     onDegenerate(0);
   };
 
@@ -167,7 +172,7 @@ export const SteinerPorismLab: React.FC<Props> = (props) => {
         <ControlSlider id="steiner-n" label="Chain count n" value={n} min={3} max={12} step={1} readout={`${n}`} onChange={setN} />
         <ControlSlider id="steiner-k" label="Winding k" value={k} min={1} max={Math.max(1, Math.floor((n - 1) / 2))} step={1} readout={`${k}`} onChange={setK} />
         <ControlSlider id="steiner-r" label="r_{\text{in}}" isMathLabel value={innerR} min={0.18} max={1.35} step={0.02} readout={innerR.toFixed(2)} onChange={setInnerR} />
-        <ControlSlider id="steiner-phase" label="Starting angle \phi" isMathLabel value={phase} min={0} max={Math.PI * 2} step={0.05} readout={`${Math.round((phase * 180) / Math.PI)}°`} onChange={setPhase} />
+        <ControlSlider id="steiner-phase" label="\text{Starting angle }\phi" isMathLabel value={phase} min={0} max={Math.PI * 2} step={0.05} readout={`${Math.round((phase * 180) / Math.PI)}°`} onChange={setPhase} />
       </div>
 
       <div className="space-y-2 border-t border-[#E2E8F0] pt-4">

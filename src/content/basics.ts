@@ -83,7 +83,7 @@ export const BASIC_PAGES: BasicPageContent[] = [
     oneLineIdea: 'Feed four points into one fraction; if the imaginary part is $0$, they share a circle or line.',
     explanation: [
       'In triangle geometry, proving four points are concyclic usually takes a chain of angle chases. The **cross-ratio** replaces the whole chase with one number $\\lambda = (z_1, z_2; z_3, z_4)$.',
-      'Whenever you move the entire picture with a Möbius transformation (including inversion after taking a conjugate), the cross-ratio stays the same.',
+      'Every Möbius transformation preserves the cross-ratio $\\lambda = (z_1, z_2; z_3, z_4)$ exactly. A circle inversion conjugates it instead—sending $\\lambda \\mapsto \\bar{\\lambda}$. Because a real number equals its own conjugate ($\\bar{\\lambda} = \\lambda$), real cross-ratios stay real under inversion, while non-real cross-ratios flip the sign of their imaginary part.',
       'If $\\lambda$ is a purely real number ($\\operatorname{Im}\\lambda = 0$), all four points are guaranteed to lie on one cline (either one circle or one straight line). If $\\lambda = -1$, the quadruple is called **harmonic**—the most famous special case in Olympiads.',
     ],
     keyTakeaway: '$\\operatorname{Im}(z_1, z_2; z_3, z_4) = 0 \\iff z_1, z_2, z_3, z_4$ lie on one circle or line.',

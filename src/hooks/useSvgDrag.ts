@@ -1,4 +1,4 @@
-import { useCallback, useRef } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import type { PointerEvent as ReactPointerEvent, RefObject } from 'react';
 import { c, type Complex } from '../math/complex';
 
@@ -46,6 +46,22 @@ export function useSvgDrag<K extends string>(
     [svgRef, vp],
   );
 
+  const endDrag = useCallback(() => {
+    activeKeyRef.current = null;
+  }, []);
+
+  useEffect(() => {
+    const handleWindowUp = () => {
+      activeKeyRef.current = null;
+    };
+    window.addEventListener('pointerup', handleWindowUp);
+    window.addEventListener('pointercancel', handleWindowUp);
+    return () => {
+      window.removeEventListener('pointerup', handleWindowUp);
+      window.removeEventListener('pointercancel', handleWindowUp);
+    };
+  }, []);
+
   const beginDrag = useCallback(
     (key: K) => (e: ReactPointerEvent<SVGElement>) => {
       e.stopPropagation();
@@ -66,10 +82,6 @@ export function useSvgDrag<K extends string>(
     },
     [clientToWorld, onDrag],
   );
-
-  const endDrag = useCallback(() => {
-    activeKeyRef.current = null;
-  }, []);
 
   return { beginDrag, handlePointerMove, endDrag };
 }

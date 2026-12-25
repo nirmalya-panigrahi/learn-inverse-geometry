@@ -76,7 +76,7 @@ npm run build    # builds static bundle to dist/
 
 ## Deployment (GitHub Pages)
 
-The repository includes `.github/workflows/deploy.yml`, which builds with `GITHUB_PAGES=true` (setting the Vite `base` path to `/inversive-mobius-studio/`) and publishes `dist/` to GitHub Pages on pushes to `main`.
+The repository includes `.github/workflows/deploy.yml`, which runs `npm run build` (using `base: '/learn-inverse-geometry/'` in `vite.config.ts`) and publishes `dist/` to GitHub Pages on pushes to `main`.
 
 ## Environment & Secret Hygiene
 

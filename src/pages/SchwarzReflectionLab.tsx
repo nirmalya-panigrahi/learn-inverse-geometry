@@ -97,7 +97,8 @@ export const SchwarzReflectionLab: React.FC<Props> = (props) => {
     const dRay = rayLine ? applyPoleTiltToCline(rayLine, studio.poleTilt) : null;
     const dOrth = orthCircle ? applyPoleTiltToCline(orthCircle, studio.poleTilt) : null;
 
-    return { gamma, gammaBase, z, zStar, zStarRaw, dA, dB, dRay, dOrth, harmonicCR, isLineLimit, gGeom };
+    const dCenter = gGeom.kind === 'circle' ? applyPoleTiltToPoint(gGeom.center, studio.poleTilt) : null;
+    return { gamma, gammaBase, z, zStar, zStarRaw, dA, dB, dRay, dOrth, dCenter, harmonicCR, isLineLimit, gGeom };
   }, [pts, radius, studio.degenerate, studio.poleTilt]);
 
   const handleReset = () => {
@@ -151,12 +152,12 @@ export const SchwarzReflectionLab: React.FC<Props> = (props) => {
         <PointHandle point={data.dB} label="B" color="emerald" offset={{ dx: -18, dy: -8 }} />
       )}
 
-      {!data.isLineLimit && studio.degenerate < 0.1 && (
+      {!data.isLineLimit && studio.degenerate < 0.1 && data.dCenter && (
         <PointHandle
-          point={pts.center}
+          point={data.dCenter}
           label="O"
           color="primary"
-          draggable
+          draggable={Math.abs(studio.poleTilt) < 0.02}
           onPointerDown={drag.beginDrag('center')}
           offset={{ dx: -18, dy: 16 }}
         />
@@ -202,7 +203,11 @@ export const SchwarzReflectionLab: React.FC<Props> = (props) => {
         <div className="border-t border-[#EDF2F7] pt-2 flex justify-between gap-2">
           <span className="text-[#64748B]">Harmonic ratio</span>
           <span className="font-mono text-[#047857] tabular-nums">
-            <Tex expr={`(z, z^*; A, B) = ${data.harmonicCR.value ? formatComplexTex(data.harmonicCR.value, 2) : '-1'}`} />
+            {data.harmonicCR.degenerate ? (
+              <span>degenerate (z ∈ Γ)</span>
+            ) : (
+              <Tex expr={`(z, z^*; A, B) = ${formatComplexTex(data.harmonicCR.value, 2)}`} />
+            )}
           </span>
         </div>
       </div>

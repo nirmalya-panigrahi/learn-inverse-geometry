@@ -6,7 +6,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
-    base: '/learn-inverse-geometry',
+    base: '/learn-inverse-geometry/',
     plugins: [
       react(),
       tailwindcss(),

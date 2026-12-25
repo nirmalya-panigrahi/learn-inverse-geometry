@@ -1,81 +1,41 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ChevronDown, ChevronRight } from 'lucide-react';
 import { c } from '../math/complex';
 import { clineFromCircle, clineToGeometry } from '../math/hermitian';
 import { applyPoleTiltToCline } from '../math/sphere';
 import { BASIC_PAGES, type BasicId } from '../content/basics';
+import {
+  CURRICULUM_MODULES,
+  GUIDED_LABS,
+  type GuidedLabId,
+  type ModuleId,
+} from '../content/curriculum';
 import { MAJOR_SECTIONS } from '../content/subsections';
 import { MathText, Tex } from '../components/MathText';
 import { RiemannSphereView } from '../components/RiemannSphereView';
 import { ClineShape, PlaneGrid } from '../components/PlanePrimitives';
 
 interface HomeHeroProps {
+  onSelectModule: (id: ModuleId) => void;
+  onSelectLab: (id: GuidedLabId) => void;
   onSelectBasic: (id: BasicId) => void;
   onSelectSubsection: (subsectionId: string) => void;
+  solvedIds?: Set<string>;
 }
 
 const MINI_VP = { width: 320, height: 120, halfSpan: 2.3 };
 
-const BASIC_MINI_DIAGRAMS: Record<BasicId, React.ReactNode> = {
-  'extended-plane': (
-    <svg viewBox="0 0 120 60" className="w-full h-14" aria-hidden="true">
-      <circle cx="60" cy="30" r="20" fill="#F8FAFC" stroke="#94A3B8" strokeWidth="1.2" />
-      <ellipse cx="60" cy="30" rx="20" ry="6.5" fill="none" stroke="#1D4ED8" strokeWidth="1.3" />
-      <circle cx="60" cy="10" r="2.8" fill="#B45309" />
-      <text x="67" y="13" fontSize="10" fill="#B45309" fontFamily="IBM Plex Mono, monospace">∞</text>
-    </svg>
-  ),
-  clines: (
-    <svg viewBox="0 0 120 60" className="w-full h-14" aria-hidden="true">
-      <circle cx="38" cy="30" r="16" fill="#EFF6FF" fillOpacity="0.6" stroke="#1D4ED8" strokeWidth="1.6" />
-      <line x1="74" y1="8" x2="96" y2="52" stroke="#B45309" strokeWidth="1.8" strokeDasharray="4 3" />
-      <text x="58" y="34" fontSize="11" fill="#64748B" textAnchor="middle">↔</text>
-    </svg>
-  ),
-  'hermitian-matrix': (
-    <svg viewBox="0 0 120 60" className="w-full h-14" aria-hidden="true">
-      <rect x="28" y="10" width="64" height="40" rx="6" fill="#F8FAFC" stroke="#CBD5E1" strokeWidth="1.2" />
-      <text x="45" y="27" fontSize="12" fill="#1D4ED8" textAnchor="middle" fontFamily="Fraunces, serif" fontStyle="italic">a</text>
-      <text x="75" y="27" fontSize="12" fill="#BE123C" textAnchor="middle" fontFamily="Fraunces, serif" fontStyle="italic">b̄</text>
-      <text x="45" y="43" fontSize="12" fill="#BE123C" textAnchor="middle" fontFamily="Fraunces, serif" fontStyle="italic">b</text>
-      <text x="75" y="43" fontSize="12" fill="#047857" textAnchor="middle" fontFamily="Fraunces, serif" fontStyle="italic">c</text>
-    </svg>
-  ),
-  'cross-ratio': (
-    <svg viewBox="0 0 120 60" className="w-full h-14" aria-hidden="true">
-      <circle cx="60" cy="30" r="19" fill="none" stroke="#047857" strokeWidth="1.5" />
-      <circle cx="42" cy="24" r="3" fill="#1D4ED8" />
-      <circle cx="61" cy="11" r="3" fill="#1D4ED8" />
-      <circle cx="79" cy="29" r="3" fill="#1D4ED8" />
-      <circle cx="60" cy="49" r="3" fill="#047857" />
-    </svg>
-  ),
-  'mobius-vs-inversion': (
-    <svg viewBox="0 0 120 60" className="w-full h-14" aria-hidden="true">
-      <line x1="22" y1="44" x2="52" y2="18" stroke="#1D4ED8" strokeWidth="1.5" />
-      <line x1="22" y1="44" x2="54" y2="44" stroke="#BE123C" strokeWidth="1.5" />
-      <path d="M 38 44 A 16 16 0 0 0 34 34" fill="none" stroke="#047857" strokeWidth="1.6" />
-      <line x1="98" y1="44" x2="68" y2="18" stroke="#1D4ED8" strokeWidth="1.5" strokeDasharray="3 2" />
-      <line x1="98" y1="44" x2="66" y2="44" stroke="#BE123C" strokeWidth="1.5" strokeDasharray="3 2" />
-      <path d="M 82 44 A 16 16 0 0 1 86 34" fill="none" stroke="#BE123C" strokeWidth="1.6" />
-    </svg>
-  ),
-  'coaxal-pencils': (
-    <svg viewBox="0 0 120 60" className="w-full h-14" aria-hidden="true">
-      <circle cx="44" cy="30" r="15" fill="none" stroke="#1D4ED8" strokeWidth="1.4" />
-      <circle cx="76" cy="30" r="15" fill="none" stroke="#BE123C" strokeWidth="1.4" />
-      <line x1="60" y1="8" x2="60" y2="52" stroke="#B45309" strokeWidth="1.6" strokeDasharray="3 2.5" />
-    </svg>
-  ),
-};
-
 export const HomeHero: React.FC<HomeHeroProps> = ({
+  onSelectModule,
+  onSelectLab,
   onSelectBasic,
   onSelectSubsection,
+  solvedIds,
 }) => {
   const [tiltDeg, setTiltDeg] = useState(0);
   const [yaw, setYaw] = useState(0.55);
   const [pitch, setPitch] = useState(0.32);
+  const [deeperOpen, setDeeperOpen] = useState(false);
 
   const demo = useMemo(() => {
     const phi = (tiltDeg * Math.PI) / 180;
@@ -89,37 +49,32 @@ export const HomeHero: React.FC<HomeHeroProps> = ({
       {/* Hero Split */}
       <section className="grid grid-cols-1 xl:grid-cols-12 gap-8 lg:gap-10 items-stretch pt-2">
         <div className="xl:col-span-6 flex flex-col justify-center space-y-5">
-          <div className="text-xs font-medium text-[#64748B]">
-            <span>Visual Primer</span>
-            <span aria-hidden="true" className="mx-1.5">·</span>
-            <MathText text="Inverse geometry" />
-          </div>
-
           <h1 className="font-display text-3xl sm:text-5xl font-semibold text-[#0F172A] tracking-tight leading-[1.08]">
             Circles and lines are the same shape.
           </h1>
 
           <p className="text-base leading-[1.7] text-[#334155] max-w-[54ch]">
-            Start slow with six bite-sized visual lessons, then step into five structured
-            Olympiad sections—each broken into focused subsections with real worked examples.
+            Learn Olympiad inversive geometry step by step: eight focused modules with
+            worked proofs and 48 graded problems, five predict-and-drag labs, and optional
+            projective deep dives.
           </p>
 
           <div className="flex flex-wrap items-center gap-4 pt-1">
             <button
               type="button"
-              onClick={() => onSelectBasic('extended-plane')}
+              onClick={() => onSelectModule('angle-chasing')}
               className="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium text-white bg-[#1D4ED8] rounded-lg hover:bg-[#1E40AF] transition-colors cursor-pointer whitespace-nowrap min-h-[44px]"
             >
-              Start the basics
+              Start Module 1
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </button>
 
             <button
               type="button"
-              onClick={() => onSelectSubsection('cr-reality')}
+              onClick={() => onSelectLab('lab-inversion-choice')}
               className="text-sm font-medium text-[#334155] hover:text-[#0F172A] underline underline-offset-4 decoration-[#CBD5E1] hover:decoration-[#0F172A] transition-colors whitespace-nowrap py-2 cursor-pointer"
             >
-              Jump to Section 1
+              Try Guided Lab 1
             </button>
           </div>
         </div>
@@ -194,85 +149,193 @@ export const HomeHero: React.FC<HomeHeroProps> = ({
         </div>
       </section>
 
-      {/* 6 Dedicated Basics Pages */}
+      {/* 8-Module Curriculum */}
       <section className="pt-10 border-t border-[#D8E0EA]">
-        <div className="max-w-[60ch] mb-6 space-y-1.5">
+        <div className="max-w-[64ch] mb-6 space-y-1.5">
           <h2 className="font-display text-2xl font-semibold text-[#0F172A] tracking-tight">
-            Six dedicated basics pages
+            Eight-module curriculum
           </h2>
           <p className="text-sm text-[#475569]">
-            Click any card to open a calm, single-idea lesson with its own interactive graphic.
+            Each module includes goals, prerequisites, a concise lesson, one worked proof,
+            and six graded problems with three layered hints and a hidden solution.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {BASIC_PAGES.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => onSelectBasic(item.id)}
-              className="text-left bg-white border border-[#D8E0EA] hover:border-[#93C5FD] rounded-xl p-4 flex flex-col gap-2.5 transition-colors cursor-pointer group"
-            >
-              <div className="bg-[#F8FAFC] rounded-lg px-3 py-1.5">
-                {BASIC_MINI_DIAGRAMS[item.id]}
-              </div>
-              <div className="flex items-center justify-between text-xs text-[#64748B]">
-                <span className="font-mono tabular-nums">{item.order}</span>
-                <span className="text-[#1D4ED8] opacity-80 group-hover:opacity-100">Open lesson →</span>
-              </div>
-              <h3 className="text-sm font-semibold text-[#0F172A] group-hover:text-[#1D4ED8] transition-colors">
-                {item.navLabel}
-              </h3>
-              <p className="text-xs leading-relaxed text-[#475569]">
-                <MathText text={item.oneLineIdea} />
-              </p>
-            </button>
-          ))}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {CURRICULUM_MODULES.map((mod) => {
+            const solvedCount = solvedIds
+              ? mod.problems.filter((p) => solvedIds.has(p.id)).length
+              : 0;
+            return (
+              <button
+                key={mod.id}
+                type="button"
+                onClick={() => onSelectModule(mod.id)}
+                className="text-left bg-white border border-[#D8E0EA] hover:border-[#93C5FD] rounded-xl p-4 flex flex-col gap-2 transition-colors cursor-pointer group"
+              >
+                <div className="flex items-center justify-between text-xs text-[#64748B]">
+                  <span className="font-mono tabular-nums">Module {mod.order}</span>
+                  <span
+                    className={`tabular-nums ${
+                      solvedCount > 0 ? 'font-medium text-[#047857]' : ''
+                    }`}
+                  >
+                    {solvedCount > 0
+                      ? `${solvedCount} / ${mod.problems.length} solved`
+                      : `${mod.problems.length} problems`}
+                  </span>
+                </div>
+                <h3 className="text-sm font-semibold text-[#0F172A] group-hover:text-[#1D4ED8] transition-colors">
+                  <MathText text={mod.title} />
+                </h3>
+                <p className="text-xs leading-relaxed text-[#475569] line-clamp-3">
+                  <MathText text={mod.summary} />
+                </p>
+              </button>
+            );
+          })}
         </div>
       </section>
 
-      {/* 5 Major Sections & Subsection Index */}
+      {/* 5 Guided Interactive Labs */}
       <section className="pt-10 border-t border-[#D8E0EA]">
-        <div className="mb-6 space-y-1">
+        <div className="max-w-[64ch] mb-6 space-y-1.5">
           <h2 className="font-display text-2xl font-semibold text-[#0F172A] tracking-tight">
-            Sections, subsections &amp; Olympiad examples
+            Five guided interactive labs
           </h2>
           <p className="text-sm text-[#475569]">
-            Every subsection pairs an interactive diagram with a classic worked Olympiad problem.
+            Every lab follows the same sequence: predict → drag → explain → solve.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {MAJOR_SECTIONS.map((sec) => (
-            <div key={sec.id} className="bg-white border border-[#D8E0EA] rounded-xl p-5 space-y-3">
-              <div className="flex items-baseline gap-2">
-                <span className="font-mono text-xs text-[#1D4ED8] tabular-nums">{sec.code}.</span>
-                <h3 className="text-base font-semibold text-[#0F172A]">{sec.title}</h3>
-              </div>
-              <ul className="divide-y divide-[#EDF2F7] text-sm">
-                {sec.subsections.map((sub) => (
-                  <li key={sub.id}>
-                    <button
-                      type="button"
-                      onClick={() => onSelectSubsection(sub.id)}
-                      className="w-full py-2.5 flex items-center justify-between gap-3 text-left text-[#334155] hover:text-[#1D4ED8] transition-colors cursor-pointer"
-                    >
-                      <span className="flex items-center gap-2 min-w-0">
-                        <span className="font-mono text-[11px] text-[#64748B] tabular-nums shrink-0">
-                          {sub.code}
-                        </span>
-                        <span className="truncate font-medium">{sub.navLabel}</span>
-                      </span>
-                      <span className="text-xs text-[#64748B] truncate max-w-[45%]">
-                        {sub.olympiadExample.source}
-                      </span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {GUIDED_LABS.map((lab) => (
+            <button
+              key={lab.id}
+              type="button"
+              onClick={() => onSelectLab(lab.id)}
+              className="text-left bg-white border border-[#D8E0EA] hover:border-[#93C5FD] rounded-xl p-4 flex flex-col gap-1.5 transition-colors cursor-pointer group"
+            >
+              <div className="text-xs font-mono text-[#1D4ED8] tabular-nums">{lab.order}</div>
+              <h3 className="text-sm font-semibold text-[#0F172A] group-hover:text-[#1D4ED8] transition-colors">
+                <MathText text={lab.title} />
+              </h3>
+              <p className="text-xs leading-relaxed text-[#475569]">
+                <MathText text={lab.summary} />
+              </p>
+            </button>
           ))}
+
+          <button
+            type="button"
+            onClick={() => {
+              setDeeperOpen(true);
+              requestAnimationFrame(() => {
+                document
+                  .getElementById('home-go-deeper')
+                  ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              });
+            }}
+            className="text-left bg-[#F8FAFC] border border-dashed border-[#CBD5E1] hover:border-[#93C5FD] rounded-xl p-4 flex flex-col justify-between gap-1.5 transition-colors cursor-pointer group"
+          >
+            <div className="text-xs font-mono text-[#64748B]">Optional</div>
+            <div className="space-y-1">
+              <h3 className="text-sm font-semibold text-[#334155] group-hover:text-[#1D4ED8] transition-colors inline-flex items-center gap-1.5">
+                Sphere &amp; matrix labs
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </h3>
+              <p className="text-xs leading-relaxed text-[#64748B]">
+                Explore projective primers, Hermitian matrices, and the Riemann sphere.
+              </p>
+            </div>
+          </button>
         </div>
+      </section>
+
+      {/* Collapsible Go Deeper: Hermitian, PGL2, Sphere */}
+      <section
+        id="home-go-deeper"
+        className="bg-[#F8FAFC] border border-[#D8E0EA] rounded-xl overflow-hidden scroll-mt-6"
+      >
+        <button
+          type="button"
+          onClick={() => setDeeperOpen((v) => !v)}
+          aria-expanded={deeperOpen}
+          className="w-full px-5 py-4 flex items-center justify-between gap-3 text-left cursor-pointer hover:bg-[#F1F5F9] transition-colors"
+        >
+          <div>
+            <div className="text-xs font-mono text-[#64748B]">Optional</div>
+            <h2 className="text-base font-semibold text-[#0F172A]">
+              Go deeper: Hermitian matrices, <Tex expr="\mathrm{PGL}_2(\mathbb{C})" />, and the Riemann sphere
+            </h2>
+          </div>
+          {deeperOpen ? (
+            <ChevronDown className="w-4 h-4 text-[#475569] shrink-0" aria-hidden="true" />
+          ) : (
+            <ChevronRight className="w-4 h-4 text-[#475569] shrink-0" aria-hidden="true" />
+          )}
+        </button>
+
+        {deeperOpen && (
+          <div className="px-5 pb-6 pt-3 border-t border-[#E2E8F0] space-y-6">
+            <div className="space-y-2">
+              <h3 className="text-xs font-semibold text-[#475569] uppercase tracking-wider">
+                Projective primers (6 pages)
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                {BASIC_PAGES.map((b) => (
+                  <button
+                    key={b.id}
+                    type="button"
+                    onClick={() => onSelectBasic(b.id)}
+                    className="text-left bg-white border border-[#D8E0EA] hover:border-[#93C5FD] rounded-lg p-3 space-y-1 transition-colors cursor-pointer"
+                  >
+                    <div className="text-xs font-mono text-[#64748B]">{b.order}</div>
+                    <div className="text-sm font-medium text-[#1D4ED8]">{b.navLabel}</div>
+                    <div className="text-xs text-[#475569]">
+                      <MathText text={b.oneLineIdea} />
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <h3 className="text-xs font-semibold text-[#475569] uppercase tracking-wider">
+                Sphere &amp; matrix sections (5 sections)
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {MAJOR_SECTIONS.map((sec) => (
+                  <div key={sec.id} className="bg-white border border-[#D8E0EA] rounded-lg p-4 space-y-2">
+                    <div className="text-sm font-semibold text-[#0F172A]">
+                      <span className="font-mono text-xs text-[#1D4ED8] mr-1.5">{sec.code}.</span>
+                      {sec.title}
+                    </div>
+                    <ul className="divide-y divide-[#EDF2F7] text-xs">
+                      {sec.subsections.map((sub) => (
+                        <li key={sub.id}>
+                          <button
+                            type="button"
+                            onClick={() => onSelectSubsection(sub.id)}
+                            className="w-full py-1.5 flex items-center justify-between gap-2 text-left text-[#334155] hover:text-[#1D4ED8] cursor-pointer"
+                          >
+                            <span className="truncate">
+                              <span className="font-mono text-[#64748B] mr-1.5">{sub.code}</span>
+                              {sub.navLabel}
+                            </span>
+                            <span className="text-[#64748B] truncate max-w-[40%]">
+                              {sub.olympiadExample.source}
+                            </span>
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
       </section>
     </div>
   );

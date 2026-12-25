@@ -17,9 +17,6 @@ export const OlympiadExampleCard: React.FC<OlympiadExampleCardProps> = ({ exampl
     >
       <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-b border-[#EDF2F7] pb-3">
         <div>
-          <div className="text-xs font-medium text-[#1D4ED8] mb-1">
-            Olympiad Example · {example.source}
-          </div>
           <h2 className="font-display text-lg sm:text-xl font-semibold text-[#0F172A] tracking-tight">
             {example.title}
           </h2>

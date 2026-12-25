@@ -88,7 +88,12 @@ export function analyzeCoaxalPencil(
     if (g1.kind === 'circle' && g2.kind === 'circle') {
       const dVec = cSub(g2.center, g1.center);
       const d = cAbs(dVec);
-      if (d > 1e-6) {
+      if (d <= 1e-6) {
+        // Concentric circles share limiting points 0 (center) and infinity
+        type = 'non-intersecting';
+        limitingPoints = [g1.center];
+        discriminant = (g1.radius - g2.radius) * (g1.radius - g2.radius);
+      } else {
         const u = cScale(dVec, 1 / d);
         // Solve det(H1 + t*radicalAxis) = 0 for point-circles in pencil
         const rA = clineNormalize({
@@ -303,6 +308,30 @@ export function steinerExactInnerRadius(n: number, k = 1): number {
   return (1 - sinVal) / (1 + sinVal);
 }
 
+/**
+ * Solves for the exact inner Euclidean radius r_in (given outerR and offset d = |offset|)
+ * so that the Mobius-invariant concentric inner radius equals targetRIn in (0, 1).
+ */
+export function solveSteinerInnerRadiusForOffset(
+  outerR: number,
+  offset: Complex,
+  targetRIn: number,
+): number {
+  const d = cAbs(offset);
+  const maxR = Math.max(0.05, outerR - d - 0.04);
+  if (d < 1e-5) return Math.min(maxR, Math.max(0.05, targetRIn * outerR));
+  // Binary search since concentric radius is strictly increasing with innerR
+  let lo = 0.02;
+  let hi = maxR;
+  for (let i = 0; i < 40; i++) {
+    const mid = 0.5 * (lo + hi);
+    const r = 1 / buildSteinerConcentricMap(outerR, mid, offset).concentricRatio;
+    if (r < targetRIn) lo = mid;
+    else hi = mid;
+  }
+  return 0.5 * (lo + hi);
+}
+
 export interface SteinerChainResult {
   chain: Array<{ center: Complex; radius: number }>;
   concentricChain: Array<{ center: Complex; radius: number }>;
@@ -505,63 +534,21 @@ export function buildMiquelBundle(
   tG = 0.55,
   degenerate = 0,
 ): MiquelConfiguration {
-  // Degenerate limit smoothly flattens vertices C and D onto line AB
-  const ab = cSub(B, A);
-  const abLen = Math.max(1e-5, cAbs(ab));
-  const abDir = cScale(ab, 1 / abLen);
-  const projOntoAB = (p: Complex): Complex => {
-    const dp = cSub(p, A);
-    const s = dp.re * abDir.re + dp.im * abDir.im;
-    return cAdd(A, cScale(abDir, s));
-  };
-
-  const Ceff = cAdd(cScale(C, 1 - degenerate), cScale(projOntoAB(C), degenerate));
-  const Deff = cAdd(cScale(D, 1 - degenerate), cScale(projOntoAB(D), degenerate));
-
-  const lerp = (u: Complex, v: Complex, t: number) =>
-    cAdd(cScale(u, 1 - t), cScale(v, t));
-
-  const E = lerp(A, B, tE);
-  const F = lerp(B, Ceff, tF);
-  const G = lerp(Ceff, Deff, tG);
-
-  const cBase = clineThroughThreePoints(A, B, Ceff);
-  // First 3 circles define Miquel point M as the second intersection of (AE...) —
-  // Actually for ANY 4 points A,B,C,D and E in (AB), F in (BC), G in (CD),
-  // take (BEF) intersect (CFG) at M != F (wait: Miquel on quadrangle (ABCD) with 4 circle-quads!).
-  // Using the standard 6-circle bundle:
-  // Given 4 points A, B, C, D and 2 free points E, F, let M be chosen cleanly via circle (A, E, F) etc.:
-  // Specifically, for the 4-circle Miquel theorem on cyclic/general quad:
-  //   Pick circle Gamma_1 = (A, B, C, ...), actually the classic 4-point Miquel:
-  //   Let c1 = (A, B, E), c2 = (B, C, F), let M be second intersection of c1 and c2...
-  //   Better: the EXACT symmetric Miquel Six-Circle Theorem (also called the 4+2 bundle):
-  //     Start with two intersecting circles Gamma_1 (A, B, E, F) and Gamma_2 (B, C, G, F) sharing B and F...
-  //     Simplest textbook Olympiad Miquel 4-circle + 2-circle bundle (6 circles total, 8 points!):
-  //     Start with 4 base points A, B, C, D and a point E on circle (AB...), wait:
-  //     Let's take the 4 points on a circle omega_1: A, B, C, D. Pick ANY 4 points A', B', C', D' on another circle,
-  //     NO — pick A', B', C', D' on lines, OR pick ANY 4-circle chain where the 5th circle is guaranteed!
-  //     Guaranteed 100% general construction of the 6-circle Miquel configuration in C:
-  //       Pick 4 points A, B, C, D and a circle Gamma_1 through A, B (controlled by E).
-  //       Pick circle Gamma_2 through B, C (controlled by F), hitting Gamma_1 again at B'.
-  //       Pick circle Gamma_3 through C, D (controlled by G), hitting Gamma_2 again at C'.
-  //       Define A' as second intersection of Gamma_1 and a circle Gamma_4 through D, A...
-  //       By Miquel's Six-Circle Theorem: if A, B, C, D are concyclic (lie on omega_bottom),
-  //       then A', B', C', D' are AUTOMATICALLY concyclic (lie on omega_top)!
-  //       Let's use EXACTLY that! Even better: start with a circle omega_1 through A, B, C, D
-  //       and deform one point with the degenerate scrubber so students see the 6th circle hold OR BREAK!
-  const omega1 = clineThroughThreePoints(A, B, Ceff);
-  let Dtrue = Deff;
-  if (omega1) {
+  const omega1 = clineThroughThreePoints(A, B, C);
+  // Start with D as given (unless degenerate > 0, which pushes D radially off omega1)
+  let Dtrue = D;
+  if (omega1 && degenerate > 0) {
     const g1 = clineToGeometry(omega1);
-    if (g1.kind === 'circle' && degenerate < 0.01) {
-      // Snap D cleanly onto omega1 at its current angular position when not degenerating
-      const ang = Math.atan2(Deff.im - g1.center.im, Deff.re - g1.center.re);
+    if (g1.kind === 'circle') {
+      const ang = Math.atan2(D.im - g1.center.im, D.re - g1.center.re);
+      const radialBoost = degenerate * 0.85;
       Dtrue = c(
-        g1.center.re + g1.radius * Math.cos(ang),
-        g1.center.im + g1.radius * Math.sin(ang),
+        g1.center.re + (g1.radius + radialBoost) * Math.cos(ang),
+        g1.center.im + (g1.radius + radialBoost) * Math.sin(ang),
       );
     }
   }
+  const Ceff = C;
 
   // Construct 4 side circles using centers shifted slightly outward by tE, tF, tG
   const makeSideCircle = (p1: Complex, p2: Complex, bulge: number): HermitianCline => {
@@ -598,8 +585,7 @@ export function buildMiquelBundle(
   circles.push({ label: '\\Gamma_3', cline: cCD, points: [Ceff, Dtrue, C2, D2], colorKey: 'amber' });
   circles.push({ label: '\\Gamma_4', cline: cDA, points: [Dtrue, A, D2, A2], colorKey: 'slate' });
 
-  // Measure deviation of D2 from omega2 (0 iff A,B,C,D concyclic!)
-  const isCollinear = degenerate > 0.85 || !cBase;
+  const isCollinear = !omega1 || clineToGeometry(omega1).kind === 'line';
 
   return {
     A,

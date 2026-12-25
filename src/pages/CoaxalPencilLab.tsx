@@ -110,6 +110,8 @@ export const CoaxalPencilLab: React.FC<Props> = (props) => {
       orthMembers: analysis.orthogonalMembers.map(mapCline),
       basePts: analysis.basePoints.map((p) => applyPoleTiltToPoint(p, studio.poleTilt)),
       limPts: analysis.limitingPoints.map((p) => applyPoleTiltToPoint(p, studio.poleTilt)),
+      c1Disp: applyPoleTiltToPoint(pts.c1, studio.poleTilt),
+      c2Disp: applyPoleTiltToPoint(effC2, studio.poleTilt),
       canInvertLimiting,
     };
   }, [pts, r1, r2, lambda, concentricGauge, studio.degenerate, studio.poleTilt]);
@@ -206,22 +208,26 @@ export const CoaxalPencilLab: React.FC<Props> = (props) => {
 
       {!data.canInvertLimiting && (
         <>
-          <PointHandle
-            point={pts.c1}
-            label="O₁"
-            color="primary"
-            draggable
-            onPointerDown={drag.beginDrag('c1')}
-            offset={{ dx: -24, dy: -8 }}
-          />
-          <PointHandle
-            point={data.effC2}
-            label="O₂"
-            color="crimson"
-            draggable={studio.degenerate < 0.05}
-            onPointerDown={drag.beginDrag('c2')}
-            offset={{ dx: 10, dy: -8 }}
-          />
+          {data.c1Disp && (
+            <PointHandle
+              point={data.c1Disp}
+              label="O₁"
+              color="primary"
+              draggable={Math.abs(studio.poleTilt) < 0.02}
+              onPointerDown={drag.beginDrag('c1')}
+              offset={{ dx: -24, dy: -8 }}
+            />
+          )}
+          {data.c2Disp && (
+            <PointHandle
+              point={data.c2Disp}
+              label="O₂"
+              color="crimson"
+              draggable={studio.degenerate < 0.05 && Math.abs(studio.poleTilt) < 0.02}
+              onPointerDown={drag.beginDrag('c2')}
+              offset={{ dx: 10, dy: -8 }}
+            />
+          )}
         </>
       )}
     </svg>
@@ -404,7 +410,11 @@ export const CoaxalPencilLab: React.FC<Props> = (props) => {
         { label: '\\mathcal{R}\\text{ (radical axis)}', cline: data.radical, color: 'amber' },
       ]}
       statusBanner={
-        data.analysis.type === 'tangent' ? (
+        data.canInvertLimiting && data.analysis.type === 'tangent' ? (
+          <span>
+            <MathText text="▲ Parallel-line gauge active: inverting at the tangency point sends that shared point to $\infty$, turning the entire parabolic pencil into parallel lines." />
+          </span>
+        ) : data.analysis.type === 'tangent' ? (
           <span>
             <MathText text="▲ Parabolic limit ($\Delta = 0$): base points coalesce at one tangency point; inverting there turns the pencil into parallel lines." />
           </span>

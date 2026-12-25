@@ -85,8 +85,12 @@ export const CrossRatioLab: React.FC<Props> = (props) => {
     }
 
     const baseCline = clineThroughThreePoints(pts.z1, baseZ2, pts.z3);
-    const z4Line =
-      z4Raw === null ? clineThroughThreePoints(pts.z1, baseZ2, null) : baseCline;
+    // When z4 = infinity, (z1, z2, z3, infinity) lies on a line iff z1, z2, z3 are collinear
+    const z4Collinear =
+      z4Raw === null &&
+      baseCline !== null &&
+      Math.abs(baseCline.a) < 1e-4;
+    const z4Line = z4Collinear ? baseCline : null;
 
     // Apply global infinity pole tilt phi
     const z1 = applyPoleTiltToPoint(pts.z1, studio.poleTilt);
@@ -318,9 +322,9 @@ export const CrossRatioLab: React.FC<Props> = (props) => {
         <div className="border-t border-[#E2E8F0] pt-3 space-y-1.5 text-[11px]">
           <div className="text-[#64748B] font-medium">Index-swap values</div>
           <div className="grid grid-cols-2 gap-x-2 gap-y-1 font-mono tabular-nums text-[#334155]">
-            <span><Tex expr="1 - \lambda" /></span>
+            <span><Tex expr="z_2 \leftrightarrow z_3:\; 1 - \lambda" /></span>
             <span className="text-right"><Tex expr={formatComplexTex(effective.lambdaOneMinus, 2)} /></span>
-            <span><Tex expr="1 / \lambda" /></span>
+            <span><Tex expr="z_1 \leftrightarrow z_2:\; 1 / \lambda" /></span>
             <span className="text-right"><Tex expr={formatComplexTex(effective.lambdaInv, 2)} /></span>
             <span><Tex expr="|\operatorname{Im}\lambda|" /></span>
             <span className="text-right">{formatNum(cr.imagAbs, 3)}</span>
@@ -331,7 +335,7 @@ export const CrossRatioLab: React.FC<Props> = (props) => {
       <div className="border-t border-[#E2E8F0] pt-3 space-y-2.5">
         <ControlSlider
           id="harmonic-ratio-slider"
-          label="Lock \lambda \in \mathbb{R}"
+          label="\text{Lock }\lambda \in \mathbb{R}"
           isMathLabel
           value={harmonicT}
           min={-3.5}
