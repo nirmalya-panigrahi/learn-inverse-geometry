@@ -2,6 +2,9 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MathText } from './components/MathText';
+import { BASIC_PAGES } from './content/basics';
+import { CURRICULUM_MODULES } from './content/curriculum';
+import { MAJOR_SECTIONS } from './content/subsections';
 import App from './App';
 
 describe('Inverse geometry integration', () => {
@@ -17,6 +20,10 @@ describe('Inverse geometry integration', () => {
     ).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /Eight-module curriculum/i })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /Five guided interactive labs/i })).toBeInTheDocument();
+    expect(screen.getAllByText(/Foundations/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/Core Transformations/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/Olympiad Toolkit/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/Synthesis/i).length).toBeGreaterThanOrEqual(1);
 
     const tiltSlider = screen.getByLabelText(/Tilt the circle toward/i);
     fireEvent.change(tiltSlider, { target: { value: '90' } });
@@ -50,10 +57,10 @@ describe('Inverse geometry integration', () => {
     await user.click(screen.getByRole('button', { name: /Go deeper: cross-ratios/i }));
     expect(screen.getByRole('button', { name: /Basics 04: Cross-Ratio/i })).toBeInTheDocument();
 
-    // Navigate to Module 6 via sidebar
+    // Navigate to Module 7 (√bc inversion) via sidebar
     const nav = screen.getByRole('navigation', { name: /Course navigation/i });
-    await user.click(within(nav).getByRole('button', { name: /6\s*√bc inversion/i }));
-    expect(screen.getByText(/Module 6 of 8/i)).toBeInTheDocument();
+    await user.click(within(nav).getByRole('button', { name: /7\s*√bc inversion/i }));
+    expect(screen.getByText(/Module 7 of 8/i)).toBeInTheDocument();
   });
 
   it('Blue Pill: opens all 5 guided labs and verifies predict feedback & degenerate warnings', async () => {
@@ -61,9 +68,15 @@ describe('Inverse geometry integration', () => {
     render(<App />);
     const nav = screen.getByRole('navigation', { name: /Course navigation/i });
 
-    // Lab 1: Inversion choice
-    await user.click(within(nav).getByRole('button', { name: /L1\s*Inversion centre & radius/i }));
+    // Lab 1: Power & radical axes (Module 2)
+    await user.click(within(nav).getByRole('button', { name: /L1\s*Power & radical axes/i }));
     expect(screen.getByText(/Guided Lab 1/i)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /Collinear centres/i }));
+    expect(screen.getByRole('status')).toHaveTextContent(/collinear/i);
+
+    // Lab 2: Inversion choice (Modules 3 & 5)
+    await user.click(within(nav).getByRole('button', { name: /L2\s*Inversion centre & radius/i }));
+    expect(screen.getByText(/Guided Lab 2/i)).toBeInTheDocument();
     await user.click(
       screen.getByRole('button', { name: /It becomes a straight line not passing through/i }),
     );
@@ -71,29 +84,23 @@ describe('Inverse geometry integration', () => {
     await user.click(screen.getByRole('button', { name: /Snap O onto ω/i }));
     expect(screen.getByRole('status')).toHaveTextContent(/opens into a straight line/i);
 
-    // Lab 2: sqrt(bc) inversion
-    await user.click(within(nav).getByRole('button', { name: /L2\s*√bc inversion/i }));
-    expect(screen.getByText(/Guided Lab 2/i)).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: /Test b = c/i }));
-    expect(screen.getByRole('status')).toHaveTextContent(/Isosceles case/i);
-
-    // Lab 3: Power & radical axes
-    await user.click(within(nav).getByRole('button', { name: /L3\s*Power & radical axes/i }));
+    // Lab 3: Homothety & spiral (Module 4)
+    await user.click(within(nav).getByRole('button', { name: /L3\s*Homothety & spiral/i }));
     expect(screen.getByText(/Guided Lab 3/i)).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: /Collinear centres/i }));
-    expect(screen.getByRole('status')).toHaveTextContent(/collinear/i);
+    await user.click(screen.getByRole('button', { name: 'translation' }));
+    expect(screen.getByRole('status')).toHaveTextContent(/pure translation/i);
 
-    // Lab 4: Poles & polars
+    // Lab 4: Poles & polars (Module 6)
     await user.click(within(nav).getByRole('button', { name: /L4\s*Poles & polars/i }));
     expect(screen.getByText(/Guided Lab 4/i)).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /P at O/i }));
     expect(screen.getByRole('status')).toHaveTextContent(/line at infinity/i);
 
-    // Lab 5: Homothety & spiral
-    await user.click(within(nav).getByRole('button', { name: /L5\s*Homothety & spiral/i }));
+    // Lab 5: sqrt(bc) inversion (Module 7)
+    await user.click(within(nav).getByRole('button', { name: /L5\s*√bc inversion/i }));
     expect(screen.getByText(/Guided Lab 5/i)).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'translation' }));
-    expect(screen.getByRole('status')).toHaveTextContent(/pure translation/i);
+    await user.click(screen.getByRole('button', { name: /Test b = c/i }));
+    expect(screen.getByRole('status')).toHaveTextContent(/Isosceles case/i);
   });
 
   it('Blue Pill: accesses projective primers and sphere/matrix subsections under Go deeper', async () => {
@@ -155,7 +162,7 @@ describe('Inverse geometry integration', () => {
   it('restores a module route from URL hash on mount and ignores unknown hashes', () => {
     window.location.hash = '#/module/sqrt-bc-inversion';
     const { unmount } = render(<App />);
-    expect(screen.getByText(/Module 6 of 8/i)).toBeInTheDocument();
+    expect(screen.getByText(/Module 7 of 8/i)).toBeInTheDocument();
     unmount();
 
     window.location.hash = '#/module/does-not-exist';
@@ -186,7 +193,7 @@ describe('Inverse geometry integration', () => {
     render(<App />);
     const nav = screen.getByRole('navigation', { name: /Course navigation/i });
 
-    await user.click(within(nav).getByRole('button', { name: /L1\s*Inversion centre & radius/i }));
+    await user.click(within(nav).getByRole('button', { name: /L2\s*Inversion centre & radius/i }));
     const lab1Label = document.querySelector('label[for="lab1-omega-r"]');
     expect(lab1Label?.querySelector('.katex')).toBeTruthy();
     expect(lab1Label?.querySelector('.katex-error')).toBeNull();
@@ -204,5 +211,45 @@ describe('Inverse geometry integration', () => {
     expect(argLabel?.querySelector('.katex')).toBeTruthy();
     expect(argLabel?.querySelector('.katex-error')).toBeNull();
     expect(argLabel?.querySelector('.katex-html')?.textContent).toBe('argλ');
+  });
+
+  it('has zero broken Go deeper links and includes the corrected proofs', () => {
+    const validBasicIds = new Set(BASIC_PAGES.map((b) => b.id));
+    const validSubsectionIds = new Set(
+      MAJOR_SECTIONS.flatMap((s) => s.subsections.map((sub) => sub.id)),
+    );
+
+    for (const mod of CURRICULUM_MODULES) {
+      for (const link of mod.goDeeper.links) {
+        if (link.target.kind === 'basic') {
+          expect(validBasicIds.has(link.target.basicId), `Bad basicId in ${mod.id}: ${link.target.basicId}`).toBe(true);
+        } else {
+          expect(
+            validSubsectionIds.has(link.target.subsectionId),
+            `Bad subsectionId in ${mod.id}: ${link.target.subsectionId}`,
+          ).toBe(true);
+        }
+      }
+    }
+
+    const sec13 = MAJOR_SECTIONS[0].subsections.find((s) => s.id === 'harmonic-bundles');
+    expect(sec13?.olympiadExample.steps.join(' ')).not.toMatch(/midpoint of \$BD\$/i);
+
+    const pp4 = CURRICULUM_MODULES.flatMap((m) => m.problems).find((p) => p.id === 'pp-4');
+    expect(pp4?.solution.join(' ')).not.toMatch(/Problem 7\.1/);
+    expect(pp4?.solution.join(' ')).toMatch(/Vieta/);
+
+    const pp6 = CURRICULUM_MODULES.flatMap((m) => m.problems).find((p) => p.id === 'pp-6');
+    expect(pp6?.solution.join(' ')).not.toMatch(/\\triangle PAB/);
+    expect(pp6?.solution.join(' ')).toMatch(/\\triangle QAB/);
+
+    const pr5 = CURRICULUM_MODULES.flatMap((m) => m.problems).find((p) => p.id === 'pr-5');
+    expect(pr5?.solution.join(' ')).not.toMatch(/If \$a \+ c = b \+ d\$/);
+
+    const cc4 = CURRICULUM_MODULES.flatMap((m) => m.problems).find((p) => p.id === 'cc-4');
+    expect(cc4?.title).toMatch(/perpendicular chords/i);
+
+    const mx1 = CURRICULUM_MODULES.flatMap((m) => m.problems).find((p) => p.id === 'mx-1');
+    expect(mx1?.title).toMatch(/Tangents at the ends of a chord/i);
   });
 });

@@ -79,7 +79,7 @@ export const PowerRadicalAxisLab: React.FC = () => {
 
   return (
     <GuidedLabFrame
-      labNumber="3"
+      labNumber="1"
       title="Power of a point and radical axes"
       subtitle="Compare $\\operatorname{Pow}(P, \\omega_1)$ and $\\operatorname{Pow}(P, \\omega_2)$, watch the radical axis stay perpendicular to $O_1O_2$, and locate the radical centre of three circles."
       predict={{

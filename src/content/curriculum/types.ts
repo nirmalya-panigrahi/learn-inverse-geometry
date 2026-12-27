@@ -34,8 +34,49 @@ export interface GoDeeperLink {
     | { kind: 'subsection'; subsectionId: string };
 }
 
+export type CurriculumStageId =
+  | 'foundations'
+  | 'transformations'
+  | 'toolkit'
+  | 'synthesis';
+
+export interface CurriculumStageMeta {
+  id: CurriculumStageId;
+  partLabel: string;
+  title: string;
+  subtitle: string;
+}
+
+export const CURRICULUM_STAGES: CurriculumStageMeta[] = [
+  {
+    id: 'foundations',
+    partLabel: 'Part I',
+    title: 'Foundations',
+    subtitle: 'Build angle-chasing instincts and circle power before introducing any transformations.',
+  },
+  {
+    id: 'transformations',
+    partLabel: 'Part II',
+    title: 'Core Transformations',
+    subtitle: 'Meet the two fundamental ways to move circles: inversion and scaling-rotation.',
+  },
+  {
+    id: 'toolkit',
+    partLabel: 'Part III',
+    title: 'Olympiad Toolkit',
+    subtitle: 'Turn the core ideas into tactical proof weapons: centres, polarity, and √bc inversion.',
+  },
+  {
+    id: 'synthesis',
+    partLabel: 'Part IV',
+    title: 'Synthesis',
+    subtitle: 'Choose the right tool yourself across classic multi-step Olympiad problems.',
+  },
+];
+
 export interface CurriculumModule {
   id: ModuleId;
+  stage: CurriculumStageId;
   order: string;
   navLabel: string;
   title: string;
@@ -67,29 +108,33 @@ export interface GuidedLabMeta {
   navLabel: string;
   title: string;
   summary: string;
+  pairedWith: string;
 }
 
 export const GUIDED_LABS: GuidedLabMeta[] = [
   {
-    id: 'lab-inversion-choice',
-    order: 'L1',
-    navLabel: 'Inversion centre & radius',
-    title: 'Choose the inversion centre and radius',
-    summary: 'Compare circles, lines, and distances before and after inversion.',
-  },
-  {
-    id: 'lab-sqrt-bc',
-    order: 'L2',
-    navLabel: '√bc inversion',
-    title: '$\\sqrt{bc}$ inversion: swapping $B$ and $C$',
-    summary: 'Watch $B \\leftrightarrow C$, $I \\leftrightarrow I_A$, and $BC \\leftrightarrow (ABC)$.',
-  },
-  {
     id: 'lab-power-radical',
-    order: 'L3',
+    order: 'L1',
     navLabel: 'Power & radical axes',
     title: 'Power of a point and radical axes',
     summary: 'Explore equal power lines, tangents, and radical centres.',
+    pairedWith: 'Module 2',
+  },
+  {
+    id: 'lab-inversion-choice',
+    order: 'L2',
+    navLabel: 'Inversion centre & radius',
+    title: 'Choose the inversion centre and radius',
+    summary: 'Compare circles, lines, and distances before and after inversion.',
+    pairedWith: 'Modules 3 & 5',
+  },
+  {
+    id: 'lab-homothety-spiral',
+    order: 'L3',
+    navLabel: 'Homothety & spiral',
+    title: 'Homothety and spiral similarity',
+    summary: 'Locate $S \\in (PAC) \\cap (PBD)$ and watch special cases appear.',
+    pairedWith: 'Module 4',
   },
   {
     id: 'lab-poles-polars',
@@ -97,12 +142,14 @@ export const GUIDED_LABS: GuidedLabMeta[] = [
     navLabel: 'Poles & polars',
     title: 'Poles, polars, and La Hire’s theorem',
     summary: 'Move $P$ inside, on, and outside $\\omega$ and verify reciprocity.',
+    pairedWith: 'Module 6',
   },
   {
-    id: 'lab-homothety-spiral',
+    id: 'lab-sqrt-bc',
     order: 'L5',
-    navLabel: 'Homothety & spiral',
-    title: 'Homothety and spiral similarity',
-    summary: 'Locate $S \\in (PAC) \\cap (PBD)$ and watch special cases appear.',
+    navLabel: '√bc inversion',
+    title: '$\\sqrt{bc}$ inversion: swapping $B$ and $C$',
+    summary: 'Watch $B \\leftrightarrow C$, $I \\leftrightarrow I_A$, and $BC \\leftrightarrow (ABC)$.',
+    pairedWith: 'Module 7',
   },
 ];

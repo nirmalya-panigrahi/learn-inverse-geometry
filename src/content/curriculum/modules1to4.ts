@@ -3,6 +3,7 @@ import type { CurriculumModule } from './types';
 export const MODULES_1_TO_4: CurriculumModule[] = [
   {
     id: 'angle-chasing',
+    stage: 'foundations',
     order: '1',
     navLabel: 'Angle chasing & cyclics',
     title: 'Angle chasing and cyclic quadrilaterals',
@@ -167,6 +168,7 @@ export const MODULES_1_TO_4: CurriculumModule[] = [
   },
   {
     id: 'power-radical-axes',
+    stage: 'foundations',
     order: '2',
     navLabel: 'Power & radical axes',
     title: 'Power of a point and radical axes',
@@ -195,7 +197,7 @@ export const MODULES_1_TO_4: CurriculumModule[] = [
       },
     ],
     linkedLabId: 'lab-power-radical',
-    linkedLabLabel: 'Open Guided Lab 3: Power & radical axes',
+    linkedLabLabel: 'Open Guided Lab 1: Power & radical axes',
     workedExample: {
       title: 'Midpoint of a common external tangent',
       statement:
@@ -292,8 +294,8 @@ export const MODULES_1_TO_4: CurriculumModule[] = [
         solution: [
           'Since $XY$ is the radical axis of $\\omega_1$ and $\\omega_2$, $\\operatorname{Pow}(K, \\omega_1) = \\operatorname{Pow}(K, \\omega_2)$, i.e. $\\overline{KA}\\cdot\\overline{KC} = \\overline{KB}\\cdot\\overline{KD}$.',
           'With real coordinates $a < b < c < d$ for $A, B, C, D$ and $k$ for $K$, we get $(a - k)(c - k) = (b - k)(d - k)$.',
-          'Cancelling $k^2$ gives $k(a + c - b - d) = ac - bd$. If $a + c \\neq b + d$, then $k = \\dfrac{ac - bd}{a + c - b - d}$ is uniquely determined by $A, B, C, D$.',
-          'If $a + c = b + d$, then $ac - bd = \\frac{1}{4}[(a+c)^2 - (a-c)^2] - \\frac{1}{4}[(b+d)^2 - (b-d)^2] = \\frac{1}{4}[(b-d)^2 - (a-c)^2] \\neq 0$ (since $A,B,C,D$ are distinct in order), so $XY \\parallel AD$ ($K = \\infty$) for every choice of $\\omega_1, \\omega_2$.',
+          'Cancelling $k^2$ gives $k(a + c - b - d) = ac - bd$.',
+          'Because $a < b$ and $c < d$, we have $a + c < b + d$ strictly, so $a + c - b - d \\neq 0$. Hence $k = \\dfrac{ac - bd}{a + c - b - d}$ is always a unique finite point determined solely by $A, B, C, D$. (If $\\omega_1, \\omega_2$ are tangent at a single point, their common tangent plays the role of $XY$ and still meets $AD$ at the same point $K$.)',
         ],
       },
       {
@@ -328,14 +330,15 @@ export const MODULES_1_TO_4: CurriculumModule[] = [
         {
           label: 'Section 2.1: Radical Axes & Pencils',
           description: 'Drag circle families and watch the orthogonal pencil react.',
-          target: { kind: 'subsection', subsectionId: 'pencil-families' },
+          target: { kind: 'subsection', subsectionId: 'pencil-trichotomy' },
         },
       ],
     },
   },
   {
     id: 'homothety-spiral',
-    order: '3',
+    stage: 'transformations',
+    order: '4',
     navLabel: 'Homothety & spiral similarity',
     title: 'Homothety and spiral similarity',
     summary:
@@ -363,7 +366,7 @@ export const MODULES_1_TO_4: CurriculumModule[] = [
       },
     ],
     linkedLabId: 'lab-homothety-spiral',
-    linkedLabLabel: 'Open Guided Lab 5: Homothety & spiral similarity',
+    linkedLabLabel: 'Open Guided Lab 3: Homothety & spiral similarity',
     workedExample: {
       title: 'Twin spiral similarity',
       statement:
@@ -487,21 +490,22 @@ export const MODULES_1_TO_4: CurriculumModule[] = [
         'A spiral similarity $f(z) = S + \\lambda(z - S)$ is the affine special case of a loxodromic Möbius map with one fixed point locked at $\\infty$.',
       links: [
         {
-          label: 'Basics 05: Möbius vs Inversion',
+          label: 'Basics 03: Möbius vs Inversion',
           description: 'See why spiral similarities preserve oriented angle sign.',
           target: { kind: 'basic', basicId: 'mobius-vs-inversion' },
         },
         {
           label: 'Section 4.1: Spiral Similarity & Conjugacy',
           description: 'Explore elliptic, hyperbolic, loxodromic, and parabolic normal forms.',
-          target: { kind: 'subsection', subsectionId: 'mobius-conjugacy' },
+          target: { kind: 'subsection', subsectionId: 'fixed-point-classes' },
         },
       ],
     },
   },
   {
     id: 'inversion-basics',
-    order: '4',
+    stage: 'transformations',
+    order: '3',
     navLabel: 'Inversion basics',
     title: 'Inversion basics',
     summary:
@@ -529,7 +533,7 @@ export const MODULES_1_TO_4: CurriculumModule[] = [
       },
     ],
     linkedLabId: 'lab-inversion-choice',
-    linkedLabLabel: 'Open Guided Lab 1: Inversion centre & radius',
+    linkedLabLabel: 'Open Guided Lab 2: Inversion centre & radius',
     workedExample: {
       title: 'Ptolemy’s inequality (and theorem) in three lines',
       statement:

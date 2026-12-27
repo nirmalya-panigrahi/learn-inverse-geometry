@@ -57,7 +57,7 @@ export const SqrtBcInversionLab: React.FC = () => {
 
   return (
     <GuidedLabFrame
-      labNumber="2"
+      labNumber="5"
       title="$\\sqrt{bc}$ inversion: swapping $B$ and $C$"
       subtitle="Combine inversion at $A$ of radius $\\sqrt{bc}$ with reflection across the internal angle bisector $AI$ to see how $\\triangle ABC$ folds onto itself."
       predict={{

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronDown, ChevronUp } from 'lucide-react';
+import { ChevronDown, ChevronRight } from 'lucide-react';
 import type { OlympiadExample } from '../content/subsections';
 import { MathText } from './MathText';
 
@@ -27,12 +27,12 @@ export const OlympiadExampleCard: React.FC<OlympiadExampleCardProps> = ({ exampl
           aria-expanded={showProof}
           className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg border border-[#D8E0EA] bg-[#F8FAFC] text-[#0F172A] hover:bg-[#EFF6FF] hover:border-[#BFDBFE] hover:text-[#1D4ED8] transition-colors cursor-pointer whitespace-nowrap shrink-0 self-start sm:self-auto min-h-[36px]"
         >
-          {showProof ? 'Hide proof' : 'Show proof'}
           {showProof ? (
-            <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
-          ) : (
             <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
+          ) : (
+            <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
           )}
+          {showProof ? 'Hide proof' : 'Show proof'}
         </button>
       </div>
 

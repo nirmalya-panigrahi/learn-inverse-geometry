@@ -3,6 +3,7 @@ import type { CurriculumModule } from './types';
 export const MODULES_5_TO_8: CurriculumModule[] = [
   {
     id: 'choosing-centre',
+    stage: 'toolkit',
     order: '5',
     navLabel: 'Choosing a centre',
     title: 'Choosing an inversion centre',
@@ -13,7 +14,11 @@ export const MODULES_5_TO_8: CurriculumModule[] = [
       'Apply the Feuerbach midpoint inversion with radius $|b - c|/2$.',
       'Recognize when choosing a tangent point flattens two circles into parallel lines.',
     ],
-    prerequisites: ['Module 4 (Inversion basics)', 'Module 2 (Power & radical axes)'],
+    prerequisites: [
+      'Module 2 (Power & radical axes)',
+      'Module 3 (Inversion basics)',
+      'Module 4 (Homothety & spiral similarity)',
+    ],
     lesson: [
       {
         heading: 'The golden rule of choosing $O$',
@@ -31,17 +36,21 @@ export const MODULES_5_TO_8: CurriculumModule[] = [
       },
     ],
     linkedLabId: 'lab-inversion-choice',
-    linkedLabLabel: 'Open Guided Lab 1: Inversion centre & radius',
+    linkedLabLabel: 'Open Guided Lab 2: Inversion centre & radius',
     workedExample: {
-      title: 'Feuerbach’s theorem (incircle & $A$-excircle)',
+      title: 'Feuerbach’s theorem (incircle & all three excircles)',
       statement:
-        'In a scalene triangle $\\triangle ABC$ with $b = AC$, $c = AB$, prove that the nine-point circle $\\omega_9$ is tangent to both the incircle $\\omega$ and the $A$-excircle $\\omega_A$.',
+        'In any triangle $\\triangle ABC$ with side lengths $a = BC$, $b = CA$, $c = AB$, prove that the nine-point circle $\\omega_9$ is tangent to the incircle $\\omega$ and all three excircles $\\omega_A, \\omega_B, \\omega_C$.',
       steps: [
-        'Let $M$ be the midpoint of $BC$, $H_0$ the foot of the altitude from $A$ to $BC$, and $D, E$ the touchpoints of $\\omega, \\omega_A$ on $BC$. Then $MD = ME = |b - c|/2 > 0$.',
-        'Invert in $\\Gamma(M, |b - c|/2)$. Since $MD$ and $ME$ are tangents from $M$ to $\\omega$ and $\\omega_A$ of length $R$, both $\\omega$ and $\\omega_A$ stay fixed.',
-        'Let $L = AI \\cap BC$. Using the angle bisector theorem and the tangent formulas, $MH_0 \\cdot ML = MD^2 = R^2$ (with $H_0, L$ on the same side of $M$ when $b \\neq c$), so $H_0 \\mapsto L$.',
-        'Because $\\omega_9$ passes through $M$, its image $\\ell_9$ is a straight line through $L$. Moreover, $\\ell_9$ is perpendicular to $MN$ (where $N$ is the nine-point centre), making $\\ell_9$ the fourth common tangent to $\\omega$ and $\\omega_A$—the reflection of $BC$ across $AI$.',
-        'Because inversion preserves tangency and $\\ell_9$ is tangent to both $\\omega$ and $\\omega_A$, $\\omega_9$ is tangent to both $\\omega$ and $\\omega_A$. (For $b = c$, all three circles are tangent directly at $M = H_0 = D = E$. Repeating at the midpoints $M_B, M_C$ proves tangency to $\\omega_B, \\omega_C$.)',
+        'Let $M$ be the midpoint of $BC$, $H_0$ the foot of the altitude from $A$ to $BC$, $D, E$ the touchpoints of $\\omega, \\omega_A$ on $BC$, and $L = AI \\cap BC$. Also let $s = \\frac{a+b+c}{2}$.',
+        '**Special case $b = c$:** here $D = E = H_0 = L = M$. By symmetry across the perpendicular bisector $AM$ of $BC$, the centres of $\\omega, \\omega_A, \\omega_9$ all lie on $AM$ and all three circles pass through $M$ with common tangent $BC$, so $\\omega_9$ is tangent to both $\\omega$ and $\\omega_A$ at $M$.',
+        '**General case $b \\neq c$:** since $BD = s - b$ and $BD_a = BE = s - c$, we have $MD = ME = \\left|\\frac{a}{2} - (s - b)\\right| = \\frac{|b - c|}{2} > 0$. Invert in $\\Gamma(M, R)$ with $R = \\frac{|b - c|}{2}$. Because $MD, ME$ are tangents from $M$ to $\\omega, \\omega_A$, the power of $M$ to both circles is $R^2$, so inversion fixes both $\\omega$ and $\\omega_A$.',
+        'Place signed coordinates on line $BC$ with origin $M$, $B = -\\frac{a}{2}$, and $C = \\frac{a}{2}$. From $BH_0 = c\\cos B = \\frac{a^2 + c^2 - b^2}{2a}$ and the angle bisector theorem $BL = \\frac{ac}{b + c}$, we obtain $x_{H_0} = \\frac{c^2 - b^2}{2a}$ and $x_L = \\frac{a(c - b)}{2(b + c)}$. Both share the sign of $c - b$ (for acute, right, and obtuse triangles alike), and $MH_0 \\cdot ML = x_{H_0} x_L = \\frac{(b - c)^2}{4} = MD^2 = R^2$. Thus $H_0 \\mapsto L$ (and $H_0 \\neq M$ since $b \\neq c$).',
+        'Since $\\omega_9$ passes through both $M$ and $H_0$, its image under inversion at $M$ is a straight line $\\ell_9$ through $L$ (**not** through $M$), parallel to the tangent $t_M$ to $\\omega_9$ at $M$.',
+        'Let $N_B, N_C$ be the midpoints of $CA, AB$. Since $M, N_B, N_C \\in \\omega_9$ with $N_B M \\parallel AB$, $N_B N_C \\parallel BC$, and $M N_C \\parallel AC$, the tangent-chord theorem gives (in directed angles mod $180^\\circ$): $\\measuredangle(t_M, BC) = \\measuredangle(t_M, MN_C) + \\measuredangle(MN_C, BC) = \\measuredangle(N_B M, N_B N_C) + \\measuredangle(AC, BC) = \\measuredangle(AB, BC) + \\measuredangle(AC, BC) = \\gamma - \\beta$ (for a CCW triangle with angles $\\alpha, \\beta, \\gamma$).',
+        'Let $\\ell$ be the reflection of line $BC$ across the internal angle bisector $AI$. Then $L \\in \\ell$, and $\\measuredangle(BC, \\ell) = 2\\measuredangle(BC, AI) \\equiv \\beta - \\gamma \\pmod{180^\\circ}$, so $\\measuredangle(\\ell, BC) = \\gamma - \\beta = \\measuredangle(\\ell_9, BC)$. Thus $\\ell_9 = \\ell$.',
+        'Since both $I$ and $I_A$ lie on $AI$, reflecting across $AI$ preserves $\\omega$ and $\\omega_A$. Because $BC$ is tangent to both, its reflection $\\ell = \\ell_9$ is also tangent to both $\\omega$ and $\\omega_A$. Inverting back preserves tangency and fixes $\\omega, \\omega_A$, proving $\\omega_9$ is tangent to both $\\omega$ and $\\omega_A$.',
+        '**$B$- and $C$-excircle cases:** repeat the exact same argument at the midpoint $M_B$ of $CA$ with radius $\\frac{|c - a|}{2}$ (handling $c = a$ by symmetry) to fix $\\omega, \\omega_B$ and prove $\\omega_9$ is tangent to $\\omega_B$, and at the midpoint $M_C$ of $AB$ with radius $\\frac{|a - b|}{2}$ (handling $a = b$ by symmetry) to prove $\\omega_9$ is tangent to $\\omega_C$.',
       ],
     },
     problems: [
@@ -101,20 +110,22 @@ export const MODULES_5_TO_8: CurriculumModule[] = [
       },
       {
         id: 'cc-4',
-        title: 'Arc midpoint from a tangent circle',
+        title: 'Fixed point of perpendicular chords at a tangency',
         difficulty: 'Medium',
         statement:
-          'A circle $\\omega$ lies on the $A$-side of line $BC$, is tangent to $BC$ at $D$, and is internally tangent to $(ABC)$ at $T$. Prove that line $TD$ passes through the midpoint $M$ of arc $BC$ not containing $A$.',
+          'Two circles $\\omega_1(O_1, r_1)$ and $\\omega_2(O_2, r_2)$ are externally tangent at $T$. Variable points $A \\in \\omega_1$ and $B \\in \\omega_2$ (distinct from $T$) satisfy $\\angle ATB = 90^\\circ$. Prove that line $AB$ passes through a fixed point on line $O_1O_2$ when $r_1 \\neq r_2$ (the external homothety centre of $\\omega_1, \\omega_2$), and is always parallel to $O_1O_2$ when $r_1 = r_2$.',
         hints: [
-          'Use the positive homothety $\\mathcal{H}$ centred at $T$ sending $\\omega$ onto $(ABC)$.',
-          'Where does the tangent line $BC$ at $D$ map under $\\mathcal{H}$?',
-          'Identify the point on $(ABC)$ whose tangent is parallel to $BC$ on the side opposite $A$.',
+          'Invert in a circle centred at $T$ with radius $1$ so $\\omega_1$ and $\\omega_2$ become two parallel lines $\\ell_1$ and $\\ell_2$.',
+          'Set up coordinates with $T = (0, 0)$ and $\\ell_1 : x = -a$, $\\ell_2 : x = b$, where $a = \\frac{1}{2r_1}$ and $b = \\frac{1}{2r_2}$. Use $\\angle A\'TB\' = 90^\\circ$ to relate the $y$-coordinates $s, t$ of $A\', B\'$.',
+          'Find where circle $(TA\'B\')$ (with diameter $A\'B\'$) meets the $x$-axis again, then invert back across $T$.',
         ],
         solution: [
-          'Let $\\mathcal{H}$ be the positive homothety centred at $T$ sending $\\omega$ onto $(ABC)$.',
-          'It maps the tangent line $BC$ at $D$ to a line parallel to $BC$ tangent to $(ABC)$ at $M = \\mathcal{H}(D)$.',
-          'Since $\\omega$ lies on the $A$-side of $BC$ and inside $(ABC)$, the outward normal to $\\omega$ at $D$ points away from $A$; thus $M$ is the midpoint of arc $BC$ not containing $A$.',
-          'By definition of homothety, $T, D, M$ are collinear.',
+          'Place coordinates with $T = (0, 0)$, $O_1 = (-r_1, 0)$, and $O_2 = (r_2, 0)$, and invert in the unit circle centred at $T$.',
+          'Then $\\omega_1$ maps to line $\\ell_1 : x = -a$ with $a = \\frac{1}{2r_1}$, and $\\omega_2$ maps to $\\ell_2 : x = b$ with $b = \\frac{1}{2r_2}$. Let $A\' = (-a, s)$ and $B\' = (b, t)$ be the images of $A, B$.',
+          'Because inversion preserves rays through $T$, $\\angle A\'TB\' = 90^\\circ$, so $\\overrightarrow{TA\'} \\cdot \\overrightarrow{TB\'} = -ab + st = 0$, giving $st = ab > 0$ (in particular, $s, t \\neq 0$, so $AB$ never coincides with $O_1O_2$).',
+          'Line $AB$ maps to the circle $(TA\'B\')$, which has diameter $A\'B\'$ and equation $(x + a)(x - b) + (y - s)(y - t) = 0$. Setting $y = 0$ gives $x^2 + (a - b)x + (st - ab) = x(x + a - b) = 0$.',
+          'When $r_1 \\neq r_2$, circle $(TA\'B\')$ always meets the $x$-axis again at the fixed point $Q\' = (b - a, 0) \\neq T$. Inverting back shows line $AB$ always passes through $Q = \\left(\\frac{1}{b - a}, 0\\right) = \\left(\\frac{2r_1 r_2}{r_1 - r_2}, 0\\right)$, which satisfies $\\frac{QO_1}{QO_2} = \\frac{r_1}{r_2}$ and is the external homothety centre of $\\omega_1, \\omega_2$.',
+          'When $r_1 = r_2$, we have $a = b$, so $(TA\'B\')$ is tangent to the $x$-axis at $T$ (since setting $x = 0$ gives $y^2 - (s+t)y = 0$ and the derivative at $(0,0)$ is horizontal). Inverting back sends $(TA\'B\')$ to a line $AB$ parallel to $O_1O_2$.',
         ],
       },
       {
@@ -162,7 +173,7 @@ export const MODULES_5_TO_8: CurriculumModule[] = [
         {
           label: 'Section 3.1: Feuerbach & Steiner',
           description: 'Drag the eccentric gap and snap the exact 6-circle closure.',
-          target: { kind: 'subsection', subsectionId: 'steiner-chains' },
+          target: { kind: 'subsection', subsectionId: 'steiner-porism' },
         },
         {
           label: 'Section 3.2: Schwarz Reflection',
@@ -174,7 +185,8 @@ export const MODULES_5_TO_8: CurriculumModule[] = [
   },
   {
     id: 'sqrt-bc-inversion',
-    order: '6',
+    stage: 'toolkit',
+    order: '7',
     navLabel: '√bc inversion',
     title: '$\\sqrt{bc}$ inversion',
     summary:
@@ -184,7 +196,11 @@ export const MODULES_5_TO_8: CurriculumModule[] = [
       'Track where $B, C, I, I_A, BC, (ABC)$, the incircle, and the $A$-excircle go.',
       'Solve triangle olympiad problems involving mixtilinear incircles, symmedians, and $I$-$I_A$ pairs.',
     ],
-    prerequisites: ['Module 4 (Inversion basics)', 'Module 5 (Choosing a centre)'],
+    prerequisites: [
+      'Module 3 (Inversion basics)',
+      'Module 4 (Homothety & spiral similarity)',
+      'Module 5 (Choosing a centre)',
+    ],
     lesson: [
       {
         heading: 'Why reflect after inverting?',
@@ -202,7 +218,7 @@ export const MODULES_5_TO_8: CurriculumModule[] = [
       },
     ],
     linkedLabId: 'lab-sqrt-bc',
-    linkedLabLabel: 'Open Guided Lab 2: √bc inversion',
+    linkedLabLabel: 'Open Guided Lab 5: √bc inversion',
     workedExample: {
       title: 'The $I$-$I_A$ power formula ($AI \\cdot AI_A = bc$)',
       statement:
@@ -325,7 +341,7 @@ export const MODULES_5_TO_8: CurriculumModule[] = [
         'Composing two anti-holomorphic reflections produces a genuine Möbius transformation $\\Psi \\in \\mathrm{PGL}_2(\\mathbb{C})$ with $\\operatorname{tr}(\\Psi) = 0$ and $\\Psi^2 = \\mathrm{id}$.',
       links: [
         {
-          label: 'Basics 05: Möbius vs Inversion',
+          label: 'Basics 03: Möbius vs Inversion',
           description: 'See why composing two inversions restores orientation.',
           target: { kind: 'basic', basicId: 'mobius-vs-inversion' },
         },
@@ -339,7 +355,8 @@ export const MODULES_5_TO_8: CurriculumModule[] = [
   },
   {
     id: 'poles-polars-harmonic',
-    order: '7',
+    stage: 'toolkit',
+    order: '6',
     navLabel: 'Poles, polars & harmonics',
     title: 'Poles, polars and harmonic bundles',
     summary:
@@ -349,7 +366,11 @@ export const MODULES_5_TO_8: CurriculumModule[] = [
       'Prove Brokard’s theorem for a cyclic quadrilateral.',
       'Spot harmonic bundles $(A, B; C, D) = -1$ and push them across lines and circles.',
     ],
-    prerequisites: ['Module 1 (Angle chasing)', 'Module 2 (Power & radical axes)', 'Module 4 (Inversion basics)'],
+    prerequisites: [
+      'Module 1 (Angle chasing)',
+      'Module 2 (Power & radical axes)',
+      'Module 3 (Inversion basics)',
+    ],
     lesson: [
       {
         heading: 'Poles, polars, and La Hire',
@@ -438,14 +459,16 @@ export const MODULES_5_TO_8: CurriculumModule[] = [
         statement:
           'Two tangents from an external point $P$ touch $\\omega$ at $T_1, T_2$. A secant through $P$ cuts $\\omega$ at $A, B$ and cuts line $T_1T_2$ at $M$. Prove that $(A, B; P, M) = -1$.',
         hints: [
-          'Use the fact that $T_1AT_2B$ is a harmonic quadrilateral: $(T_1, T_2; A, B) = -1$.',
-          'Project these four points from $T_1$ onto the line $PAB$ (using tangent $T_1P$ at $T_1$).',
-          'Cross-ratio invariance under central projection gives $(P, M; A, B) = -1$.',
+          'Use tangent-chord similarity on $\\triangle PT_1A \\sim \\triangle PBT_1$ and $\\triangle PT_2A \\sim \\triangle PBT_2$ (with $PT_1 = PT_2$) to prove $T_1A \\cdot T_2B = T_2A \\cdot T_1B$.',
+          'Deduce that $T_1AT_2B$ is a harmonic quadrilateral: $(T_1, T_2; A, B) = -1$.',
+          'Project these four points from $T_1$ onto line $PAB$ (using tangent $T_1P$ at $T_1$) to obtain $(P, M; A, B) = -1$.',
         ],
         solution: [
-          'Since the tangents at $T_1$ and $T_2$ meet at $P$ on line $AB$, Problem 7.1’s statement implies $(T_1, T_2; A, B) = -1$ on $\\omega$.',
-          'Consider the pencil of four lines through $T_1$: tangent $T_1P$, chord $T_1T_2$, chord $T_1A$, and chord $T_1B$.',
-          'Intersecting this harmonic pencil with line $PAB$ yields the four points $P, M, A, B$ in that order, so $(P, M; A, B) = -1$, which rearranges to $(A, B; P, M) = -1$.',
+          'By the tangent-chord theorem, $\\triangle PT_1A \\sim \\triangle PBT_1$, so $\\frac{T_1A}{T_1B} = \\frac{PT_1}{PB}$. Likewise $\\triangle PT_2A \\sim \\triangle PBT_2$ gives $\\frac{T_2A}{T_2B} = \\frac{PT_2}{PB}$.',
+          'Because $PT_1 = PT_2$, we obtain $\\frac{T_1A}{T_1B} = \\frac{T_2A}{T_2B}$, i.e., $T_1A \\cdot T_2B = T_2A \\cdot T_1B$. Since chord $T_1T_2$ separates $A$ and $B$ along $\\omega$ (the secant enters $\\omega$ through one arc between $T_1, T_2$ and leaves through the other), $(T_1, T_2; A, B)$ is a negative real number of modulus $1$, so $(T_1, T_2; A, B) = -1$.',
+          'Consider the harmonic pencil of four lines through $T_1$: tangent $T_1P$, chord $T_1T_2$, chord $T_1A$, and chord $T_1B$.',
+          'Intersecting this pencil with line $PAB$ yields $P, M, A, B$, so $(P, M; A, B) = -1$, which rearranges to $(A, B; P, M) = -1$.',
+          '**General polar–harmonic equivalence (for any $P \\neq O$, inside or outside $\\omega$):** writing line $PAB$ as $X(t) = P + tu$ ($|u| = 1$, origin at $O$), the intersections $A, B$ satisfy $t^2 + 2(P\\cdot u)t + (|P|^2 - r^2) = 0$. By Vieta’s formulas, $(A, B; P, M) = -1 \\iff 2t_1t_2 = t_M(t_1 + t_2) \\iff 2(|P|^2 - r^2) = -2t_M(P\\cdot u) \\iff P\\cdot(P + t_Mu) = r^2 \\iff M$ lies on the polar $p$ of $P$ (including $M = \\infty$ when $AB \\perp OP$ and $P$ is the midpoint of $AB$).',
         ],
       },
       {
@@ -473,14 +496,15 @@ export const MODULES_5_TO_8: CurriculumModule[] = [
         statement:
           'In a cyclic quadrilateral $ABCD$ inscribed in $\\omega(O, r)$ with no pair of opposite sides parallel, let $P = AB \\cap CD$, $Q = AD \\cap BC$, and $R = AC \\cap BD$. Prove that the polar of $P$ is line $QR$ (and cyclically), so $O$ is the orthocenter of $\\triangle PQR$.',
         hints: [
-          'Let $X = AB \\cap QR$ and $Y = CD \\cap QR$.',
-          'Show $(A, B; P, X) = -1$ and $(C, D; P, Y) = -1$ using the complete quadrilateral $ABCDPQ$ (by Ceva and Menelaus).',
-          'Conclude $X$ and $Y$ both lie on the polar of $P$, so line $XY = QR$ is the polar of $P$.',
+          'Let $X = AB \\cap QR$ and $Y = CD \\cap QR$ (allowing $\\infty$ if $QR$ is parallel to a side).',
+          'In $\\triangle QAB$, cevians $AC, BD, QX$ concur at $R$ while transversal $P, C, D$ cuts sides $AB, QB, QA$. Combine Ceva and Menelaus to show $(A, B; P, X) = -1$.',
+          'Repeat in $\\triangle QCD$ to get $(C, D; P, Y) = -1$, then use the polar–harmonic equivalence from Problem 6.4 to place both $X$ and $Y$ on the polar of $P$.',
         ],
         solution: [
-          'Let $X = AB \\cap QR$ and $Y = CD \\cap QR$. In $\\triangle PAB$, cevians $AC, BD$ meet at $R$ and line $QR$ meets $AB$ at $X$, so Ceva and Menelaus give $(A, B; P, X) = -1$ (specifically, $(P, X; A, B) = -1$).',
-          'By Problem 7.4’s converse (the unique point on secant $PAB$ lying on the polar $p$ of $P$ is the harmonic conjugate of $P$ with respect to $A, B$), we have $X \\in p$.',
-          'Similarly, $(C, D; P, Y) = -1$ gives $Y \\in p$. Since $X \\neq Y$ (as $AB \\neq CD$ and $P \\notin QR$), line $XY = QR$ is the polar of $P$.',
+          'Let $X = AB \\cap QR$ and $Y = CD \\cap QR$ on the projective plane. In $\\triangle QAB$, the three cevians $AC$ (with $C \\in QB$), $BD$ (with $D \\in QA$), and $QX$ (with $X \\in AB$) concur at $R$, while line $PCD$ cuts sides $AB, QB, QA$ at $P, C, D$.',
+          'By Ceva’s and Menelaus’s theorems (in directed lengths): $\\frac{\\overline{AX}}{\\overline{XB}} \\cdot \\frac{\\overline{BC}}{\\overline{CQ}} \\cdot \\frac{\\overline{QD}}{\\overline{DA}} = +1$ and $\\frac{\\overline{AP}}{\\overline{PB}} \\cdot \\frac{\\overline{BC}}{\\overline{CQ}} \\cdot \\frac{\\overline{QD}}{\\overline{DA}} = -1$. Dividing gives $\\frac{\\overline{AX}/\\overline{XB}}{\\overline{AP}/\\overline{PB}} = -1$, i.e. $(A, B; P, X) = -1$. (If $QR \\parallel AB$, then $X = \\infty$, Menelaus yields $\\frac{\\overline{AP}}{\\overline{PB}} = -1$ so $P$ is the midpoint of $AB$, and $(A, B; P, \\infty) = -1$ still holds.)',
+          'By the general polar–harmonic equivalence proved in Problem 6.4 (valid whether $P$ lies outside or inside $\\omega$), $X$ lies on the polar $p$ of $P$ (if $X = \\infty$, then $p \\parallel AB$, i.e. $p \\parallel QR$).',
+          'Applying the exact same Ceva + Menelaus argument in $\\triangle QCD$ (with cevians $CA, DB, QY$ meeting at $R$ and transversal $P, A, B$) gives $(C, D; P, Y) = -1$, so $Y \\in p$. Since $AB \\not\\parallel CD$, $X$ and $Y$ cannot both be $\\infty$; and $X \\neq Y$ because if $X = Y$ then $X = AB \\cap CD = P$, contradicting $(A, B; P, X) = -1$ for distinct $A, B, P$. Thus line $XY = QR$ is the polar of $P$.',
           'By symmetry, $PR$ is the polar of $Q$ and $PQ$ is the polar of $R$. Since each polar is perpendicular to the line joining $O$ to its pole, $OP \\perp QR$, $OQ \\perp PR$, and $OR \\perp PQ$, so $O$ is the orthocenter of $\\triangle PQR$.',
         ],
       },
@@ -498,13 +522,14 @@ export const MODULES_5_TO_8: CurriculumModule[] = [
         {
           label: 'Section 1.3: Harmonic Quads',
           description: 'Explore harmonic conjugates and the parallel-tangent case.',
-          target: { kind: 'subsection', subsectionId: 'harmonic-quads' },
+          target: { kind: 'subsection', subsectionId: 'harmonic-bundles' },
         },
       ],
     },
   },
   {
     id: 'mixed-problems',
+    stage: 'synthesis',
     order: '8',
     navLabel: 'Mixed problems',
     title: 'Mixed Olympiad problems',
@@ -520,8 +545,8 @@ export const MODULES_5_TO_8: CurriculumModule[] = [
       {
         heading: 'Tool-selection checklist',
         body: [
-          'Lots of right angles or cyclic quads point to angle chasing (Module 1). Three concurrent chords or tangents point to the radical centre (Module 2). Tangent circles or midpoints point to homothety (Module 3).',
-          'Many circles through one point $P$ point to inverting at $P$ (Modules 4–5). Triangle setups with $I, I_A, (ABC)$, mixtilinear circles, or symmedians point to $\\sqrt{bc}$ inversion (Module 6). Tangents, secants, and quadrilateral intersections point to poles and polars (Module 7).',
+          'Lots of right angles or cyclic quads point to angle chasing (Module 1). Three concurrent chords or tangents point to the radical centre (Module 2). Many circles through one point $P$ point to inverting at $P$ (Modules 3 & 5).',
+          'Tangent circles or midpoints point to homothety (Module 4). Tangents, secants, and quadrilateral intersections point to poles and polars (Module 6). Triangle setups with $I, I_A, (ABC)$, mixtilinear circles, or symmedians point to $\\sqrt{bc}$ inversion (Module 7).',
         ],
       },
     ],
@@ -539,19 +564,21 @@ export const MODULES_5_TO_8: CurriculumModule[] = [
     problems: [
       {
         id: 'mx-1',
-        title: 'Miquel point of a complete quadrilateral',
+        title: 'Tangents at the ends of a chord through an intersection',
         difficulty: 'Easy',
         statement:
-          'In a quadrilateral $ABCD$ with no opposite sides parallel, let $E = AB \\cap CD$ and $F = AD \\cap BC$. Prove that the four circles $(ADE), (ABF), (BCE), (CDF)$ share a common point $M$.',
+          'Two circles $\\omega_1$ and $\\omega_2$ intersect at distinct points $A$ and $B$. A line through $A$ (not tangent to either circle) meets $\\omega_1$ again at $C$ and $\\omega_2$ again at $D$ (with $C, D$ distinct from $A, B$). Suppose the tangents to $\\omega_1$ at $C$ and to $\\omega_2$ at $D$ meet at a finite point $P$. Prove that $B, C, P, D$ are concyclic.',
         hints: [
-          'Let $M$ be the second intersection of $(ADE)$ and $(ABF)$.',
-          'Prove $M \\in (BCE)$ by chasing $\\measuredangle(MB, ME)$ through line $MA$.',
-          'Prove $M \\in (CDF)$ by chasing $\\measuredangle(MF, MD)$ through line $MA$.',
+          'Use the tangent-chord theorem on $\\omega_1$ to rewrite $\\measuredangle(PC, CB)$ in terms of line $CA$ and chord $AB$.',
+          'Use the tangent-chord theorem on $\\omega_2$ to rewrite $\\measuredangle(BD, DP)$ in terms of chord $AB$ and line $AD$.',
+          'Add $\\measuredangle(PC, CB) + \\measuredangle(CB, BD) + \\measuredangle(BD, DP)$ and use collinearity of $C, A, D$.',
         ],
         solution: [
-          'Let $M$ be the second intersection of $(ADE)$ and $(ABF)$ (if tangent at $A$, set $M = A$ and use tangent angles).',
-          'First, $\\measuredangle(MB, ME) = \\measuredangle(MB, MA) + \\measuredangle(MA, ME) = \\measuredangle(FB, FA) + \\measuredangle(DA, DE) = \\measuredangle(CB, AD) + \\measuredangle(AD, CE) = \\measuredangle(CB, CE)$, so $M \\in (BCE)$.',
-          'Second, $\\measuredangle(MF, MD) = \\measuredangle(MF, MA) + \\measuredangle(MA, MD) = \\measuredangle(BF, BA) + \\measuredangle(EA, ED) = \\measuredangle(CF, AB) + \\measuredangle(AB, CD) = \\measuredangle(CF, CD)$, so $M \\in (CDF)$.',
+          'Work in directed angles modulo $180^\\circ$ (so the proof holds for every configuration, whether $A$ lies between $C$ and $D$ or outside segment $CD$).',
+          'By the tangent-chord theorem on $\\omega_1$ at $C$, $\\measuredangle(PC, CB) = \\measuredangle(CA, AB)$.',
+          'By the tangent-chord theorem on $\\omega_2$ at $D$, $\\measuredangle(BD, DP) = \\measuredangle(BA, AD)$.',
+          'Combining these, $\\measuredangle(PC, PD) = \\measuredangle(PC, CB) + \\measuredangle(CB, BD) + \\measuredangle(BD, DP) = \\measuredangle(CA, AB) + \\measuredangle(CB, BD) + \\measuredangle(BA, AD)$.',
+          'Since $C, A, D$ are collinear (so lines $CA$ and $AD$ coincide) and lines $AB, BA$ coincide, $\\measuredangle(CA, AB) + \\measuredangle(BA, AD) = \\measuredangle(CA, AD) = 0^\\circ$. Thus $\\measuredangle(PC, PD) = \\measuredangle(CB, BD) = \\measuredangle(BC, BD)$, so $B, C, P, D$ are concyclic. (If $P = B$, the four points trivially share a circle.)',
         ],
       },
       {
@@ -659,7 +686,7 @@ export const MODULES_5_TO_8: CurriculumModule[] = [
         {
           label: 'Section 5.1: Miquel Six-Circle Theorem',
           description: 'Lift the full Miquel bundle onto the Riemann sphere.',
-          target: { kind: 'subsection', subsectionId: 'miquel-six-circles' },
+          target: { kind: 'subsection', subsectionId: 'miquel-bundle' },
         },
       ],
     },

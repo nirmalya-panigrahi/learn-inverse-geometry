@@ -6,6 +6,7 @@ import { applyPoleTiltToCline } from '../math/sphere';
 import { BASIC_PAGES, type BasicId } from '../content/basics';
 import {
   CURRICULUM_MODULES,
+  CURRICULUM_STAGES,
   GUIDED_LABS,
   type GuidedLabId,
   type ModuleId,
@@ -71,7 +72,7 @@ export const HomeHero: React.FC<HomeHeroProps> = ({
 
             <button
               type="button"
-              onClick={() => onSelectLab('lab-inversion-choice')}
+              onClick={() => onSelectLab('lab-power-radical')}
               className="text-sm font-medium text-[#334155] hover:text-[#0F172A] underline underline-offset-4 decoration-[#CBD5E1] hover:decoration-[#0F172A] transition-colors whitespace-nowrap py-2 cursor-pointer"
             >
               Try Guided Lab 1
@@ -161,37 +162,69 @@ export const HomeHero: React.FC<HomeHeroProps> = ({
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {CURRICULUM_MODULES.map((mod) => {
-            const solvedCount = solvedIds
-              ? mod.problems.filter((p) => solvedIds.has(p.id)).length
-              : 0;
+        <div className="space-y-8">
+          {CURRICULUM_STAGES.map((stage) => {
+            const stageModules = CURRICULUM_MODULES.filter(
+              (m) => m.stage === stage.id,
+            );
+            if (stageModules.length === 0) return null;
             return (
-              <button
-                key={mod.id}
-                type="button"
-                onClick={() => onSelectModule(mod.id)}
-                className="text-left bg-white border border-[#D8E0EA] hover:border-[#93C5FD] rounded-xl p-4 flex flex-col gap-2 transition-colors cursor-pointer group"
-              >
-                <div className="flex items-center justify-between text-xs text-[#64748B]">
-                  <span className="font-mono tabular-nums">Module {mod.order}</span>
-                  <span
-                    className={`tabular-nums ${
-                      solvedCount > 0 ? 'font-medium text-[#047857]' : ''
-                    }`}
-                  >
-                    {solvedCount > 0
-                      ? `${solvedCount} / ${mod.problems.length} solved`
-                      : `${mod.problems.length} problems`}
-                  </span>
+              <div key={stage.id} className="space-y-3">
+                <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 border-b border-[#E6ECF3] pb-2">
+                  <h3 className="text-sm font-semibold text-[#0F172A]">
+                    <span className="font-mono text-xs text-[#1D4ED8] mr-2">
+                      {stage.partLabel}
+                    </span>
+                    {stage.title}
+                  </h3>
+                  <p className="text-xs text-[#64748B]">{stage.subtitle}</p>
                 </div>
-                <h3 className="text-sm font-semibold text-[#0F172A] group-hover:text-[#1D4ED8] transition-colors">
-                  <MathText text={mod.title} />
-                </h3>
-                <p className="text-xs leading-relaxed text-[#475569] line-clamp-3">
-                  <MathText text={mod.summary} />
-                </p>
-              </button>
+
+                <div
+                  className={`grid grid-cols-1 sm:grid-cols-2 ${
+                    stageModules.length === 3
+                      ? 'lg:grid-cols-3'
+                      : stageModules.length === 1
+                        ? 'sm:grid-cols-1 lg:grid-cols-1'
+                        : 'lg:grid-cols-2'
+                  } gap-4`}
+                >
+                  {stageModules.map((mod) => {
+                    const solvedCount = solvedIds
+                      ? mod.problems.filter((p) => solvedIds.has(p.id)).length
+                      : 0;
+                    return (
+                      <button
+                        key={mod.id}
+                        type="button"
+                        onClick={() => onSelectModule(mod.id)}
+                        className="text-left bg-white border border-[#D8E0EA] hover:border-[#93C5FD] rounded-xl p-4 flex flex-col gap-2 transition-colors cursor-pointer group"
+                      >
+                        <div className="flex items-center justify-between text-xs text-[#64748B]">
+                          <span className="font-mono tabular-nums">
+                            Module {mod.order}
+                          </span>
+                          <span
+                            className={`tabular-nums ${
+                              solvedCount > 0 ? 'font-medium text-[#047857]' : ''
+                            }`}
+                          >
+                            {solvedCount > 0
+                              ? `${solvedCount} / ${mod.problems.length} solved`
+                              : `${mod.problems.length} problems`}
+                          </span>
+                        </div>
+                        <h4 className="text-sm font-semibold text-[#0F172A] group-hover:text-[#1D4ED8] transition-colors">
+                          <MathText text={mod.title} />
+                        </h4>
+                        <p className="text-xs leading-relaxed text-[#475569] line-clamp-3">
+                          <MathText text={mod.summary} />
+                        </p>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
             );
           })}
         </div>
@@ -204,7 +237,7 @@ export const HomeHero: React.FC<HomeHeroProps> = ({
             Five guided interactive labs
           </h2>
           <p className="text-sm text-[#475569]">
-            Every lab follows the same sequence: predict → drag → explain → solve.
+            Ordered to match the curriculum. Every lab follows: predict → drag → explain → solve.
           </p>
         </div>
 
@@ -216,7 +249,10 @@ export const HomeHero: React.FC<HomeHeroProps> = ({
               onClick={() => onSelectLab(lab.id)}
               className="text-left bg-white border border-[#D8E0EA] hover:border-[#93C5FD] rounded-xl p-4 flex flex-col gap-1.5 transition-colors cursor-pointer group"
             >
-              <div className="text-xs font-mono text-[#1D4ED8] tabular-nums">{lab.order}</div>
+              <div className="flex items-center justify-between text-xs">
+                <span className="font-mono text-[#1D4ED8] tabular-nums">{lab.order}</span>
+                <span className="text-[#64748B]">{lab.pairedWith}</span>
+              </div>
               <h3 className="text-sm font-semibold text-[#0F172A] group-hover:text-[#1D4ED8] transition-colors">
                 <MathText text={lab.title} />
               </h3>

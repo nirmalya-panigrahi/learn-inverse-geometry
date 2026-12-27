@@ -67,7 +67,7 @@ export const InversionChoiceLab: React.FC = () => {
 
   return (
     <GuidedLabFrame
-      labNumber="1"
+      labNumber="2"
       title="Choose the inversion centre and radius"
       subtitle="Move $O$, adjust $R$, and compare $\\omega, A, B$ with their images $\\omega', A', B'$ before and after inversion."
       predict={{

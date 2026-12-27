@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ArrowLeft, ArrowRight, ChevronDown, ChevronRight, Compass } from 'lucide-react';
 import {
   CURRICULUM_MODULES,
+  CURRICULUM_STAGES,
   type CurriculumModule,
   type GoDeeperLink,
   type GuidedLabId,
@@ -32,6 +33,7 @@ export const CurriculumModulePage: React.FC<CurriculumModulePageProps> = ({
   const idx = CURRICULUM_MODULES.findIndex((m) => m.id === module.id);
   const prevMod = idx > 0 ? CURRICULUM_MODULES[idx - 1] : null;
   const nextMod = idx < CURRICULUM_MODULES.length - 1 ? CURRICULUM_MODULES[idx + 1] : null;
+  const stage = CURRICULUM_STAGES.find((s) => s.id === module.stage);
   const solvedCount = solvedIds
     ? module.problems.filter((p) => solvedIds.has(p.id)).length
     : 0;
@@ -40,8 +42,18 @@ export const CurriculumModulePage: React.FC<CurriculumModulePageProps> = ({
     <div className="space-y-8">
       {/* Header */}
       <header className="space-y-2 max-w-[74ch]">
-        <div className="text-xs font-mono text-[#64748B] tabular-nums">
-          Module {module.order} of {CURRICULUM_MODULES.length}
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#64748B]">
+          {stage && (
+            <>
+              <span>
+                {stage.partLabel} · {stage.title}
+              </span>
+              <span aria-hidden="true">·</span>
+            </>
+          )}
+          <span className="font-mono tabular-nums">
+            Module {module.order} of {CURRICULUM_MODULES.length}
+          </span>
         </div>
         <h1 className="font-display text-2xl sm:text-4xl font-semibold text-[#0F172A] tracking-tight">
           <MathText text={module.title} />

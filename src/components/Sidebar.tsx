@@ -3,6 +3,7 @@ import { ChevronDown, ChevronRight, Home, X } from 'lucide-react';
 import { BASIC_PAGES, type BasicId } from '../content/basics';
 import {
   CURRICULUM_MODULES,
+  CURRICULUM_STAGES,
   GUIDED_LABS,
   type GuidedLabId,
   type ModuleId,
@@ -101,7 +102,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             type="button"
             onClick={() => setModulesOpen((v) => !v)}
             aria-expanded={modulesOpen}
-            className="w-full flex items-center justify-between px-3 py-1.5 text-xs font-semibold text-[#475569] hover:text-[#0F172A] cursor-pointer"
+            className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A] transition-colors cursor-pointer min-h-[36px]"
           >
             <span>Curriculum (8 Modules)</span>
             {modulesOpen ? (
@@ -111,29 +112,45 @@ export const Sidebar: React.FC<SidebarProps> = ({
             )}
           </button>
           {modulesOpen && (
-            <ul className="space-y-0.5 pl-1">
-              {CURRICULUM_MODULES.map((mod) => {
-                const active = route.kind === 'module' && route.moduleId === mod.id;
+            <div className="space-y-3 pl-1 pt-1">
+              {CURRICULUM_STAGES.map((stage) => {
+                const stageModules = CURRICULUM_MODULES.filter(
+                  (m) => m.stage === stage.id,
+                );
+                if (stageModules.length === 0) return null;
                 return (
-                  <li key={mod.id}>
-                    <button
-                      type="button"
-                      onClick={() => go({ kind: 'module', moduleId: mod.id })}
-                      className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-left text-[13px] transition-colors cursor-pointer min-h-[36px] ${
-                        active
-                          ? 'bg-[#EFF6FF] text-[#1D4ED8] font-medium'
-                          : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A]'
-                      }`}
-                    >
-                      <span className="font-mono text-[11px] tabular-nums opacity-70 shrink-0 w-3.5">
-                        {mod.order}
-                      </span>
-                      <span className="truncate">{mod.navLabel}</span>
-                    </button>
-                  </li>
+                  <div key={stage.id} className="space-y-0.5">
+                    <div className="px-2.5 pt-1 pb-0.5 text-[11px] font-medium text-[#64748B]">
+                      {stage.partLabel} · {stage.title}
+                    </div>
+                    <ul className="space-y-0.5">
+                      {stageModules.map((mod) => {
+                        const active =
+                          route.kind === 'module' && route.moduleId === mod.id;
+                        return (
+                          <li key={mod.id}>
+                            <button
+                              type="button"
+                              onClick={() => go({ kind: 'module', moduleId: mod.id })}
+                              className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-left text-[13px] transition-colors cursor-pointer min-h-[36px] ${
+                                active
+                                  ? 'bg-[#EFF6FF] text-[#1D4ED8] font-medium'
+                                  : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A]'
+                              }`}
+                            >
+                              <span className="font-mono text-[11px] tabular-nums opacity-70 shrink-0 w-3.5">
+                                {mod.order}
+                              </span>
+                              <span className="truncate">{mod.navLabel}</span>
+                            </button>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
                 );
               })}
-            </ul>
+            </div>
           )}
         </div>
 
@@ -143,7 +160,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             type="button"
             onClick={() => setLabsOpen((v) => !v)}
             aria-expanded={labsOpen}
-            className="w-full flex items-center justify-between px-3 py-1.5 text-xs font-semibold text-[#475569] hover:text-[#0F172A] cursor-pointer"
+            className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A] transition-colors cursor-pointer min-h-[36px]"
           >
             <span>Guided Labs (5)</span>
             {labsOpen ? (
@@ -170,7 +187,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       <span className="font-mono text-[11px] tabular-nums opacity-70 shrink-0">
                         {lab.order}
                       </span>
-                      <span className="truncate">{lab.navLabel}</span>
+                      <span className="truncate flex-1">{lab.navLabel}</span>
+                      <span className="text-[10.5px] font-mono text-[#94A3B8] shrink-0">
+                        {lab.pairedWith.replace('Modules ', 'M').replace('Module ', 'M')}
+                      </span>
                     </button>
                   </li>
                 );
@@ -185,7 +205,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             type="button"
             onClick={() => setDeeperOpen((v) => !v)}
             aria-expanded={showDeeper}
-            className="w-full flex items-center justify-between px-3 py-1.5 text-xs font-semibold text-[#64748B] hover:text-[#0F172A] cursor-pointer"
+            className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A] transition-colors cursor-pointer min-h-[36px]"
           >
             <span>Go deeper (Projective &amp; Sphere)</span>
             {showDeeper ? (
@@ -199,7 +219,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <div className="space-y-3 pt-1 pl-1">
               {/* Projective Basics primers */}
               <div className="space-y-0.5">
-                <div className="px-2.5 py-1 text-[11px] font-medium text-[#64748B]">
+                <div className="px-2.5 pt-1 pb-0.5 text-[11px] font-medium text-[#64748B]">
                   Projective primers
                 </div>
                 <ul className="space-y-0.5">
@@ -210,13 +230,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
                         <button
                           type="button"
                           onClick={() => go({ kind: 'basic', basicId: b.id })}
-                          className={`w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-left text-[12.5px] transition-colors cursor-pointer min-h-[34px] ${
+                          className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-left text-[13px] transition-colors cursor-pointer min-h-[36px] ${
                             active
                               ? 'bg-[#EFF6FF] text-[#1D4ED8] font-medium'
                               : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A]'
                           }`}
                         >
-                          <span className="font-mono text-[10.5px] tabular-nums opacity-70 shrink-0">
+                          <span className="font-mono text-[11px] tabular-nums opacity-70 shrink-0">
                             {b.order}
                           </span>
                           <span className="truncate">{b.navLabel}</span>
@@ -229,7 +249,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
               {/* 5 Advanced Projective & Sphere sections */}
               <div className="space-y-0.5">
-                <div className="px-2.5 py-1 text-[11px] font-medium text-[#64748B]">
+                <div className="px-2.5 pt-1 pb-0.5 text-[11px] font-medium text-[#64748B]">
                   Sphere &amp; matrix labs
                 </div>
                 {MAJOR_SECTIONS.map((sec) => {
@@ -243,18 +263,18 @@ export const Sidebar: React.FC<SidebarProps> = ({
                         type="button"
                         onClick={() => toggleSection(sec.id)}
                         aria-expanded={expanded}
-                        className="w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-left text-[12.5px] font-medium text-[#334155] hover:bg-[#F8FAFC] cursor-pointer min-h-[34px]"
+                        className="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-left text-[13px] font-medium text-[#334155] hover:bg-[#F8FAFC] hover:text-[#0F172A] transition-colors cursor-pointer min-h-[36px]"
                       >
-                        <span className="flex items-center gap-1.5 min-w-0">
-                          <span className="font-mono text-[10.5px] text-[#64748B] tabular-nums shrink-0">
+                        <span className="flex items-center gap-2 min-w-0">
+                          <span className="font-mono text-[11px] text-[#64748B] tabular-nums shrink-0">
                             {sec.code}.
                           </span>
                           <span className="truncate">{sec.navLabel}</span>
                         </span>
                         {expanded ? (
-                          <ChevronDown className="w-3 h-3 text-[#64748B] shrink-0" aria-hidden="true" />
+                          <ChevronDown className="w-3.5 h-3.5 text-[#64748B] shrink-0" aria-hidden="true" />
                         ) : (
-                          <ChevronRight className="w-3 h-3 text-[#64748B] shrink-0" aria-hidden="true" />
+                          <ChevronRight className="w-3.5 h-3.5 text-[#64748B] shrink-0" aria-hidden="true" />
                         )}
                       </button>
                       {expanded && (
