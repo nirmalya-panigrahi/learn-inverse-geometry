@@ -36,7 +36,7 @@ export const BASIC_PAGES: BasicPageContent[] = [
     explanation: [
       'Normally, complex numbers $z = x + iy$ live on a flat sheet that goes on forever in every direction. That makes talking about “where a very long line goes” awkward.',
       'To fix this, place a unit sphere $\\mathbb{S}^2$ centered at the origin and draw a straight ray from the North Pole $N = (0, 0, 1)$ through any flat point $z$ on the table. Where the ray hits the sphere is $z$’s home on the globe.',
-      'As $z$ walks farther away in *any* direction—east, north, or diagonally—its dot on the sphere creeps closer to the exact same North Pole $N$. So we add just one single point $\\infty$ to the plane and call the sphere $\\widehat{\\mathbb{C}}$.',
+      'As $z$ moves farther away in *any* direction (east, north, or diagonally), its dot on the sphere approaches the same North Pole $N$. We add one point $\\infty$ to the plane and call the sphere $\\widehat{\\mathbb{C}}$.',
     ],
     keyTakeaway: 'On the Riemann sphere $\\mathbb{S}^2$, $\\infty$ is an ordinary point just like $0$ or $1$.',
     tryItPrompt: 'Drag the distance slider to push $z$ away from $0$ and watch its lifted point approach $N(\\infty)$.',
@@ -52,7 +52,7 @@ export const BASIC_PAGES: BasicPageContent[] = [
     explanation: [
       'Slice the Riemann sphere with any flat plane in 3D space. The cut always makes a perfect circle on the sphere.',
       'If that circle *misses* the North Pole $N(\\infty)$, shining a ray from $N$ casts a finite circle onto the flat table. If the circle *touches* $N(\\infty)$, the point at the pole shoots out to infinity, so the shadow unrolls into a perfectly straight line.',
-      'Geometers use one short word—**cline** (short for *circle or line*)—so we never need separate theorems for lines and circles.',
+      'Geometers use one short word, **cline** (*circle or line*), so we never need separate theorems for lines and circles.',
     ],
     keyTakeaway: 'Every straight line is a closed circle passing through $\\infty$.',
     tryItPrompt: 'Slide the tilt angle toward $90^\\circ$ until the circle hits $N(\\infty)$ and straightens into a line.',
@@ -62,7 +62,7 @@ export const BASIC_PAGES: BasicPageContent[] = [
     id: 'mobius-vs-inversion',
     order: '03',
     navLabel: 'Möbius vs inversion',
-    title: 'Angles Stay the Same—Only Left and Right Can Flip',
+    title: 'Angles Stay the Same. Only Handedness Can Flip.',
     symbolTex: '\\theta_{\\text{Möbius}} = +\\theta, \\qquad \\theta_{\\text{inversion}} = -\\theta',
     oneLineIdea: 'Möbius maps keep clockwise/counterclockwise direction; inversions flip it like a mirror.',
     explanation: [
@@ -83,8 +83,8 @@ export const BASIC_PAGES: BasicPageContent[] = [
     oneLineIdea: 'Feed four points into one fraction; if the imaginary part is $0$, they share a circle or line.',
     explanation: [
       'In triangle geometry, proving four points are concyclic usually takes a chain of angle chases. The **cross-ratio** replaces the whole chase with one number $\\lambda = (z_1, z_2; z_3, z_4)$.',
-      'Every Möbius transformation preserves the cross-ratio $\\lambda = (z_1, z_2; z_3, z_4)$ exactly. A circle inversion conjugates it instead—sending $\\lambda \\mapsto \\bar{\\lambda}$. Because a real number equals its own conjugate ($\\bar{\\lambda} = \\lambda$), real cross-ratios stay real under inversion, while non-real cross-ratios flip the sign of their imaginary part.',
-      'If $\\lambda$ is a purely real number ($\\operatorname{Im}\\lambda = 0$), all four points are guaranteed to lie on one cline (either one circle or one straight line). If $\\lambda = -1$, the quadruple is called **harmonic**—the most famous special case in Olympiads.',
+      'Every Möbius transformation preserves the cross-ratio $\\lambda = (z_1, z_2; z_3, z_4)$ exactly. A circle inversion conjugates it instead, sending $\\lambda \\mapsto \\bar{\\lambda}$. Because a real number equals its own conjugate ($\\bar{\\lambda} = \\lambda$), real cross-ratios stay real under inversion, while non-real cross-ratios flip the sign of their imaginary part.',
+      'If $\\lambda$ is purely real ($\\operatorname{Im}\\lambda = 0$), all four points lie on one cline (a circle or a line). If $\\lambda = -1$, the quadruple is called **harmonic**.',
     ],
     keyTakeaway: '$\\operatorname{Im}(z_1, z_2; z_3, z_4) = 0 \\iff z_1, z_2, z_3, z_4$ lie on one circle or line.',
     tryItPrompt: 'Slide $z_4$ around and watch $\\operatorname{Im}(\\lambda)$ hit $0$ exactly when $z_4$ lands on the circle.',
@@ -102,7 +102,7 @@ export const BASIC_PAGES: BasicPageContent[] = [
       'In complex numbers, **every** circle and **every** line fits inside one equation: $a|z|^2 + bz + \\bar{b}\\bar{z} + c = 0$, where $a, c$ are real numbers and $b$ is a complex number.',
       'If $a \\neq 0$, the equation draws a circle with center $-\\bar{b}/a$. When $a$ reaches $0$, the $|z|^2$ term vanishes and the exact same equation smoothly draws a straight line!',
     ],
-    keyTakeaway: 'Non-zero $a$ gives a circle; setting $a = 0$ gives a line—no separate formula needed.',
+    keyTakeaway: 'Non-zero $a$ gives a circle; $a = 0$ gives a line, with no separate formula.',
     tryItPrompt: 'Drag $a$ down to $0$ and watch the curved circle flatten smoothly into a straight line.',
     nextBasicId: 'coaxal-pencils',
   },
@@ -115,7 +115,7 @@ export const BASIC_PAGES: BasicPageContent[] = [
     oneLineIdea: 'Blending two circle equations gives a whole family of circles sharing one straight line.',
     explanation: [
       'Pick any two circles $H_1$ and $H_2$. If you average their Hermitian equations using a slider $\\lambda$, every blend $H(\\lambda) = (1 - \\lambda)H_1 + \\lambda H_2$ draws a brand-new circle belonging to the same **coaxal pencil**.',
-      'At one special value of $\\lambda$, the $|z|^2$ terms cancel out ($a = 0$). That single straight member is the **radical axis**—the exact set of points having equal power to both circles.',
+      'At one special value of $\\lambda$, the $|z|^2$ terms cancel ($a = 0$). That single line is the **radical axis**: the set of points with equal power to both circles.',
       'Depending on whether $H_1$ and $H_2$ cross, kiss, or miss each other, the pencil is **elliptic** (2 shared points), **parabolic** (1 tangent point), or **hyperbolic** (no shared points, but 2 hidden limiting points $p, p^*$).',
     ],
     keyTakeaway: 'The radical axis is simply the unique straight line inside the family $H(\\lambda)$.',

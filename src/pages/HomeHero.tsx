@@ -46,18 +46,17 @@ export const HomeHero: React.FC<HomeHeroProps> = ({
   }, [tiltDeg]);
 
   return (
-    <div className="space-y-14 sm:space-y-16">
+    <div className="space-y-12">
       {/* Hero Split */}
-      <section className="grid grid-cols-1 xl:grid-cols-12 gap-8 lg:gap-10 items-stretch pt-2">
-        <div className="xl:col-span-6 flex flex-col justify-center space-y-5">
+      <section className="grid grid-cols-1 xl:grid-cols-12 gap-8 items-stretch">
+        <div className="xl:col-span-6 flex flex-col justify-center space-y-4">
           <h1 className="font-display text-3xl sm:text-5xl font-semibold text-[#0F172A] tracking-tight leading-[1.08]">
             Circles and lines are the same shape.
           </h1>
 
-          <p className="text-base leading-[1.7] text-[#334155] max-w-[54ch]">
-            Learn Olympiad inversive geometry step by step: eight focused modules with
-            worked proofs and 48 graded problems, five predict-and-drag labs, and optional
-            projective deep dives.
+          <p className="text-base leading-relaxed text-[#334155] max-w-[50ch]">
+            Eight modules with worked proofs and 48 graded problems, five interactive
+            labs, and optional projective notes.
           </p>
 
           <div className="flex flex-wrap items-center gap-4 pt-1">
@@ -151,14 +150,13 @@ export const HomeHero: React.FC<HomeHeroProps> = ({
       </section>
 
       {/* 8-Module Curriculum */}
-      <section className="pt-10 border-t border-[#D8E0EA]">
-        <div className="max-w-[64ch] mb-6 space-y-1.5">
+      <section className="pt-8 border-t border-[#D8E0EA]">
+        <div className="max-w-[60ch] mb-6 space-y-1">
           <h2 className="font-display text-2xl font-semibold text-[#0F172A] tracking-tight">
             Eight-module curriculum
           </h2>
           <p className="text-sm text-[#475569]">
-            Each module includes goals, prerequisites, a concise lesson, one worked proof,
-            and six graded problems with three layered hints and a hidden solution.
+            Each module pairs a short lesson and worked proof with six graded problems.
           </p>
         </div>
 
@@ -231,13 +229,13 @@ export const HomeHero: React.FC<HomeHeroProps> = ({
       </section>
 
       {/* 5 Guided Interactive Labs */}
-      <section className="pt-10 border-t border-[#D8E0EA]">
-        <div className="max-w-[64ch] mb-6 space-y-1.5">
+      <section className="pt-8 border-t border-[#D8E0EA]">
+        <div className="max-w-[60ch] mb-6 space-y-1">
           <h2 className="font-display text-2xl font-semibold text-[#0F172A] tracking-tight">
             Five guided interactive labs
           </h2>
           <p className="text-sm text-[#475569]">
-            Ordered to match the curriculum. Every lab follows: predict → drag → explain → solve.
+            Predict, drag, explain, then solve.
           </p>
         </div>
 
@@ -272,7 +270,7 @@ export const HomeHero: React.FC<HomeHeroProps> = ({
                   ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
               });
             }}
-            className="text-left bg-[#F8FAFC] border border-dashed border-[#CBD5E1] hover:border-[#93C5FD] rounded-xl p-4 flex flex-col justify-between gap-1.5 transition-colors cursor-pointer group"
+            className="text-left bg-[#F8FAFC] border border-[#D8E0EA] hover:border-[#93C5FD] rounded-xl p-4 flex flex-col justify-between gap-1.5 transition-colors cursor-pointer group"
           >
             <div className="text-xs font-mono text-[#64748B]">Optional</div>
             <div className="space-y-1">
@@ -281,7 +279,7 @@ export const HomeHero: React.FC<HomeHeroProps> = ({
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
               </h3>
               <p className="text-xs leading-relaxed text-[#64748B]">
-                Explore projective primers, Hermitian matrices, and the Riemann sphere.
+                Projective primers, Hermitian matrices, and the Riemann sphere.
               </p>
             </div>
           </button>
@@ -291,7 +289,7 @@ export const HomeHero: React.FC<HomeHeroProps> = ({
       {/* Collapsible Go Deeper: Hermitian, PGL2, Sphere */}
       <section
         id="home-go-deeper"
-        className="bg-[#F8FAFC] border border-[#D8E0EA] rounded-xl overflow-hidden scroll-mt-6"
+        className="pt-8 border-t border-[#D8E0EA] scroll-mt-6"
       >
         <button
           type="button"

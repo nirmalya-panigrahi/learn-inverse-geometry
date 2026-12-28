@@ -71,7 +71,7 @@ export const SqrtBcInversionLab: React.FC = () => {
         ],
         correctIndex: 1,
         feedback:
-          'Because $\\Psi(B) = C$, $\\Psi(C) = B$, and $\\Psi(A) = \\infty$, the line $BC$ (which does not pass through $A$) maps to the unique circle through $A, B, C$—the circumcircle $(ABC)$!',
+          'Because $\\Psi(B) = C$, $\\Psi(C) = B$, and $\\Psi(A) = \\infty$, the line $BC$ (which does not pass through $A$) maps to the unique circle through $A, B, C$: the circumcircle $(ABC)$.',
       }}
       explain={[
         'Inversion at $A$ with radius $r = \\sqrt{bc}$ sends $B$ to a point $B_1$ on ray $AB$ with $AB_1 = bc/c = b = AC$. Reflecting across the internal angle bisector $AI$ turns ray $AB$ onto ray $AC$, so $B_1$ lands exactly on $C$.',
@@ -87,7 +87,7 @@ export const SqrtBcInversionLab: React.FC = () => {
         ],
         solution: [
           'Since $M$ lies on line $BC$, its image $M\' = \\Psi(M)$ lies on the circumcircle $(ABC)$ (and is distinct from $A$).',
-          'Because inversion keeps rays through $A$ fixed and reflection across $AI$ reflects rays across the bisector, ray $AM\'$ is the exact isogonal conjugate of median $AM$—the $A$-symmedian!',
+          'Because inversion keeps rays through $A$ fixed and reflection across $AI$ reflects rays across the bisector, ray $AM\'$ is the exact isogonal conjugate of median $AM$, the $A$-symmedian.',
           'Thus $\\angle BAM\' = \\angle MAC$ for every triangle. The median $AM$ agrees with the symmedian $AM\'$ precisely when $AB = AC$ (isosceles at $A$).',
         ],
       }}

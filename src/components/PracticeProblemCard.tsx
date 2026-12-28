@@ -98,7 +98,7 @@ export const PracticeProblemCard: React.FC<PracticeProblemCardProps> = ({
           {problem.hints.slice(0, hintsShown).map((hint, i) => (
             <div
               key={i}
-              className="text-xs sm:text-sm text-[#334155] bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg px-3.5 py-2.5 leading-relaxed"
+              className="text-xs sm:text-sm text-[#334155] bg-[#F8FAFC] rounded-lg px-3.5 py-2.5 leading-relaxed"
             >
               <span className="font-mono text-[11px] text-[#64748B] mr-2">
                 Hint {i + 1}:

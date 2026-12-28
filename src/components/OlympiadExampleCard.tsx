@@ -40,7 +40,7 @@ export const OlympiadExampleCard: React.FC<OlympiadExampleCardProps> = ({ exampl
         <MathText text={example.statement} />
       </p>
 
-      <div className="bg-[#F8FAFC] border border-[#E6ECF3] rounded-xl px-4 py-3 text-sm leading-relaxed text-[#334155]">
+      <div className="bg-[#F8FAFC] rounded-lg px-4 py-3 text-sm leading-relaxed text-[#334155]">
         <span className="font-semibold text-[#0F172A]">Key reduction: </span>
         <MathText text={example.keyIdea} />
       </div>

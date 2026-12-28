@@ -328,9 +328,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
             type="button"
             aria-label="Dismiss navigation backdrop"
             onClick={onCloseMobile}
-            className="fixed inset-0 bg-[#0F172A]/30 backdrop-blur-[1px] cursor-pointer"
+            className="fixed inset-0 bg-[#0F172A]/25 cursor-pointer"
           />
-          <aside className="relative w-[284px] max-w-[85vw] h-full border-r border-[#D8E0EA] shadow-xl z-10">
+          <aside className="relative w-[284px] max-w-[85vw] h-full border-r border-[#D8E0EA] z-10">
             {content}
           </aside>
         </div>

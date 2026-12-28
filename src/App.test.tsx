@@ -80,7 +80,7 @@ describe('Inverse geometry integration', () => {
     await user.click(
       screen.getByRole('button', { name: /It becomes a straight line not passing through/i }),
     );
-    expect(screen.getByText(/Spot on\./i)).toBeInTheDocument();
+    expect(screen.getByText(/Correct\./i)).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /Snap O onto ω/i }));
     expect(screen.getByRole('status')).toHaveTextContent(/opens into a straight line/i);
 

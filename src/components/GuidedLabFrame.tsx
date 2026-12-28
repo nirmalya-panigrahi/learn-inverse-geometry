@@ -52,7 +52,7 @@ export const GuidedLabFrame: React.FC<GuidedLabFrameProps> = ({
     <div className="space-y-6">
       <header className="space-y-1.5 max-w-[74ch]">
         <div className="text-xs font-mono text-[#64748B] tabular-nums">
-          Guided Lab {labNumber} · Predict → Drag → Explain → Solve
+          Guided Lab {labNumber}
         </div>
         <h1 className="font-display text-2xl sm:text-3xl font-semibold text-[#0F172A] tracking-tight">
           <MathText text={title} />
@@ -63,7 +63,7 @@ export const GuidedLabFrame: React.FC<GuidedLabFrameProps> = ({
       </header>
 
       {/* Step 1: Predict */}
-      <section className="bg-white border border-[#D8E0EA] rounded-xl p-5 space-y-3">
+      <section className="pt-5 border-t border-[#D8E0EA] space-y-3">
         <div className="text-xs font-semibold text-[#1D4ED8] uppercase tracking-wider">
           1. Predict
         </div>
@@ -96,7 +96,7 @@ export const GuidedLabFrame: React.FC<GuidedLabFrameProps> = ({
               isCorrect ? 'text-[#065F46]' : 'text-[#9F1239]'
             }`}
           >
-            <strong>{isCorrect ? 'Spot on. ' : 'Not quite. '}</strong>
+            <strong>{isCorrect ? 'Correct. ' : 'Not quite. '}</strong>
             <MathText text={predict.feedback} />
           </p>
         )}
@@ -139,11 +139,11 @@ export const GuidedLabFrame: React.FC<GuidedLabFrameProps> = ({
       </section>
 
       {/* Step 3: Explain */}
-      <section className="bg-white border border-[#D8E0EA] rounded-xl p-5 space-y-3">
+      <section className="pt-5 border-t border-[#D8E0EA] space-y-3">
         <div className="text-xs font-semibold text-[#1D4ED8] uppercase tracking-wider">
           3. Explain
         </div>
-        <div className="space-y-2.5 text-sm text-[#334155] leading-relaxed">
+        <div className="space-y-2.5 text-sm text-[#334155] leading-relaxed max-w-[74ch]">
           {explain.map((para, i) => (
             <p key={i}>
               <MathText text={para} />
@@ -153,7 +153,7 @@ export const GuidedLabFrame: React.FC<GuidedLabFrameProps> = ({
       </section>
 
       {/* Step 4: Solve */}
-      <section className="bg-white border border-[#D8E0EA] rounded-xl p-5 space-y-4">
+      <section className="pt-5 border-t border-[#D8E0EA] space-y-4">
         <div className="text-xs font-semibold text-[#1D4ED8] uppercase tracking-wider">
           4. Solve
         </div>
@@ -191,7 +191,7 @@ export const GuidedLabFrame: React.FC<GuidedLabFrameProps> = ({
             {solve.hints.slice(0, revealedHints).map((hint, idx) => (
               <div
                 key={idx}
-                className="text-xs sm:text-sm text-[#334155] bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg px-3.5 py-2.5"
+                className="text-xs sm:text-sm text-[#334155] bg-[#F8FAFC] rounded-lg px-3.5 py-2.5"
               >
                 <span className="font-mono text-[11px] text-[#64748B] mr-2">
                   Hint {idx + 1}:

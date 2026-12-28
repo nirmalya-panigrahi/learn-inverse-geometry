@@ -316,7 +316,7 @@ export const BasicConceptPage: React.FC<BasicConceptPageProps> = ({
                   type="button"
                   onClick={() => setFlipMode('mobius')}
                   className={`px-4 py-2 text-xs font-medium rounded-md cursor-pointer transition-colors ${
-                    flipMode === 'mobius' ? 'bg-white text-[#0F172A] shadow-sm' : 'text-[#475569]'
+                    flipMode === 'mobius' ? 'bg-white text-[#0F172A]' : 'text-[#475569]'
                   }`}
                 >
                   Möbius map (+θ)
@@ -325,7 +325,7 @@ export const BasicConceptPage: React.FC<BasicConceptPageProps> = ({
                   type="button"
                   onClick={() => setFlipMode('inversion')}
                   className={`px-4 py-2 text-xs font-medium rounded-md cursor-pointer transition-colors ${
-                    flipMode === 'inversion' ? 'bg-white text-[#0F172A] shadow-sm' : 'text-[#475569]'
+                    flipMode === 'inversion' ? 'bg-white text-[#0F172A]' : 'text-[#475569]'
                   }`}
                 >
                   Inversion (−θ)

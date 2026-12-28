@@ -97,7 +97,7 @@ export const MAJOR_SECTIONS: MajorSectionGroup[] = [
           source: 'IMO Shortlist / USAMO Standard',
           title: 'Characterization of a Harmonic Quadrilateral',
           statement:
-            'Let $ABCD$ be a convex cyclic quadrilateral inscribed in circle $\\omega$, and let $\\ell_A, \\ell_C$ be the tangents to $\\omega$ at $A$ and $C$. Prove that $AB \\cdot CD = BC \\cdot DA$ if and only if $\\ell_A$ and $\\ell_C$ intersect on line $BD$—including the parallel-tangent case, where $\\ell_A \\parallel \\ell_C \\parallel BD$ (meeting at $\\infty$ on the projective line $BD$).',
+            'Let $ABCD$ be a convex cyclic quadrilateral inscribed in circle $\\omega$, and let $\\ell_A, \\ell_C$ be the tangents to $\\omega$ at $A$ and $C$. Prove that $AB \\cdot CD = BC \\cdot DA$ if and only if $\\ell_A$ and $\\ell_C$ intersect on line $BD$ (including the parallel-tangent case, where $\\ell_A \\parallel \\ell_C \\parallel BD$, meeting at $\\infty$ on the projective line $BD$).',
           keyIdea:
             'For the forward direction, $(A, C; B, D) = -1$ projects from $A$ and $C$ onto line $BD$ to force the same fourth harmonic conjugate (possibly $\\infty$). For the converse, use equal tangents $TA = TC$ with tangent-chord similarity (or symmetry when $\\ell_A \\parallel \\ell_C \\parallel BD$).',
           steps: [
@@ -137,7 +137,7 @@ export const MAJOR_SECTIONS: MajorSectionGroup[] = [
             'Normalize each circle so $H_i$ has leading entry $a_i = 1$. Then the radical axis of $\\omega_i, \\omega_j$ is simply the line $R_{ij} = H_i - H_j$.',
             'Let $P$ be the intersection of $R_{12}$ and $R_{23}$. Since $P$ lies on both lines, $P^\\dagger(H_1 - H_2)P = 0$ and $P^\\dagger(H_2 - H_3)P = 0$.',
             'Adding these two equations gives $P^\\dagger(H_1 - H_3)P = 0$, so $P$ automatically lies on $R_{31}$ as well.',
-            'If the centers are collinear, $R_{12}, R_{23}, R_{31}$ still concur—at the point $\\infty$ on the Riemann sphere (i.e. they are parallel!).',
+            'If the centers are collinear, $R_{12}, R_{23}, R_{31}$ still concur at the point $\\infty$ on the Riemann sphere (i.e. they are parallel).',
           ],
         },
       },
@@ -156,7 +156,7 @@ export const MAJOR_SECTIONS: MajorSectionGroup[] = [
           statement:
             'Let $\\Gamma$ be a circle with center $O$ and radius $R$. For any point $P \\neq O$ not on $\\Gamma$, let $P^*$ be its inverse across $\\Gamma$. Prove that every circle $\\omega$ passing through both $P$ and $P^*$ cuts $\\Gamma$ orthogonally.',
           keyIdea:
-            'The power of $O$ with respect to $\\omega$ equals $OP \\cdot OP^* = R^2$, so the tangent from $O$ to $\\omega$ has exact length $R$—meeting $\\Gamma$ at $90^\\circ$.',
+            'The power of $O$ with respect to $\\omega$ equals $OP \\cdot OP^* = R^2$, so the tangent from $O$ to $\\omega$ has exact length $R$, meeting $\\Gamma$ at $90^\\circ$.',
           steps: [
             'By definition of inversion across $\\Gamma$, points $O, P, P^*$ are collinear with $OP \\cdot OP^* = R^2$.',
             'Let $T$ be an intersection point of $\\omega$ and $\\Gamma$, and let $OT$ be the radius of $\\Gamma$ to $T$.',
@@ -246,7 +246,7 @@ export const MAJOR_SECTIONS: MajorSectionGroup[] = [
             'Let $X, Y$ be the intersection points of the orthogonal circles $\\Gamma_1, \\Gamma_2$. Invert the plane centered at $X$.',
             'Since both circles pass through $X$, they become two straight lines $\\ell_1, \\ell_2$ meeting at $Y^*$ at angle $90^\\circ$ (since inversion preserves angle magnitude).',
             'In the inverted plane, $\\operatorname{Inv}_{\\Gamma_1}$ and $\\operatorname{Inv}_{\\Gamma_2}$ become ordinary Euclidean reflections across perpendicular axes $\\ell_1$ and $\\ell_2$.',
-            'Reflections across perpendicular axes commute ($r_x r_y = r_y r_x$), sending $(x, y)$ to the four corners of a rectangle centered at $Y^*$, which automatically lie on one circle centered at $Y^*$—orthogonal to both axes!',
+            'Reflections across perpendicular axes commute ($r_x r_y = r_y r_x$), sending $(x, y)$ to the four corners of a rectangle centered at $Y^*$, which automatically lie on one circle centered at $Y^*$, orthogonal to both axes.',
           ],
         },
       },
@@ -332,9 +332,9 @@ export const MAJOR_SECTIONS: MajorSectionGroup[] = [
           keyIdea:
             'Invert at $A$ so $\\omega_1, \\Gamma_1, \\Gamma_4$ straighten into three lines; then a five-line directed-angle chase across $\\Gamma_2^*$ and $\\Gamma_3^*$ proves $A\'^*, B\'^*, C\'^*, D\'^*$ are concyclic (or collinear).',
           steps: [
-            'If any two of $A\', B\', C\', D\'$ coincide, there are at most three distinct points, which trivially share a circle or line. Otherwise assume they are distinct, and first assume none of them equals $A$ (if, say, $A\' = A$ because $\\Gamma_1$ and $\\Gamma_4$ are tangent at $A$, swap $A$ with another base point—or handle directly using the un-inverted angle chase below).',
+            'If any two of $A\', B\', C\', D\'$ coincide, there are at most three distinct points, which trivially share a circle or line. Otherwise assume they are distinct, and first assume none of them equals $A$ (if, say, $A\' = A$ because $\\Gamma_1$ and $\\Gamma_4$ are tangent at $A$, swap $A$ with another base point, or handle directly using the un-inverted angle chase below).',
             'Invert the plane centered at $A$. Because $\\omega_1, \\Gamma_1, \\Gamma_4$ all pass through $A$, their images $\\omega_1^*, \\Gamma_1^*, \\Gamma_4^*$ are straight lines: $B^*, C^*, D^*$ are collinear on $\\omega_1^*$; $A\'^*, B\'^*, B^*$ are collinear on $\\Gamma_1^*$; and $A\'^*, D\'^*, D^*$ are collinear on $\\Gamma_4^*$.',
-            'Meanwhile, $\\Gamma_2^*$ passes through $B^*, C^*, B\'^*, C\'^*$, and $\\Gamma_3^*$ passes through $C^*, D^*, C\'^*, D\'^*$ (each is a circle, or a straight line if the original circle happened to pass through $A$—both cases satisfy the same directed-angle identities mod $180^\\circ$).',
+            'Meanwhile, $\\Gamma_2^*$ passes through $B^*, C^*, B\'^*, C\'^*$, and $\\Gamma_3^*$ passes through $C^*, D^*, C\'^*, D\'^*$ (each is a circle, or a straight line if the original circle happened to pass through $A$; both cases satisfy the same directed-angle identities mod $180^\\circ$).',
             'Write out the full directed-angle chase mod $180^\\circ$: $\\measuredangle(A\'^*B\'^*, B\'^*C\'^*) = \\measuredangle(B^*B\'^*, B\'^*C\'^*)$ (since $A\'^*, B\'^*, B^* \\in \\Gamma_1^*$) $= \\measuredangle(B^*C^*, C^*C\'^*)$ (since $B^*, C^*, B\'^*, C\'^* \\in \\Gamma_2^*$) $= \\measuredangle(D^*C^*, C^*C\'^*)$ (since $B^*, C^*, D^* \\in \\omega_1^*$) $= \\measuredangle(D^*D\'^*, D\'^*C\'^*)$ (since $C^*, D^*, C\'^*, D\'^* \\in \\Gamma_3^*$) $= \\measuredangle(A\'^*D\'^*, D\'^*C\'^*)$ (since $A\'^*, D\'^*, D^* \\in \\Gamma_4^*$).',
             'By the converse of inscribed directed angles, $A\'^*, B\'^*, C\'^*, D\'^*$ lie on one circle or line. (If $\\Gamma_1$ is tangent to $\\Gamma_2$ at $B$, then $B\' = B$ and $B^*B\'^*$ is replaced by the tangent $\\Gamma_1^*$ to $\\Gamma_2^*$ at $B^*$; the tangent-chord theorem gives the exact same step. The same holds for tangency at $C$ or $D$.) Inverting back across $A$ maps this cline to a single circle or line $\\omega_2$ containing $A\', B\', C\', D\'$.',
           ],
@@ -362,7 +362,7 @@ export const MAJOR_SECTIONS: MajorSectionGroup[] = [
             '**Show $M \\in (BCE)$:** using $(M, A, B, F)$ and $(M, A, D, E)$ with directed angles mod $180^\\circ$, $\\measuredangle(BM, ME) = \\measuredangle(BM, MA) + \\measuredangle(MA, ME) = \\measuredangle(BF, FA) + \\measuredangle(DA, DE) = \\measuredangle(BC, AD) + \\measuredangle(AD, CE) = \\measuredangle(BC, CE)$ (using collinearities $B,C,F$; $A,D,F$; and $C,D,E$). Since $M \\notin \\{B, C, E\\}$ and $B, C, E$ are non-collinear, $M \\in (BCE)$.',
             '**Show $M \\in (CDF)$:** similarly, $\\measuredangle(DM, MF) = \\measuredangle(DM, MA) + \\measuredangle(MA, MF) = \\measuredangle(DE, EA) + \\measuredangle(BA, BF) = \\measuredangle(CD, AB) + \\measuredangle(AB, CF) = \\measuredangle(CD, CF) = \\measuredangle(DC, CF)$ (using collinearities $C,D,E$; $A,B,E$; and $B,C,F$). Since $M \\notin \\{C, D, F\\}$ and $C, D, F$ are non-collinear, $M \\in (CDF)$. Thus all four circumcircles concur at $M$.',
             '**Bonus proof that $O_1, O_2, O_3, O_4, M$ are concyclic:** for any circle with centre $O$ and distinct points $M, X, Y$ on it, the inscribed/central angle relation gives $\\measuredangle(OM, MX) = \\measuredangle(YM, YX) + 90^\\circ$ mod $180^\\circ$. Applying this to $(ADE)$ (with $Y = E, X = A$) and $(BCE)$ (with $Y = E, X = B$) gives $\\measuredangle(O_1 M, O_3 M) = \\measuredangle(O_1 M, MA) + \\measuredangle(MA, MB) + \\measuredangle(MB, O_3 M) = (\\measuredangle(EM, EA) + 90^\\circ) + \\measuredangle(MA, MB) - (\\measuredangle(EM, EB) + 90^\\circ) = \\measuredangle(EB, EA) + \\measuredangle(MA, MB) = \\measuredangle(MA, MB)$ (since $A, B, E$ are collinear). Because $O_1 O_2 \\perp MA$ and $O_2 O_3 \\perp MB$, we also have $\\measuredangle(O_1 O_2, O_2 O_3) = \\measuredangle(MA, MB) = \\measuredangle(O_1 M, O_3 M)$, so $O_1, O_2, O_3, M$ are concyclic (and $O_1, O_2, O_3$ cannot be collinear since $M \\notin AB$).',
-            'Repeating with $(ADE)$ (with $Y = D, X = A$) and $(CDF)$ (with $Y = D, X = F$) yields $\\measuredangle(O_1 M, O_4 M) = \\measuredangle(DF, DA) + \\measuredangle(MA, MF) = \\measuredangle(MA, MF) = \\measuredangle(O_1 O_2, O_2 O_4)$ (since $A, D, F$ are collinear, $O_1 O_2 \\perp MA$, and $O_2 O_4 \\perp MF$). Since $O_1 \\neq O_2$ and $M \\notin \\{O_1, O_2\\}$, the unique circle $(O_1 O_2 M)$ contains both $O_3$ and $O_4$—so $O_1, O_2, O_3, O_4, M$ all lie on one circle (the Miquel circle).',
+            'Repeating with $(ADE)$ (with $Y = D, X = A$) and $(CDF)$ (with $Y = D, X = F$) yields $\\measuredangle(O_1 M, O_4 M) = \\measuredangle(DF, DA) + \\measuredangle(MA, MF) = \\measuredangle(MA, MF) = \\measuredangle(O_1 O_2, O_2 O_4)$ (since $A, D, F$ are collinear, $O_1 O_2 \\perp MA$, and $O_2 O_4 \\perp MF$). Since $O_1 \\neq O_2$ and $M \\notin \\{O_1, O_2\\}$, the unique circle $(O_1 O_2 M)$ contains both $O_3$ and $O_4$, so $O_1, O_2, O_3, O_4, M$ all lie on one circle (the Miquel circle).',
           ],
         },
       },

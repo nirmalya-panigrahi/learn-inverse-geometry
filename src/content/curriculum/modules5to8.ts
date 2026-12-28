@@ -104,7 +104,7 @@ export const MODULES_5_TO_8: CurriculumModule[] = [
           'Invert in a circle centred at $A$. Since $\\omega_1$ and $\\omega_2$ are externally tangent at $A$, they map to two parallel lines $\\ell_1$ and $\\ell_2$ with $A$ in the strip between them.',
           'If neither $\\omega_3$ nor $\\omega_4$ passes through $A$, they map to circles $\\omega_3\'$ (tangent to $\\ell_2$ at $B\'$) and $\\omega_4\'$ (tangent to $\\ell_1$ at $D\'$), tangent to each other at $C\'$.',
           'Because $\\omega_1, \\omega_2, \\omega_3, \\omega_4$ are externally tangent, $\\omega_3\'$ and $\\omega_4\'$ lie on opposite sides of the strip’s boundary lines (in fact, inside the strip since $A$ lies outside all four interiors) and touch externally at $C\'$.',
-          'The negative homothety centred at $C\'$ mapping $\\omega_3\'$ to $\\omega_4\'$ sends the tangent line $\\ell_2$ (on the outer side of $\\omega_3\'$) to the parallel tangent line on the opposite side of $\\omega_4\'$—namely $\\ell_1$! Hence it maps $B\'$ to $D\'$, so $B\', C\', D\'$ are collinear.',
+          'The negative homothety centred at $C\'$ mapping $\\omega_3\'$ to $\\omega_4\'$ sends the tangent line $\\ell_2$ (on the outer side of $\\omega_3\'$) to the parallel tangent line on the opposite side of $\\omega_4\'$, namely $\\ell_1$. Hence it maps $B\'$ to $D\'$, so $B\', C\', D\'$ are collinear.',
           'Inverting back across $A$ maps line $B\'C\'D\'$ to a circle through $A, B, C, D$ (or a line if $A$ lies on $B\'C\'D\'$).',
         ],
       },
@@ -141,7 +141,7 @@ export const MODULES_5_TO_8: CurriculumModule[] = [
         ],
         solution: [
           'Because $\\omega_{\\text{in}}$ lies strictly inside $\\omega_{\\text{out}}$, they belong to a non-intersecting (hyperbolic) coaxal pencil with two real limiting points $L_1, L_2$ (one inside $\\omega_{\\text{in}}$, one outside $\\omega_{\\text{out}}$).',
-          'Invert in a circle centred at $L_1$. Every circle through $L_1$ and $L_2$ (the orthogonal elliptic pencil) maps to a straight line through $L_2\'$. Since $\\omega_{\\text{in}}$ and $\\omega_{\\text{out}}$ are orthogonal to all of those circles, their images $\\omega_{\\text{in}}\'$ and $\\omega_{\\text{out}}\'$ are orthogonal to every line through $L_2\'$—so they are concentric circles centred at $L_2\'$.',
+          'Invert in a circle centred at $L_1$. Every circle through $L_1$ and $L_2$ (the orthogonal elliptic pencil) maps to a straight line through $L_2\'$. Since $\\omega_{\\text{in}}$ and $\\omega_{\\text{out}}$ are orthogonal to all of those circles, their images $\\omega_{\\text{in}}\'$ and $\\omega_{\\text{out}}\'$ are orthogonal to every line through $L_2\'$, so they are concentric circles centred at $L_2\'$.',
           'In the concentric annulus, all $n$ chain circles are congruent and spaced by angle $2\\pi/n$ around $L_2\'$.',
           'Rotating this chain around $L_2\'$ places the starting circle at any desired point on $\\omega_{\\text{out}}\'$, and inverting back preserves all tangencies.',
         ],
@@ -213,7 +213,7 @@ export const MODULES_5_TO_8: CurriculumModule[] = [
         heading: 'Dictionary of $\\Psi$',
         body: [
           '$B \\leftrightarrow C$, $I \\leftrightarrow I_A$, line $BC \\leftrightarrow (ABC)$, and rays through $A$ reflect across $AI$ (so medians swap with symmedians, and altitudes swap with lines through $O$).',
-          'Careful with the incircle $\\omega$: since $\\omega$ is tangent to $AB, AC, BC$, its image $\\Psi(\\omega)$ is tangent to $AB, AC,$ and $(ABC)$—it is the $A$-mixtilinear excircle, not $\\omega_A$. Meanwhile, $\\Psi(\\omega_A)$ is the $A$-mixtilinear incircle.',
+          'Careful with the incircle $\\omega$: since $\\omega$ is tangent to $AB, AC, BC$, its image $\\Psi(\\omega)$ is tangent to $AB, AC,$ and $(ABC)$. That is the $A$-mixtilinear excircle, not $\\omega_A$. Meanwhile, $\\Psi(\\omega_A)$ is the $A$-mixtilinear incircle.',
         ],
       },
     ],
@@ -279,7 +279,7 @@ export const MODULES_5_TO_8: CurriculumModule[] = [
         solution: [
           'Because $\\Psi$ swaps lines $AB, AC$ and maps line $BC$ to $(ABC)$ while preserving tangency, both $\\Psi(\\omega)$ and $\\Psi(\\omega_A)$ are tangent to $AB$, $AC$, and $(ABC)$.',
           'For $\\omega_A$: it lies inside the angle $\\angle BAC$ on the side of $BC$ opposite $A$. Inversion maps the half-plane of $BC$ not containing $A$ to the **interior** of $(ABC)$, so $\\Psi(\\omega_A)$ is the $A$-mixtilinear **incircle** (tangent to segments $AB, AC$ and internally tangent to $(ABC)$ at $\\Psi(E)$).',
-          'For $\\omega$: it lies on the $A$-side of $BC$ (inside the triangle), so inversion maps it to the **exterior** of $(ABC)$ inside $\\angle BAC$, tangent externally to $(ABC)$ at $\\Psi(D)$—the $A$-mixtilinear **excircle**.',
+          'For $\\omega$: it lies on the $A$-side of $BC$ (inside the triangle), so inversion maps it to the **exterior** of $(ABC)$ inside $\\angle BAC$, tangent externally to $(ABC)$ at $\\Psi(D)$ (the $A$-mixtilinear **excircle**).',
         ],
       },
       {
@@ -325,12 +325,12 @@ export const MODULES_5_TO_8: CurriculumModule[] = [
           'Let the $A$-mixtilinear incircle $\\omega_{\\text{mix}}$ be tangent to $AB, AC$ and internally tangent to $(ABC)$ at $T$, and let the $A$-excircle $\\omega_A$ touch $BC$ at $E$. Prove that $AT$ and $AE$ are isogonal conjugates at $A$ (i.e. $\\angle BAT = \\angle EAC$).',
         hints: [
           'Apply $\\Psi = \\operatorname{Ref}_{AI} \\circ \\operatorname{Inv}(A, \\sqrt{bc})$ to $\\omega_{\\text{mix}}$.',
-          'From Problem 6.3, $\\Psi(\\omega_{\\text{mix}}) = \\omega_A$ and $\\Psi((ABC)) = BC$.',
+          'From Problem 7.3, $\\Psi(\\omega_{\\text{mix}}) = \\omega_A$ and $\\Psi((ABC)) = BC$.',
           'Track the tangency point $T$ to conclude $\\Psi(T) = E$.',
         ],
         solution: [
-          'Since $\\Psi$ is an involution and maps $\\omega_A$ onto $\\omega_{\\text{mix}}$ (Problem 6.3), it also maps $\\omega_{\\text{mix}}$ onto $\\omega_A$.',
-          'Because $T$ is the tangency point of $\\omega_{\\text{mix}}$ with $(ABC)$, its image $\\Psi(T)$ is the tangency point of $\\Psi(\\omega_{\\text{mix}}) = \\omega_A$ with $\\Psi((ABC)) = BC$—namely $E$.',
+          'Since $\\Psi$ is an involution and maps $\\omega_A$ onto $\\omega_{\\text{mix}}$ (Problem 7.3), it also maps $\\omega_{\\text{mix}}$ onto $\\omega_A$.',
+          'Because $T$ is the tangency point of $\\omega_{\\text{mix}}$ with $(ABC)$, its image $\\Psi(T)$ is the tangency point of $\\Psi(\\omega_{\\text{mix}}) = \\omega_A$ with $\\Psi((ABC)) = BC$, namely $E$.',
           'Since $\\Psi$ reflects every ray through $A$ across the internal angle bisector $AI$, lines $AT$ and $AE$ are reflections of each other across $AI$, so $\\angle BAT = \\angle EAC$.',
         ],
       },
@@ -360,7 +360,7 @@ export const MODULES_5_TO_8: CurriculumModule[] = [
     navLabel: 'Poles, polars & harmonics',
     title: 'Poles, polars and harmonic bundles',
     summary:
-      'Use polarity and La Hire reciprocity to convert tangents, intersections, and collinearities into dual statements—and chain harmonic bundles effortlessly.',
+      'Use polarity and La Hire reciprocity to convert tangents, intersections, and collinearities into dual statements, and chain harmonic bundles.',
     goals: [
       'Construct the polar $p$ of $P$ and apply La Hire’s theorem ($P \\in q \\iff Q \\in p$).',
       'Prove Brokard’s theorem for a cyclic quadrilateral.',
@@ -534,7 +534,7 @@ export const MODULES_5_TO_8: CurriculumModule[] = [
     navLabel: 'Mixed problems',
     title: 'Mixed Olympiad problems',
     summary:
-      'Choose the tool yourself—combine angle chasing, radical axes, homotheties, $\\sqrt{bc}$ inversion, and polarity to crack classic Olympiad proofs.',
+      'Pick the right tool yourself by combining angle chasing, radical axes, homotheties, $\\sqrt{bc}$ inversion, and polarity.',
     goals: [
       'Choose the right tool quickly before diving into computation.',
       'Combine two techniques cleanly (e.g., inversion + radical axis, or homothety + harmonic bundle).',
@@ -557,7 +557,7 @@ export const MODULES_5_TO_8: CurriculumModule[] = [
       steps: [
         'Let $A^*$ be the antipode of $A$ on $(ABC)$. By Thales’ theorem, $\\angle ABA^* = 90^\\circ$ and $\\angle ACA^* = 90^\\circ$.',
         'Thus $BA^* \\perp AB$ (so $BA^* \\parallel CH$) and $CA^* \\perp AC$ (so $CA^* \\parallel BH$).',
-        'Therefore $BHCA^*$ is a parallelogram (degenerate if $\\angle B = 90^\\circ$ or $\\angle C = 90^\\circ$, where $H \\in \\{B, C\\}$ and $A^*$ equals the other vertex of $BC$—still the reflection across $M$).',
+        'Therefore $BHCA^*$ is a parallelogram (degenerate if $\\angle B = 90^\\circ$ or $\\angle C = 90^\\circ$, where $H \\in \\{B, C\\}$ and $A^*$ equals the other vertex of $BC$, still the reflection across $M$).',
         'Its diagonals $BC$ and $HA^*$ bisect each other, so $M$ is also the midpoint of $HA^*$.',
       ],
     },
@@ -669,7 +669,7 @@ export const MODULES_5_TO_8: CurriculumModule[] = [
           'Because $B, C, E, F$ are concyclic, power of a point at $H$ gives $\\overline{HB}\\cdot\\overline{HE} = \\overline{HC}\\cdot\\overline{HF}$. Similarly, $A, B, D, E$ concyclic gives $\\overline{HA}\\cdot\\overline{HD} = \\overline{HB}\\cdot\\overline{HE}$. Call this common value $k$.',
           'If $\\triangle ABC$ is obtuse, $k > 0$ (since $H$ lies outside segments $AD, BE, CF$ on the same side of each pair); ordinary inversion at $H$ of radius $\\sqrt{k}$ maps $A \\mapsto D$, $B \\mapsto E$, and $C \\mapsto F$.',
           'If $\\triangle ABC$ is acute, $k < 0$; negative inversion at $H$ of radius $\\sqrt{|k|}$ (inversion followed by $180^\\circ$ rotation around $H$) maps $A \\mapsto D$, $B \\mapsto E$, and $C \\mapsto F$.',
-          'In both cases, this involution maps $(ABC)$ onto $(DEF)$—the nine-point circle $\\omega_9$—and vice versa.',
+          'In both cases, this involution maps $(ABC)$ onto $(DEF)$ (the nine-point circle $\\omega_9$) and vice versa.',
         ],
       },
     ],

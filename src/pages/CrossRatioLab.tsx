@@ -299,7 +299,7 @@ export const CrossRatioLab: React.FC<Props> = (props) => {
           <div className="absolute inset-y-0 left-3/4 w-px bg-[#475569]" />
           {effective.markerPct !== null && (
             <div
-              className="absolute top-1 bottom-1 w-2 -ml-1 rounded-full bg-[#047857] ring-2 ring-white shadow-sm transition-transform"
+              className="absolute top-1 bottom-1 w-2 -ml-1 rounded-sm bg-[#047857]"
               style={{ left: `${effective.markerPct}%` }}
               title="Real cross-ratio position"
             />

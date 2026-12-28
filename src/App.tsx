@@ -232,7 +232,7 @@ export default function App() {
       />
 
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="lg:hidden sticky top-0 z-30 h-14 px-4 bg-white/95 backdrop-blur border-b border-[#D8E0EA] flex items-center justify-between gap-3">
+        <header className="lg:hidden sticky top-0 z-30 h-14 px-4 bg-white border-b border-[#D8E0EA] flex items-center justify-between gap-3">
           <button
             type="button"
             onClick={() => navigate({ kind: 'home' })}

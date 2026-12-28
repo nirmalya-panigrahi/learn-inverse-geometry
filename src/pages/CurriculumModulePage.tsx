@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowLeft, ArrowRight, ChevronDown, ChevronRight, Compass } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronDown, ChevronRight } from 'lucide-react';
 import {
   CURRICULUM_MODULES,
   CURRICULUM_STAGES,
@@ -64,8 +64,8 @@ export const CurriculumModulePage: React.FC<CurriculumModulePageProps> = ({
       </header>
 
       {/* Goals & prerequisites */}
-      <section className="grid grid-cols-1 md:grid-cols-12 gap-5">
-        <div className="md:col-span-8 bg-white border border-[#D8E0EA] rounded-xl p-5 space-y-2.5">
+      <section className="grid grid-cols-1 md:grid-cols-12 gap-6 pt-5 border-t border-[#D8E0EA]">
+        <div className="md:col-span-8 space-y-2">
           <h2 className="text-xs font-semibold text-[#475569] uppercase tracking-wider">
             Goals
           </h2>
@@ -77,7 +77,7 @@ export const CurriculumModulePage: React.FC<CurriculumModulePageProps> = ({
             ))}
           </ul>
         </div>
-        <div className="md:col-span-4 bg-white border border-[#D8E0EA] rounded-xl p-5 space-y-2.5">
+        <div className="md:col-span-4 space-y-2 md:border-l md:border-[#E6ECF3] md:pl-6">
           <h2 className="text-xs font-semibold text-[#475569] uppercase tracking-wider">
             Prerequisites
           </h2>
@@ -92,7 +92,7 @@ export const CurriculumModulePage: React.FC<CurriculumModulePageProps> = ({
       </section>
 
       {/* Short lesson */}
-      <section className="bg-white border border-[#D8E0EA] rounded-xl p-5 sm:p-6 space-y-5">
+      <section className="pt-6 border-t border-[#D8E0EA] space-y-5">
         <h2 className="font-display text-xl font-semibold text-[#0F172A]">
           Lesson
         </h2>
@@ -112,21 +112,21 @@ export const CurriculumModulePage: React.FC<CurriculumModulePageProps> = ({
         </div>
 
         {module.linkedLabId && module.linkedLabLabel && (
-          <div className="pt-2">
+          <div className="pt-1">
             <button
               type="button"
               onClick={() => onSelectLab(module.linkedLabId!)}
-              className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-[#1D4ED8] bg-[#EFF6FF] border border-[#BFDBFE] rounded-lg hover:bg-[#DBEAFE] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#1D4ED8] bg-[#EFF6FF] border border-[#BFDBFE] rounded-lg hover:bg-[#DBEAFE] transition-colors cursor-pointer"
             >
-              <Compass className="w-4 h-4 shrink-0" aria-hidden="true" />
               {module.linkedLabLabel}
+              <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
             </button>
           </div>
         )}
       </section>
 
       {/* Worked example */}
-      <section className="bg-white border border-[#D8E0EA] rounded-xl p-5 sm:p-6 space-y-4">
+      <section className="pt-6 border-t border-[#D8E0EA] space-y-4">
         <div className="space-y-1">
           <div className="text-xs font-semibold text-[#1D4ED8] uppercase tracking-wider">
             Worked Example
@@ -148,21 +148,16 @@ export const CurriculumModulePage: React.FC<CurriculumModulePageProps> = ({
       </section>
 
       {/* Practice problem bank */}
-      <section className="space-y-4">
-        <div className="space-y-1">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="font-display text-xl sm:text-2xl font-semibold text-[#0F172A]">
-              Practice problems ({module.problems.length})
-            </h2>
-            {solvedIds && (
-              <span className="text-xs font-mono text-[#065F46] tabular-nums">
-                {solvedCount} / {module.problems.length} solved
-              </span>
-            )}
-          </div>
-          <p className="text-sm text-[#475569]">
-            Ordered from easy to hard. Reveal hints one layer at a time before opening the full proof.
-          </p>
+      <section className="pt-6 border-t border-[#D8E0EA] space-y-4">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="font-display text-xl sm:text-2xl font-semibold text-[#0F172A]">
+            Practice problems ({module.problems.length})
+          </h2>
+          {solvedIds && (
+            <span className="text-xs font-mono text-[#065F46] tabular-nums">
+              {solvedCount} / {module.problems.length} solved
+            </span>
+          )}
         </div>
         <div className="space-y-4">
           {module.problems.map((prob, i) => (

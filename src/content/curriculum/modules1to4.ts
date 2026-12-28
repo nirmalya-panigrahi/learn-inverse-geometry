@@ -8,7 +8,7 @@ export const MODULES_1_TO_4: CurriculumModule[] = [
     navLabel: 'Angle chasing & cyclics',
     title: 'Angle chasing and cyclic quadrilaterals',
     summary:
-      'Use directed angles modulo $\\pi$ so your cyclic proofs survive every configuration change—acute, obtuse, and degenerate.',
+      'Use directed angles modulo $\\pi$ so cyclic proofs hold across acute, obtuse, and degenerate cases.',
     goals: [
       'Compute safely with directed angles $\\measuredangle(\\ell_1, \\ell_2) \\pmod{\\pi}$.',
       'Prove four points are concyclic using inscribed and tangent-chord angles.',
@@ -27,7 +27,7 @@ export const MODULES_1_TO_4: CurriculumModule[] = [
         heading: 'Tangent-chord and parallel lines',
         body: [
           'Line $AT$ is tangent to $(ABC)$ at $A$ if and only if $\\measuredangle(AT, AB) = \\measuredangle(CA, CB)$ (for distinct $A, B, C$).',
-          'Two lines $\\ell_1$ and $\\ell_2$ are parallel (or coincide) if and only if $\\measuredangle(\\ell_1, \\ell_2) = 0$. This converts cyclic quads into parallel lines—and back—in one line.',
+          'Two lines $\\ell_1$ and $\\ell_2$ are parallel (or coincide) if and only if $\\measuredangle(\\ell_1, \\ell_2) = 0$. This converts cyclic quads into parallel lines and back in one step.',
         ],
       },
     ],
@@ -173,7 +173,7 @@ export const MODULES_1_TO_4: CurriculumModule[] = [
     navLabel: 'Power & radical axes',
     title: 'Power of a point and radical axes',
     summary:
-      'Turn chord products and tangent lengths into a single signed scalar $\\operatorname{Pow}(P, \\omega) = PO^2 - r^2$ and unlock concurrency proofs via radical axes.',
+      'Turn chord products and tangent lengths into the signed scalar $\\operatorname{Pow}(P, \\omega) = PO^2 - r^2$ and prove concurrency using radical axes.',
     goals: [
       'Compute signed power $\\operatorname{Pow}(P, \\omega)$ for interior, boundary, and exterior points.',
       'Prove the radical axis of two non-concentric circles is a line perpendicular to $O_1O_2$.',
@@ -277,7 +277,7 @@ export const MODULES_1_TO_4: CurriculumModule[] = [
           'The common internal tangent at $T_{12}$ is the radical axis $\\ell_{12}$, and similarly for $\\ell_{23}$ and $\\ell_{31}$.',
           'The centres $O_1, O_2, O_3$ form a non-degenerate triangle with side lengths $r_1 + r_2$, $r_2 + r_3$, and $r_3 + r_1$, so the three radical axes concur at the radical centre $K$.',
           'Since $KT_{12}, KT_{23}, KT_{31}$ are tangents from $K$ to $\\omega_1, \\omega_2, \\omega_3$, all three have equal length $\\sqrt{\\operatorname{Pow}(K, \\omega_i)}$. Thus $K$ is the circumcenter of $\\triangle T_{12}T_{23}T_{31}$.',
-          'Moreover, $KT_{12} \\perp O_1O_2$, $KT_{23} \\perp O_2O_3$, and $KT_{31} \\perp O_3O_1$, so $K$ is equidistant from the three sides of $\\triangle O_1O_2O_3$ and lies inside it—making $K$ the incenter of $\\triangle O_1O_2O_3$.',
+          'Moreover, $KT_{12} \\perp O_1O_2$, $KT_{23} \\perp O_2O_3$, and $KT_{31} \\perp O_3O_1$, so $K$ is equidistant from the three sides of $\\triangle O_1O_2O_3$ and lies inside it. Thus $K$ is the incenter of $\\triangle O_1O_2O_3$.',
         ],
       },
       {
@@ -342,7 +342,7 @@ export const MODULES_1_TO_4: CurriculumModule[] = [
     navLabel: 'Homothety & spiral similarity',
     title: 'Homothety and spiral similarity',
     summary:
-      'Combine scaling and rotation around a single centre $S$ to link tangent circles, parallel segments, and Miquel-type points effortlessly.',
+      'Combine scaling and rotation around a single centre $S$ to link tangent circles, parallel segments, and Miquel-type points.',
     goals: [
       'Spot homothety centres between two circles (external and internal).',
       'Apply Monge’s theorem to three circles.',
@@ -392,7 +392,7 @@ export const MODULES_1_TO_4: CurriculumModule[] = [
         ],
         solution: [
           'The homothety $\\mathcal{H}(G, -1/2)$ maps $A, B, C$ to the midpoints $M_A, M_B, M_C$ of the opposite sides.',
-          'Each altitude maps to a line through a midpoint perpendicular to the opposite side—i.e., a perpendicular bisector of $\\triangle ABC$.',
+          'Each altitude maps to a line through a midpoint perpendicular to the opposite side, i.e., a perpendicular bisector of $\\triangle ABC$.',
           'Hence $\\mathcal{H}(G, -1/2)$ maps the orthocenter $H$ to the circumcenter $O$, giving $\\overrightarrow{GO} = -\\frac{1}{2}\\overrightarrow{GH}$, or $\\overrightarrow{GH} = -2\\overrightarrow{GO}$.',
         ],
       },
@@ -612,7 +612,7 @@ export const MODULES_1_TO_4: CurriculumModule[] = [
         solution: [
           'Under inversion at $O$, each circle $\\omega_i$ through $O$ maps to a straight line $\\ell_i$ not through $O$, perpendicular to the diameter of $\\omega_i$ through $O$.',
           'The tangent to $\\omega_i$ at $O$ is also perpendicular to that diameter, so $\\ell_i$ is parallel to the tangent to $\\omega_i$ at $O$.',
-          'The pairwise intersections $A\', B\', C\'$ of $\\ell_1, \\ell_2, \\ell_3$ form $\\triangle A\'B\'C\'$, whose angles match the angles between the lines $\\ell_i$—and hence the angles between the circles $\\omega_i$ at $O$.',
+          'The pairwise intersections $A\', B\', C\'$ of $\\ell_1, \\ell_2, \\ell_3$ form $\\triangle A\'B\'C\'$, whose angles match the angles between the lines $\\ell_i$, and hence the angles between the circles $\\omega_i$ at $O$.',
         ],
       },
       {

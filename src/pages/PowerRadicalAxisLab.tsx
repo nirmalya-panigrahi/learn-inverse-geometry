@@ -97,7 +97,7 @@ export const PowerRadicalAxisLab: React.FC = () => {
       }}
       explain={[
         'The signed power of $P$ with respect to $\\omega(O, r)$ is $\\operatorname{Pow}(P, \\omega) = PO^2 - r^2$. It is positive outside $\\omega$ (equal to the squared tangent length $PT^2$), zero on $\\omega$, and negative inside $\\omega$.',
-        'Subtracting $\\operatorname{Pow}(z, \\omega_1) - \\operatorname{Pow}(z, \\omega_2) = 0$ cancels the $|z|^2$ term! What remains is a linear equation—the radical axis $\\ell_{12}$, always perpendicular to the line of centres $O_1O_2$.',
+        'Subtracting $\\operatorname{Pow}(z, \\omega_1) - \\operatorname{Pow}(z, \\omega_2) = 0$ cancels the $|z|^2$ term! What remains is a linear equation: the radical axis $\\ell_{12}$, always perpendicular to the line of centres $O_1O_2$.',
         'For three circles with non-collinear centres, the intersection $K = \\ell_{12} \\cap \\ell_{23}$ satisfies $\\operatorname{Pow}(K, \\omega_1) = \\operatorname{Pow}(K, \\omega_2) = \\operatorname{Pow}(K, \\omega_3)$, so it automatically lies on $\\ell_{31}$ as well.',
       ]}
       solve={{
@@ -108,7 +108,7 @@ export const PowerRadicalAxisLab: React.FC = () => {
           'If two of the chords meet at a point $K$, compare the powers of $K$ to all three circles.',
         ],
         solution: [
-          'Suppose two common chords—say $\\ell_{12}$ and $\\ell_{23}$—intersect at a point $K$.',
+          'Suppose two common chords (say $\\ell_{12}$ and $\\ell_{23}$) intersect at a point $K$.',
           'Then $\\operatorname{Pow}(K, \\omega_1) = \\operatorname{Pow}(K, \\omega_2)$ and $\\operatorname{Pow}(K, \\omega_2) = \\operatorname{Pow}(K, \\omega_3)$, hence $\\operatorname{Pow}(K, \\omega_1) = \\operatorname{Pow}(K, \\omega_3)$.',
           'Therefore $K$ also lies on the third common chord $\\ell_{31}$. If no two chords meet, all three are parallel (which happens when $O_1, O_2, O_3$ are collinear).',
         ],

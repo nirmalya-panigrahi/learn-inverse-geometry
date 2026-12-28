@@ -77,7 +77,7 @@ export const PolesPolarsLab: React.FC = () => {
     <GuidedLabFrame
       labNumber="4"
       title="Poles, polars, and La Hire's theorem"
-      subtitle="Move $P$ inside, on, or outside the circle $\\omega$ to watch its polar $p$ switch between the exterior line, tangent, and chord of contact—and test La Hire reciprocity with $Q$."
+      subtitle="Move $P$ inside, on, or outside the circle $\\omega$ to watch its polar $p$ switch between the exterior line, tangent, and chord of contact, and test La Hire reciprocity with $Q$."
       predict={{
         question:
           'When you put point $Q$ anywhere on the polar line $p$ of point $P$, what is true about the polar line $q$ of $Q$?',

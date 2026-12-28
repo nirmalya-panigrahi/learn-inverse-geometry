@@ -46,7 +46,7 @@ export const StageLayout: React.FC<StageLayoutProps> = ({
   statusBanner,
 }) => {
   return (
-    <div className="bg-white border border-[#D8E0EA] rounded-2xl overflow-hidden shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
+    <div className="bg-white border border-[#D8E0EA] rounded-2xl overflow-hidden">
       <CanvasToolbar
         viewMode={studio.viewMode}
         onViewMode={onViewMode}

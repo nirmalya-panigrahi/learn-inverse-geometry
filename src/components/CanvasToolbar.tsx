@@ -1,5 +1,5 @@
 import React from 'react';
-import { Compass, RotateCcw, Sigma } from 'lucide-react';
+import { RotateCcw } from 'lucide-react';
 import type { ViewMode } from '../hooks/useStudioState';
 import { MathText, Tex } from './MathText';
 
@@ -55,7 +55,7 @@ export const CanvasToolbar: React.FC<CanvasToolbarProps> = ({
               onClick={() => onViewMode(m.id)}
               className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0 min-h-[34px] ${
                 viewMode === m.id
-                  ? 'bg-white text-[#0F172A] shadow-sm'
+                  ? 'bg-white text-[#0F172A]'
                   : 'text-[#475569] hover:text-[#0F172A]'
               }`}
             >
@@ -75,7 +75,6 @@ export const CanvasToolbar: React.FC<CanvasToolbarProps> = ({
                 : 'bg-white border-[#D8E0EA] text-[#475569] hover:text-[#0F172A]'
             }`}
           >
-            <Compass className="w-3.5 h-3.5" aria-hidden="true" />
             Arrows
           </button>
 
@@ -89,7 +88,6 @@ export const CanvasToolbar: React.FC<CanvasToolbarProps> = ({
                 : 'bg-white border-[#D8E0EA] text-[#475569] hover:text-[#0F172A]'
             }`}
           >
-            <Sigma className="w-3.5 h-3.5" aria-hidden="true" />
             Matrix
           </button>
 

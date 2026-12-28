@@ -85,7 +85,7 @@ export const THEOREMS: Record<TheoremId, TheoremContent> = {
     statement:
       'For four distinct points $z_1, z_2, z_3, z_4 \\in \\widehat{\\mathbb{C}}$, the cross-ratio $(z_1, z_2; z_3, z_4)$ is real if and only if they lie on a common generalized circle (a Euclidean circle, or a line passing through $\\infty$). Its sign distinguishes cyclic separation order along the cline.',
     intuition:
-      'Because every Möbius map $f \\in \\operatorname{PGL}_2(\\mathbb{C})$ sends clines to clines and preserves $(z_1, z_2; z_3, z_4)$, choose $f$ mapping $(z_2, z_3, z_4) \\mapsto (1, 0, \\infty)$. Then $(z_1, z_2; z_3, z_4) = f(z_1)$, which lies on $\\mathbb{R} \\cup \\{\\infty\\}$ precisely when all four points lie on one cline. Drag $z_4$ or scrub the limit to send $z_4 \\to \\infty$: the circumcircle flattens seamlessly into a Euclidean line.',
+      'Because every Möbius map $f \\in \\operatorname{PGL}_2(\\mathbb{C})$ sends clines to clines and preserves $(z_1, z_2; z_3, z_4)$, choose $f$ mapping $(z_2, z_3, z_4) \\mapsto (1, 0, \\infty)$. Then $(z_1, z_2; z_3, z_4) = f(z_1)$, which lies on $\\mathbb{R} \\cup \\{\\infty\\}$ precisely when all four points lie on one cline. Drag $z_4$ or scrub the limit to send $z_4 \\to \\infty$: the circumcircle flattens smoothly into a Euclidean line.',
     keyFormulaTex: '(z_1, z_2; z_3, z_4) = \\frac{(z_1 - z_3)(z_2 - z_4)}{(z_1 - z_4)(z_2 - z_3)} \\in \\mathbb{R} \\cup \\{\\infty\\}',
     keyInvariants: [
       'Any Möbius map leaves the cross-ratio $(z_1, z_2; z_3, z_4)$ completely unchanged.',
@@ -102,7 +102,7 @@ export const THEOREMS: Record<TheoremId, TheoremContent> = {
     ],
     olympiadUseCases: [
       'Proving four points lie on one circle using a quick calculation instead of a long angle chase.',
-      'Checking if four points become collinear after an inversion—just see whether they start on a circle through the center.',
+      'Checking if four points become collinear after an inversion: just see whether they start on a circle through the center.',
     ],
     commonPitfalls: [
       'Changing the order of the four points changes $\\lambda$ to $1 - \\lambda$ or $1/\\lambda$. Pick one order and stick with it.',
@@ -138,7 +138,7 @@ export const THEOREMS: Record<TheoremId, TheoremContent> = {
     ],
     commonPitfalls: [
       'Forgetting to flip the angle sign after an odd number of inversions.',
-      'Thinking two circles touching at the inversion center become crossing lines—they actually become parallel lines.',
+      'Thinking two circles touching at the inversion center become crossing lines. They actually become parallel lines.',
     ],
   },
 
@@ -170,7 +170,7 @@ export const THEOREMS: Record<TheoremId, TheoremContent> = {
       'Proving three radical axes meet at one point by spotting that they belong to the same family.',
     ],
     commonPitfalls: [
-      'Inverting at a random point instead of a true limiting point—only a limiting point makes two separate circles concentric.',
+      'Inverting at a random point instead of a true limiting point. Only a limiting point makes two separate circles concentric.',
       'Mixing up the radical axis (part of the main family) with the line joining the centers (part of the $90^\\circ$ partner family).',
     ],
   },
@@ -181,7 +181,7 @@ export const THEOREMS: Record<TheoremId, TheoremContent> = {
     shortLabel: 'Steiner Porism',
     title: 'Steiner Chain Closure via Concentric Reduction',
     statement:
-      'For two nested disjoint circles $C_{\\text{out}}, C_{\\text{in}}$, whether a tangent chain of $n$ circles closes up after $k$ turns depends solely on the Möbius-invariant radii ratio $r_{\\text{out}}/r_{\\text{in}}$ in the concentric gauge—never on the starting contact angle.',
+      'For two nested disjoint circles $C_{\\text{out}}, C_{\\text{in}}$, whether a tangent chain of $n$ circles closes up after $k$ turns depends solely on the Möbius-invariant radii ratio $r_{\\text{out}}/r_{\\text{in}}$ in the concentric gauge, never on the starting contact angle.',
     intuition:
       'Because $C_{\\text{out}}$ and $C_{\\text{in}}$ form a non-intersecting coaxal pair, there is a Möbius automorphism sending their inner limiting point $p$ to $0$ and outer limiting point $p^*$ to $\\infty$ (with $r_{\\text{out}} = 1$). In this concentric gauge every tangent circle in the chain has the same radius $\\frac{1}{2}(r_{\\text{out}} - r_{\\text{in}})$, making closure immediately equivalent to $\\frac{r_{\\text{in}}}{r_{\\text{out}}} = \\frac{1 - \\sin(k\\pi/n)}{1 + \\sin(k\\pi/n)}$ for $0 < k < n/2$.',
     keyFormulaTex: '\\frac{r_{\\text{out}}}{r_{\\text{in}}} = \\frac{1 + \\sin(k\\pi / n)}{1 - \\sin(k\\pi / n)}',
@@ -198,7 +198,7 @@ export const THEOREMS: Record<TheoremId, TheoremContent> = {
       'If the inner circle shrinks to a single point ($r_{\\text{in}} \\to 0$), all chain circles meet together at that point.',
     ],
     olympiadUseCases: [
-      'Showing a ring of touching circles always closes up—including Pappus chain problems.',
+      'Showing a ring of touching circles always closes up, including Pappus chain problems.',
       'Quickly checking whether a chain of tangent circles can really fit together for a given size ratio.',
     ],
     commonPitfalls: [
@@ -236,7 +236,7 @@ export const THEOREMS: Record<TheoremId, TheoremContent> = {
     ],
     commonPitfalls: [
       'Treating reflection across a curved circle like taking an ordinary midpoint.',
-      'Assuming inversion swaps inside and outside for *every* circle. That only works cleanly for $\\Gamma$ itself—not for a circle that crosses $\\Gamma$.',
+      'Assuming inversion swaps inside and outside for *every* circle. That only works cleanly for $\\Gamma$ itself, not for a circle that crosses $\\Gamma$.',
     ],
   },
 
@@ -261,7 +261,7 @@ export const THEOREMS: Record<TheoremId, TheoremContent> = {
     degenerateLimits: [
       'Parabolic limit ($\\tau = 4$): the two fixed points merge into one, giving a shift $w \\mapsto w + 1$ along a family of touching circles.',
       'Hyperbolic case ($\\arg\\lambda = 0$): points stop spiraling and flow straight along circular arcs from $\\alpha$ to $\\beta$.',
-      'Elliptic case ($|\\lambda| = 1$): points never zoom in or out—they keep circling around $\\alpha$ and $\\beta$.',
+      'Elliptic case ($|\\lambda| = 1$): points never zoom in or out; they keep circling around $\\alpha$ and $\\beta$.',
     ],
     olympiadUseCases: [
       'Spotting hidden spiral similarities (rotate + zoom) in Olympiad geometry problems.',
@@ -269,7 +269,7 @@ export const THEOREMS: Record<TheoremId, TheoremContent> = {
     ],
     commonPitfalls: [
       'Forgetting to divide $\\operatorname{tr}^2(A)$ by $\\det(A)$, which gives the wrong type of map.',
-      'Assuming two fixed points always mean a simple rotation—usually the map is a spiral (loxodromic).',
+      'Assuming two fixed points always mean a simple rotation. Usually the map is a spiral (loxodromic).',
     ],
   },
 
@@ -290,7 +290,7 @@ export const THEOREMS: Record<TheoremId, TheoremContent> = {
     ],
     degenerateLabel: 'Break concyclicity of $D$',
     degenerateExplanation:
-      'Dragging the degeneracy scrubber pushes vertices $C, D$ off the base circle $\\omega_1$ toward collinearity along line $AB$. Watch the four derived points $(A\', B\', C\', D\')$ break off $\\omega_2$ in real time—showing that the hypothesis $A, B, C, D \\in \\omega_1$ is sharp.',
+      'Dragging the degeneracy scrubber pushes vertices $C, D$ off the base circle $\\omega_1$ toward collinearity along line $AB$. Watch the four derived points $(A\', B\', C\', D\')$ break off $\\omega_2$ in real time, showing that the hypothesis $A, B, C, D \\in \\omega_1$ is sharp.',
     degenerateLimits: [
       'If the North Pole lies on $\\omega_1$, the base circle unrolls into a straight line on the flat table.',
       'If $D$ moves off the starting circle $\\omega_1$, the 6th circle $\\omega_2$ breaks and misses $D\'$.',

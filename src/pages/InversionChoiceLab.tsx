@@ -97,7 +97,7 @@ export const InversionChoiceLab: React.FC = () => {
         ],
         solution: [
           'Both $\\omega_1$ and $\\omega_2$ pass through $T$, so their images $\\omega_1\'$ and $\\omega_2\'$ are two straight lines.',
-          'Because $\\omega_1$ and $\\omega_2$ meet only at $T$, their images have no finite intersection—so $\\omega_1\' \\parallel \\omega_2\'$.',
+          'Because $\\omega_1$ and $\\omega_2$ meet only at $T$, their images have no finite intersection, so $\\omega_1\' \\parallel \\omega_2\'$.',
           'The line $\\ell$ passes through $T$, so it stays fixed as a transversal line $\\ell\' = \\ell$ crossing both parallel lines.',
         ],
       }}

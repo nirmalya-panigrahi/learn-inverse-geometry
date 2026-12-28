@@ -355,7 +355,7 @@ export const ConformalAngleLab: React.FC<Props> = (props) => {
             type="button"
             onClick={() => setMode('mobius')}
             className={`px-2.5 py-2 text-xs font-medium rounded-md transition-colors cursor-pointer min-h-[36px] ${
-              mode === 'mobius' ? 'bg-white text-[#0F172A] shadow-sm' : 'text-[#475569]'
+              mode === 'mobius' ? 'bg-white text-[#0F172A]' : 'text-[#475569]'
             }`}
           >
             Möbius
@@ -364,7 +364,7 @@ export const ConformalAngleLab: React.FC<Props> = (props) => {
             type="button"
             onClick={() => setMode('inversion')}
             className={`px-2.5 py-2 text-xs font-medium rounded-md transition-colors cursor-pointer min-h-[36px] ${
-              mode === 'inversion' ? 'bg-white text-[#0F172A] shadow-sm' : 'text-[#475569]'
+              mode === 'inversion' ? 'bg-white text-[#0F172A]' : 'text-[#475569]'
             }`}
           >
             Inversion

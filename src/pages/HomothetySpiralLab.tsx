@@ -80,7 +80,7 @@ export const HomothetySpiralLab: React.FC = () => {
     <GuidedLabFrame
       labNumber="3"
       title="Homothety and spiral similarity"
-      subtitle="Drag segments $AB$ and $CD$ to watch the unique spiral centre $S$ slide onto $(PAC) \\cap (PBD)$—and see when it degenerates into a homothety, rotation, or translation."
+      subtitle="Drag segments $AB$ and $CD$ to watch the unique spiral centre $S$ slide onto $(PAC) \\cap (PBD)$, and see when it degenerates into a homothety, rotation, or translation."
       predict={{
         question:
           'When $S$ is the centre of the spiral similarity sending $(A, B) \\mapsto (C, D)$, what other pair of segments does $S$ relate by a second spiral similarity?',
